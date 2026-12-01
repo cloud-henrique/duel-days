@@ -1,8 +1,9 @@
 # lacos Specification
 
 ## Purpose
-Define o laço do jogador com cada duelista da campanha: afinidade em corações, os seis eventos de laço com duelo
-obrigatório, a escolha entre amizade e romance, a carta do laço e a tela de Laços.
+Define o laço de amizade do jogador com cada duelista da campanha: afinidade em corações, os seis eventos de laço com
+duelo obrigatório, em que o jogador ajuda o amigo num problema dele, a resposta no fim de cada evento, a carta do laço e
+a tela de Laços.
 
 ## Requirements
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { championScene } from './bond';
+import { championScene, openBondEvent, pendingPick } from './bond';
 import { debugPreset } from './debug';
 import { present } from './map';
 import { newCampaign } from './state';
@@ -35,6 +35,13 @@ describe('debugPreset', () => {
     expect(present(fin).some(d => d.key === 'yamiyugi')).toBe(true);
     expect(championScene(fin)).toBe('joey');
     expect(fin.champion).toBeUndefined();
+  });
+
+  it('bond (change lacos-so-amizade): a Tea com a resposta do 3º pendente e o Joey com o 4º aberto, sem rota', () => {
+    const s = debugPreset('bond', newCampaign(7))!;
+    expect(pendingPick(s, 'tea')).toBe(3);
+    expect(openBondEvent(s, 'joey')).toBe(4);
+    expect(s.bondRoutes).toEqual({});
   });
 
   it('preset desconhecido não muda nada', () => {

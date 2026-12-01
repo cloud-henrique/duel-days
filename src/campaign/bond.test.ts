@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  addAffinity, bondChoiceScene, canTalk, chooseRoute, dislikedTopic, epilogue, eventReview, isChoicePending,
+  addAffinity, canTalk, dislikedTopic, epilogue, eventReview,
   needsAttention, openBondEvent, playableEvent, talk, TOPICS,
 } from './bond';
 import { DIALOGUE } from './data/types';
@@ -58,17 +58,12 @@ describe('conversa', () => {
 });
 
 describe('eventos de laço', () => {
-  it('o 1º abre com 100 de afinidade e uma vitória; o 4º só depois da escolha', () => {
+  it('o 1º abre com 100 de afinidade e uma vitória; o 4º abre sem escolha de rota (change lacos-so-amizade)', () => {
     expect(openBondEvent(base({ affinity: { tea: 100 } }), 'tea')).toBeNull();
     expect(openBondEvent(base({ affinity: { tea: 100 }, victories: { tea: 1 } }), 'tea')).toBe(1);
-    const choice = base({ affinity: { tea: 400 }, victories: { tea: 5 }, bondEventsDone: { tea: 3 } });
-    expect(isChoicePending(choice, 'tea')).toBe(true);
-    expect(openBondEvent(choice, 'tea')).toBeNull();
-    expect(needsAttention(choice, 'tea')).toBe(true);
-    expect(bondChoiceScene(choice, 'tea')?.length).toBeGreaterThan(0);
-    const chosen = chooseRoute(choice, 'tea', 'romance');
-    expect(chosen.then.length).toBeGreaterThan(0);
-    expect(openBondEvent(chosen.state, 'tea')).toBe(4);
+    const third = base({ affinity: { tea: 400 }, victories: { tea: 5 }, bondEventsDone: { tea: 3 }, bondPicks: { tea: { 1: 0, 2: 0, 3: 0 } } });
+    expect(openBondEvent(third, 'tea')).toBe(4);
+    expect(needsAttention(third, 'tea')).toBe(true);
   });
 
   it('vencer o evento fecha e marca; perder deixa aberto e some até amanhã', () => {
@@ -86,7 +81,7 @@ describe('eventos de laço', () => {
   });
 
   it('vencer o 4º evento dá a carta do laço', () => {
-    const s = withPresent('joey', base({ affinity: { joey: 400 }, victories: { joey: 9 }, bondEventsDone: { joey: 3 }, bondRoutes: { joey: 'friendship' } }));
+    const s = withPresent('joey', base({ affinity: { joey: 400 }, victories: { joey: 9 }, bondEventsDone: { joey: 3 } }));
     const r = applyDuel(s, 'joey', 'bondEvent', { result: 'win', turns: 20, lifePoints: 100 });
     const FLAME_SWORDSMAN = 45231177;
     expect(r.reward.cards.find((c) => c.kind === 'bondGift')?.id).toBe(FLAME_SWORDSMAN);
@@ -105,9 +100,9 @@ describe('eventos de laço', () => {
 });
 
 describe('epílogo', () => {
-  it('quem tem mais eventos vencidos; romance só se foi a rota escolhida', () => {
-    const s = base({ bondEventsDone: { tea: 4, joey: 2 }, bondRoutes: { tea: 'romance' }, affinity: { tea: 400, joey: 200 } });
-    expect(epilogue(s)).toMatchObject({ duelist: { key: 'tea' }, route: 'romance' });
+  it('quem tem mais eventos vencidos, numa versão só', () => {
+    const s = base({ bondEventsDone: { tea: 4, joey: 2 }, affinity: { tea: 400, joey: 200 } });
+    expect(epilogue(s)).toMatchObject({ duelist: { key: 'tea' }, scene: DIALOGUE.duelists.tea.epilogue });
     expect(epilogue(base({ bondEventsDone: { joey: 2, bakura: 2 }, affinity: { joey: 200, bakura: 260 } }))?.duelist.key).toBe('bakura');
     expect(epilogue(base())).toBeNull();
   });

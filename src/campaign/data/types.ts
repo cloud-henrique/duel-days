@@ -68,17 +68,8 @@ export type PickTone = 'good' | 'neutral' | 'bad';
 export interface BondPickOption { label: string; tone: PickTone; then: Scene; remember?: Scene }
 export interface BondPick { prompt?: string; options: BondPickOption[] }
 
-export interface BondEventSimple { title: string; before: Scene; after: Scene; pick?: BondPick }
-export interface BondEventChoice extends BondEventSimple {
-  choice: { friendship: { label: string; then: Scene }; romance: { label: string; then: Scene } };
-}
-export interface BondEventRoutes {
-  title: string;
-  friendship: { before: Scene; after: Scene };
-  romance: { before: Scene; after: Scene };
-  pick?: BondPick;
-}
-export type BondEvent = BondEventSimple | BondEventChoice | BondEventRoutes;
+/** Evento de laço (change lacos-so-amizade: só amizade, uma versão; todos terminam com uma resposta). */
+export interface BondEvent { title: string; before: Scene; after: Scene; pick: BondPick }
 
 export interface DuelistDialogue {
   greeting: Scene[];
@@ -93,8 +84,9 @@ export interface DuelistDialogue {
   /** Só quem tem laço (Tier 1). */
   conversation?: { duels: Topic; school: Topic; hobbies: Topic; rumors: Topic };
   bondEvents?: BondEvent[];
-  bondGreetings?: { close: Scene[]; friendship: Scene[]; romance: Scene[] };
-  epilogue?: { friendship: Scene; romance: Scene };
+  /** `close`: a partir de 2 corações; `friendship`: depois do 3º evento vencido. */
+  bondGreetings?: { close: Scene[]; friendship: Scene[] };
+  epilogue?: Scene;
 }
 
 export interface ShopkeeperDialogue {

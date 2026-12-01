@@ -58,6 +58,23 @@ function withPicks(c: CampaignState): CampaignState {
   return { ...c, bondPicks: {}, bondPicksFrom: { ...c.bondEventsDone } };
 }
 
+/** O evento que tinha a escolha de rota e passou a ter resposta (change lacos-so-amizade). */
+const ROUTE_EVENT = 3;
+
+/**
+ * Campanha de antes da change lacos-so-amizade (sem `bondVersion: 2`): quem já venceu o 3º evento não é perguntado
+ * sobre a resposta nova dele (−1: "sem resposta, save antigo"). A marca impede de rodar de novo, o que daria −1 a um
+ * 3º evento vencido depois com a resposta ainda pendente. A rota antiga (`bondRoutes`) fica, sem uso.
+ */
+export function withFriendsOnly(c: CampaignState): CampaignState {
+  if (c.bondVersion === 2) return c;
+  const bondPicks = { ...c.bondPicks };
+  for (const [key, done] of Object.entries(c.bondEventsDone)) {
+    if (done >= ROUTE_EVENT && bondPicks[key]?.[ROUTE_EVENT] === undefined) bondPicks[key] = { ...bondPicks[key], [ROUTE_EVENT]: -1 };
+  }
+  return { ...c, bondPicks, bondRoutes: c.bondRoutes ?? {}, bondVersion: 2 };
+}
+
 /**
  * A campanha do save: a desta versão (com as escolhas dos eventos), nenhuma se for de uma versão anterior e, se for de
  * uma versão mais nova que o app (gravada em outro aparelho já atualizado), a mesma, intacta: descartá-la apagaria o
@@ -66,7 +83,7 @@ function withPicks(c: CampaignState): CampaignState {
 function campaignOf(raw: unknown): CampaignState | null {
   const c = raw as CampaignState | null | undefined;
   if (!c || typeof c.version !== 'number') return null;
-  if (c.version === CAMPAIGN_VERSION) return withPicks(c);
+  if (c.version === CAMPAIGN_VERSION) return withFriendsOnly(withPicks(c));
   return c.version > CAMPAIGN_VERSION ? c : null;
 }
 

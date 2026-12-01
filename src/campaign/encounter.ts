@@ -1,6 +1,6 @@
 /** Qual fala toca no encontro: saudação, antes e depois do duelo (`Campaign+Dialogue` do nativo). */
 import { BALANCE } from './balance';
-import { bondEvent, eventScenes, openBondEvent } from './bond';
+import { bondEvent, eventsDone, openBondEvent } from './bond';
 import { DIALOGUE, duelistByKey, type Scene } from './data/types';
 import { seedPosition } from './map';
 import { PURPOSE, generator, randInt } from './rng';
@@ -8,7 +8,7 @@ import type { CampaignState, DuelKind } from './state';
 import { bossBeaten, tierOf } from './tiers';
 
 /** Os "momentos" entram no sorteio da variante (dois momentos do mesmo período não saem sempre iguais). */
-const MOMENT = { greeting: 0, beforeDuel: 1, playerWins: 2, playerLoses: 3, close: 100, friendship: 101, romance: 102 } as const;
+const MOMENT = { greeting: 0, beforeDuel: 1, playerWins: 2, playerLoses: 3, close: 100, friendship: 101 } as const;
 
 function variant(s: CampaignState, key: string, scenes: Scene[], moment: number): Scene {
   if (!scenes.length) return [];
@@ -25,12 +25,14 @@ function unbeatenBoss(s: CampaignState, key: string): boolean {
   return !!d?.isBoss && !bossBeaten(s, tierOf(key));
 }
 
-export type GreetingBand = 'close' | 'friendship' | 'romance' | null;
+export type GreetingBand = 'close' | 'friendship' | null;
 
-/** A faixa da saudação: a da rota escolhida, senão "próximos" a partir de 2 corações, senão a comum (null). */
+/** O evento a partir do qual a saudação é a de amigo (change lacos-so-amizade; era a escolha de rota, no 3º). */
+const FRIEND_GREETING_EVENT = 3;
+
+/** A faixa da saudação: a de amigo depois do 3º evento, senão "próximos" a partir de 2 corações, senão a comum (null). */
 export function greetingBand(s: CampaignState, key: string): GreetingBand {
-  const route = s.bondRoutes[key];
-  if (route) return route;
+  if (eventsDone(s, key) >= FRIEND_GREETING_EVENT) return 'friendship';
   return (s.affinity[key] ?? 0) >= BALANCE.closeGreetingHearts * BALANCE.pointsPerHeart ? 'close' : null;
 }
 
@@ -48,8 +50,7 @@ export function greetingScene(s: CampaignState, key: string, first = !s.met.incl
 function eventFor(s: CampaignState, key: string, kind: DuelKind) {
   if (kind !== 'bondEvent') return null;
   const n = openBondEvent(s, key);
-  const ev = n ? bondEvent(key, n) : undefined;
-  return ev ? eventScenes(ev, s.bondRoutes[key]) : null;
+  return n ? bondEvent(key, n) ?? null : null;
 }
 
 /** Fala de antes do duelo: a do evento; senão a entrada do chefe ainda não vencido; senão uma comum. */

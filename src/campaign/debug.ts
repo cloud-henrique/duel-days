@@ -1,8 +1,9 @@
 /**
  * Atalhos de conferência (só em dev ou com `?debug=1`): `?campaign=<preset>` muda a campanha ao abrir, como os argumentos
  * `-campaignBondCheck` e `-campaignLastEvening` do nativo.
- * - `last-evening`: noite do dia 30, com a Tea na rota de romance (4 eventos) e o Joey com 2: o próximo duelo encerra.
- * - `bond`: cada duelista num ponto do laço (Tristan com o 1º evento aberto, Tea na escolha, Joey com o 4º aberto).
+ * - `last-evening`: noite do dia 30, com a Tea com 4 eventos e o Joey com 2: o próximo duelo encerra.
+ * - `bond`: cada duelista num ponto do laço (Tristan com o 1º evento aberto, Tea com a resposta do 3º pendente, Joey
+ *   com o 4º aberto).
  * - `boss`: os 4 comuns vencidos (o Yugi aparece) no dia 6, com 900 DP.
  * - `tier2`: dia 8, Tier 2 aberto (Tier 1 vencido inteiro), com 1500 DP.
  * - `pegasus`: dia 10 com os 5 comuns do Tier 2 vencidos (o Pegasus aparece).
@@ -14,8 +15,8 @@
  *   dele toca na primeira vitória sobre o Yami Yugi).
  * - `shop`: dia 4 do Tier 1 com 6000 DP (dá para a caixa) e os 3 pacotes ganhos, para conferir a loja.
  * - `all-cards`: a coleção com 3 cópias de cada carta da base (`poolIds`), para medir a grade do editor cheia.
- * - `bond-late` (change lacos-ate-o-fim): dia 15 (Tier 3); o Joey (amizade) com 5 eventos e a resposta do 5º pendente, o
- *   6º pronto para abrir; a Tea (romance) com o 6º aberto. O `last-evening` traz uma resposta lembrada da Tea.
+ * - `bond-late` (change lacos-ate-o-fim): dia 15 (Tier 3); o Joey com 5 eventos e a resposta do 5º pendente, o 6º
+ *   pronto para abrir; a Tea com o 6º aberto. O `last-evening` traz uma resposta lembrada da Tea.
  * - `speed-check` (change speed-duel): deck ativo de 20 com Polimerização + materiais (Flame Swordsman no Extra), Umi e
  *   cartas que banem (D.D. Warrior Lady, Soul Release, Bottomless Trap Hole), para conferir Fusão, Campo e banimento.
  * - `legacy-v1`: grava a campanha como versão 1 (a de antes do Speed Duel) e o app recarrega: o `migrate` a descarta.
@@ -41,15 +42,14 @@ export function debugPreset(name: string, s0: CampaignState | null, poolIds: rea
       s.met = ['tristan', 'tea', 'joey', 'bakura'];
       Object.assign(s.affinity, { tea: 400, joey: 200 });
       Object.assign(s.bondEventsDone, { tea: 4, joey: 2 });
-      s.bondRoutes.tea = 'romance';
-      s.bondPicks = { ...s.bondPicks, tea: { 1: 0, 2: 0, 4: 0 } }; // a do 2º tem lembrança no epílogo
+      s.bondPicks = { ...s.bondPicks, tea: { 1: 0, 2: 0, 3: 0, 4: 0 }, joey: { 1: 0, 2: 0 } }; // a do 2º tem lembrança no epílogo
       return s;
     case 'bond':
       beatAll();
       s.met = ['tristan', 'tea', 'joey', 'bakura'];
       Object.assign(s.affinity, { tristan: 100, tea: 300, joey: 400, bakura: 210 });
       Object.assign(s.bondEventsDone, { tea: 3, joey: 3 });
-      s.bondRoutes.joey = 'friendship';
+      s.bondPicks = { ...s.bondPicks, tea: { 1: 0, 2: 0 }, joey: { 1: 0, 2: 0, 3: 0 } };
       return s;
     case 'boss':
       beatAll();
@@ -95,7 +95,6 @@ export function debugPreset(name: string, s0: CampaignState | null, poolIds: rea
         s.met = [...new Set([...s.met, 'tristan', 'tea', 'joey', 'bakura'])];
         Object.assign(s.affinity, { joey: 500 });
         Object.assign(s.bondEventsDone, { joey: 5 });
-        s.bondRoutes.joey = 'friendship';
         s.bondPicksFrom = { ...s.bondPicksFrom, joey: 5 };
       }
       return s;
@@ -110,8 +109,7 @@ export function debugPreset(name: string, s0: CampaignState | null, poolIds: rea
       Object.assign(s.victories, { joey: 6, tea: 6 });
       Object.assign(s.affinity, { joey: 600, tea: 600 });
       Object.assign(s.bondEventsDone, { joey: 5, tea: 5 });
-      Object.assign(s.bondRoutes, { joey: 'friendship', tea: 'romance' });
-      s.bondPicks = { ...s.bondPicks, joey: { 1: 0, 2: 0, 4: 0 }, tea: { 1: 0, 2: 0, 4: 0, 5: 0 } };
+      s.bondPicks = { ...s.bondPicks, joey: { 1: 0, 2: 0, 3: 0, 4: 0 }, tea: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } };
       s.bondPicksFrom = { ...s.bondPicksFrom, joey: 0, tea: 0 };
       return s;
     case 'speed-check': {

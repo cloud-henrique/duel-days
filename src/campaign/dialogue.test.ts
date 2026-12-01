@@ -39,14 +39,17 @@ describe('texto das falas', () => {
 
 describe('falas do encontro', () => {
   const s = newCampaign(3);
-  it('saudação comum sem laço, de proximidade com 2 corações e a da rota depois da escolha', () => {
+  it('saudação comum sem laço, de proximidade com 2 corações e a de amigo depois do 3º evento', () => {
     expect(greetingBand(s, 'tea')).toBeNull();
     expect(DIALOGUE.duelists.tea.greeting).toContain(greetingScene(s, 'tea'));
     const close = { ...s, affinity: { tea: 210 } };
     expect(greetingBand(close, 'tea')).toBe('close');
     expect(DIALOGUE.duelists.tea.bondGreetings!.close).toContain(greetingScene(close, 'tea'));
-    const rom = { ...s, affinity: { tea: 310 }, bondRoutes: { tea: 'romance' as const } };
-    expect(DIALOGUE.duelists.tea.bondGreetings!.romance).toContain(greetingScene(rom, 'tea'));
+    const friend = { ...s, affinity: { tea: 310 }, bondEventsDone: { tea: 3 } };
+    expect(greetingBand(friend, 'tea')).toBe('friendship');
+    expect(DIALOGUE.duelists.tea.bondGreetings!.friendship).toContain(greetingScene(friend, 'tea'));
+    // Um save com a rota antiga de romance cai na mesma faixa.
+    expect(greetingBand({ ...friend, bondRoutes: { tea: 'romance' } }, 'tea')).toBe('friendship');
   });
 
   it('a mesma variante no mesmo período', () => {

@@ -1,6 +1,6 @@
 // Percorre a campanha (changes `campanha-dm`, `campanha-tiers` e `tier3-batalha-da-cidade`) pelo modelo puro, sem tela: muitas campanhas de 30 dias com resultados
-// sorteados, conversas, eventos de laço e as duas rotas. Confere que toda cena sai com falas, que todos os eventos e
-// rotas de todos os duelistas são alcançados, que o chefe aparece e é vencido e que a campanha termina no dia 30. Conta
+// sorteados, conversas, eventos de laço e as respostas. Confere que toda cena sai com falas, que todos os eventos e
+// respostas de todos os duelistas são alcançados, que o chefe aparece e é vencido e que a campanha termina no dia 30. Conta
 // também os tiers abertos (dentro da janela, depois dela ou nunca: só o tier anterior vencido inteiro abre o próximo,
 // change `tier-pelo-chefe`), o tier em que cada campanha termina, os chefes de cada tier vencidos, os pacotes-prêmio, quem de cada
 // tier novo apareceu e o DP médio no fim da janela de cada tier. No Tier 4 (change tier4-finais), as campanhas que
@@ -8,7 +8,7 @@
 // Uso: npx tsx proto/story-smoke.ts [campanhas=200]
 import { BALANCE } from '../src/campaign/balance';
 import {
-  bondChoiceScene, canTalk, championLines, championScene, choosePick, chooseRoute, conversationScene, epilogue, eventsDone, hasStory, isChoicePending, pendingPick, pickScene, playableEvent, talk, TOPICS,
+  canTalk, championLines, championScene, choosePick, conversationScene, epilogue, eventsDone, hasStory, pendingPick, pickScene, playableEvent, talk, TOPICS,
 } from '../src/campaign/bond';
 import type { Scene } from '../src/campaign/data/types';
 import { greetingScene, preDuelScene } from '../src/campaign/encounter';
@@ -17,7 +17,7 @@ import { present } from '../src/campaign/map';
 import { openUnopened, buy, canBuy, collectionPacks } from '../src/campaign/packs';
 import { applyDuel, type DuelOutcome } from '../src/campaign/rewards';
 import { generator, pick, randInt } from '../src/campaign/rng';
-import { newCampaign, type CampaignState, type Route } from '../src/campaign/state';
+import { newCampaign, type CampaignState } from '../src/campaign/state';
 import { DIALOGUE, TIERS } from '../src/campaign/data/types';
 import { currentTier, tierCleared, tierOf, tierOpenDay } from '../src/campaign/tiers';
 import { fillText } from '../src/campaign/text';
@@ -65,14 +65,6 @@ for (let n = 0; n < N; n++) {
     for (const d of here) {
       s = meet(s, d.key);
       check(greetingScene(s, d.key), `saudação ${d.key}`);
-      if (isChoicePending(s, d.key)) {
-        check(bondChoiceScene(s, d.key) ?? [], `escolha ${d.key}`);
-        const route: Route = n % 4 < 2 ? 'romance' : 'friendship';
-        const r = chooseRoute(s, d.key, route);
-        check(r.then, `continuação ${d.key} ${route}`);
-        s = r.state;
-        seen.add(`${d.key}:rota:${route}`);
-      }
       // Resposta no fim do evento (change lacos-ate-o-fim): uma opção por sorteio.
       for (let e = pendingPick(s, d.key); e !== null; e = pendingPick(s, d.key)) {
         check(pickScene(s, d.key), `resposta ${d.key} ${e}`);
@@ -125,15 +117,14 @@ for (let n = 0; n < N; n++) {
   }
   finalTier[currentTier(s).number] = (finalTier[currentTier(s).number] ?? 0) + 1;
   const ep = epilogue(s);
-  if (ep) { check(ep.scene, `epílogo ${ep.duelist.key}`); epilogues++; seen.add(`${ep.duelist.key}:epilogo:${ep.route}`); if (ep.scene.length > (DIALOGUE.duelists[ep.duelist.key].epilogue?.[ep.route].length ?? 0)) withMemories++; }
+  if (ep) { check(ep.scene, `epílogo ${ep.duelist.key}`); epilogues++; seen.add(`${ep.duelist.key}:epilogo`); if (ep.scene.length > (DIALOGUE.duelists[ep.duelist.key].epilogue?.length ?? 0)) withMemories++; }
 }
 
 const keys = ['tristan', 'tea', 'joey', 'bakura', 'yugi'];
 const missing: string[] = [];
 for (const k of keys) {
   for (let e = 1; e <= BALANCE.bondEvents; e++) if (!seen.has(`${k}:evento:${e}`)) missing.push(`${k} evento ${e}`);
-  for (const r of ['friendship', 'romance']) if (!seen.has(`${k}:rota:${r}`)) missing.push(`${k} rota ${r}`);
-  for (const e of [1, 2, 4, 5, 6]) if (!seen.has(`${k}:resposta:${e}`)) missing.push(`${k} resposta ${e}`);
+  for (let e = 1; e <= BALANCE.bondEvents; e++) if (!seen.has(`${k}:resposta:${e}`)) missing.push(`${k} resposta ${e}`);
 }
 console.log(`${ended}/${N} campanhas até o dia 30 | ${scenes} cenas | chefe vencido em ${bossWins} | epílogos ${epilogues} (com lembrança: ${withMemories})`);
 for (const t of LATER) {
@@ -153,5 +144,5 @@ const avg = (xs: number[] = []) => (xs.length ? Math.round(xs.reduce((a, b) => a
 console.log('DP médio na noite do último dia de cada tier:', Object.fromEntries(TIERS.map((t) => [`T${t.number} (dia ${t.lastDay})`, avg(dpAtEnd[t.number])])));
 const absent = LATER.flatMap((t) => t.duelists.map((d) => d.key)).filter((k) => !metLater.has(k));
 if (absent.length) { console.log('dos tiers novos, nunca apareceram:', absent.join(', ')); process.exitCode = 1; }
-console.log(`eventos e rotas alcançados: ${seen.size}`, missing.length ? `| faltam: ${missing.join(', ')}` : '| todos');
+console.log(`eventos e respostas alcançados: ${seen.size}`, missing.length ? `| faltam: ${missing.join(', ')}` : '| todos');
 if (missing.length) process.exitCode = 1;

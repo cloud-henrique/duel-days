@@ -174,8 +174,6 @@
 .bondcard header { display: flex; align-items: center; gap: 10px; }
 .bondcard header img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #8fd8ff; }
 .bondcard header > span { display: flex; flex-direction: column; gap: 2px; flex: 1; }
-.bondcard .route { font-style: normal; font: 700 11px var(--font-game); padding: 2px 6px; border-radius: 3px; background: #2ab8ff; color: var(--ink); }
-.bondcard .route.romance { background: #ff6b8a; color: #3a0010; }
 .bondcard ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .bondcard li { color: #6f7f9f; }
 .bondcard li.done { color: #e6f0ff; }

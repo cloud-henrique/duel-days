@@ -30,7 +30,6 @@ export const BALANCE = {
 
   pointsPerHeart: 100,
   bondEvents: 6,
-  bondChoiceEvent: 3,
   /** O evento que dá a carta do laço (o 6º fecha a história sem carta; change lacos-ate-o-fim). */
   bondGiftEvent: 4,
   /** Tier mínimo para abrir o evento (os que não estão aqui abrem em qualquer tier). */

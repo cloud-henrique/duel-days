@@ -29,29 +29,33 @@ describe('dados da campanha', () => {
     }
   });
 
-  it('laços até o fim (change lacos-ate-o-fim): 6º com as duas rotas, escolha em todos menos o 3º, alguma lembrança', () => {
+  it('laços só de amizade (change lacos-so-amizade): 6 eventos de uma versão, todos com resposta, alguma lembrança', () => {
     for (const d of TIERS[0].duelists) {
-      const evs = DIALOGUE.duelists[d.key].bondEvents!;
-      expect('friendship' in evs[5] && 'romance' in evs[5], `${d.key} 6º`).toBe(true);
+      const dl = DIALOGUE.duelists[d.key];
+      const evs = dl.bondEvents!;
       let remembers = 0;
       evs.forEach((ev, i) => {
-        const pick = 'pick' in ev ? ev.pick : undefined;
-        if (i === 2) {
-          expect(pick, `${d.key} 3º sem escolha`).toBeUndefined();
-          return;
-        }
-        expect(pick, `${d.key} evento ${i + 1}`).toBeTruthy();
-        expect(pick!.options.length).toBeGreaterThanOrEqual(2);
-        expect(pick!.options.length).toBeLessThanOrEqual(3);
-        for (const o of pick!.options) {
+        const at = `${d.key} evento ${i + 1}`;
+        expect(Object.keys(ev).sort(), at).toEqual(['after', 'before', 'pick', 'title']);
+        expect(ev.before.length && ev.after.length, at).toBeTruthy();
+        expect(ev.pick.options.length, at).toBeGreaterThanOrEqual(2);
+        expect(ev.pick.options.length, at).toBeLessThanOrEqual(3);
+        for (const o of ev.pick.options) {
           expect(['good', 'neutral', 'bad']).toContain(o.tone);
-          expect(o.label.length && o.then.length, `${d.key} evento ${i + 1}: ${o.label}`).toBeTruthy();
+          expect(o.label.length && o.then.length, `${at}: ${o.label}`).toBeTruthy();
           if (o.remember?.length) remembers++;
         }
-        expect(pick!.options.map(o => o.tone)).toContain('good');
+        expect(ev.pick.options.map(o => o.tone), at).toContain('good');
       });
       expect(remembers, `${d.key} lembranças`).toBeGreaterThanOrEqual(1);
+      expect(Object.keys(dl.bondGreetings ?? {}).sort(), d.key).toEqual(['close', 'friendship']);
+      expect(Array.isArray(dl.epilogue) && dl.epilogue.length > 0, `${d.key} epílogo`).toBe(true);
     }
+  });
+
+  it('nenhum romance no conteúdo (change lacos-so-amizade)', () => {
+    const json = JSON.stringify(DIALOGUE);
+    expect(json).not.toMatch(/"romance"|"choice"/);
   });
 
   it('Tier 2: 5 comuns e o Pegasus de chefe, sem laço, com falas e cena', () => {

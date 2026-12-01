@@ -12,7 +12,6 @@ export const PERIOD_NAMES = ['Manhã', 'Tarde', 'Noite'] as const;
 export type PeriodKey = 'morning' | 'afternoon' | 'evening';
 export const PERIOD_KEYS: readonly PeriodKey[] = ['morning', 'afternoon', 'evening'];
 
-export type Route = 'friendship' | 'romance';
 export type DuelKind = 'regular' | 'bondEvent';
 
 export interface CampaignState {
@@ -42,7 +41,13 @@ export interface CampaignState {
   concluded: boolean;
   affinity: Record<string, number>;
   bondEventsDone: Record<string, number>;
-  bondRoutes: Record<string, Route>;
+  /**
+   * Legado (a rota amizade/romance, removida na change lacos-so-amizade): não é lido. Continua gravado (`{}`) para um
+   * aparelho com o app antigo que puxe o save da nuvem antes de se atualizar não quebrar.
+   */
+  bondRoutes?: Record<string, string>;
+  /** 2: save já passou pela migração da change lacos-so-amizade (`withFriendsOnly` em `story/progress.ts`). */
+  bondVersion?: number;
   /** Escolha dentro de cada evento: duelista → evento → índice da opção (change lacos-ate-o-fim). */
   bondPicks?: Record<string, Record<number, number>>;
   /** Eventos já vencidos com cada duelista quando o save ganhou as escolhas: esses não pedem escolha depois. */
@@ -76,7 +81,7 @@ export function newCampaign(seed: number): CampaignState {
     activeDeck: STARTER_DECK_ID,
     victories: {}, defeatedBosses: [], bossDefeatedOn: {}, unopenedPacks: [...CAMPAIGN.startingPacks], packsOpened: 0,
     wins: 0, losses: 0, totalDPEarned: 0, concluded: false,
-    affinity: {}, bondEventsDone: {}, bondRoutes: {}, bondPicks: {}, bondPicksFrom: {}, lastConversationDay: {}, lastBondEventLossDay: {}, met: [],
+    affinity: {}, bondEventsDone: {}, bondRoutes: {}, bondVersion: 2, bondPicks: {}, bondPicksFrom: {}, lastConversationDay: {}, lastBondEventLossDay: {}, met: [],
     pendingDuel: null,
   };
 }

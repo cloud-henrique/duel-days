@@ -1,16 +1,15 @@
-/** Laços: afinidade em corações, conversa, eventos de laço, rota amizade/romance e epílogo (`Campaign+Bond` do nativo). */
+/** Laços: afinidade em corações, conversa, eventos de laço (só amizade, change lacos-so-amizade) e epílogo (`Campaign+Bond` do nativo). */
 import { BALANCE } from './balance';
 import { DIALOGUE, DUELISTS, duelistByKey, type BondEvent, type BondPick, type DuelistData, type PickTone, type Scene } from './data/types';
 import { isPresent, seedPosition } from './map';
 import { PURPOSE, generator, pick } from './rng';
-import { clone, type CampaignState, type Route } from './state';
+import { clone, type CampaignState } from './state';
 import { isTierOpen } from './tiers';
 
 export type Topic = 'duels' | 'school' | 'hobbies' | 'rumors';
 export const TOPICS: readonly Topic[] = ['duels', 'school', 'hobbies', 'rumors'];
 export const TOPIC_NAMES: Record<Topic, string> = { duels: 'Duelos', school: 'Escola', hobbies: 'Hobbies', rumors: 'Boatos' };
 const RISKY: readonly Topic[] = ['duels', 'school', 'hobbies'];
-export const ROUTE_NAMES: Record<Route, string> = { friendship: 'Amizade', romance: 'Romance' };
 
 const MAX = BALANCE.pointsPerHeart * BALANCE.bondEvents;
 
@@ -23,14 +22,11 @@ export const affinityOf = (s: CampaignState, key: string) => s.affinity[key] ?? 
 export const eventsDone = (s: CampaignState, key: string) => s.bondEventsDone[key] ?? 0;
 export const hearts = (s: CampaignState, key: string) => affinityOf(s, key) / BALANCE.pointsPerHeart;
 
-export const isChoicePending = (s: CampaignState, key: string) =>
-  eventsDone(s, key) >= BALANCE.bondChoiceEvent && !s.bondRoutes[key];
-
-/** O número (1–4) do evento aberto, ou null. */
+/** O número (1–6) do evento aberto, ou null. */
 export function openBondEvent(s: CampaignState, key: string): number | null {
   if (!hasStory(find(key))) return null;
   const done = eventsDone(s, key);
-  if (done >= BALANCE.bondEvents || isChoicePending(s, key)) return null;
+  if (done >= BALANCE.bondEvents) return null;
   if (affinityOf(s, key) < (done + 1) * BALANCE.pointsPerHeart) return null;
   // O 5º e o 6º seguem a história do Reino dos Duelistas e da Batalha da Cidade: esperam o tier abrir.
   const tier = BALANCE.bondEventTier[done + 1];
@@ -43,9 +39,9 @@ export function openBondEvent(s: CampaignState, key: string): number | null {
 export const eventRestingToday = (s: CampaignState, key: string) =>
   openBondEvent(s, key) !== null && s.lastBondEventLossDay[key] === s.day;
 export const playableEvent = (s: CampaignState, key: string) => (eventRestingToday(s, key) ? null : openBondEvent(s, key));
-/** O "!" no mapa: evento jogável hoje, escolha de rota ou resposta de evento pendente. */
+/** O "!" no mapa: evento jogável hoje ou resposta de evento pendente. */
 export const needsAttention = (s: CampaignState, key: string) =>
-  playableEvent(s, key) !== null || isChoicePending(s, key) || pendingPick(s, key) !== null;
+  playableEvent(s, key) !== null || pendingPick(s, key) !== null;
 
 /** Soma afinidade com teto (fim do coração do próximo evento) e piso (começo do coração atual). Muda `s`. */
 export function addAffinity(s: CampaignState, key: string, points: number): { before: number; after: number } {
@@ -90,15 +86,7 @@ export function conversationScene(key: string, result: ConversationResult): Scen
 
 export const bondEvent = (key: string, n: number): BondEvent | undefined => DIALOGUE.duelists[key]?.bondEvents?.[n - 1];
 export const eventTitle = (key: string, n: number) => bondEvent(key, n)?.title ?? '';
-
-/** As cenas de antes e depois de um evento, pela rota (o 4º evento tem uma versão por rota). */
-export function eventScenes(ev: BondEvent, route: Route | undefined): { before: Scene; after: Scene } {
-  if ('friendship' in ev) return ev[route === 'romance' ? 'romance' : 'friendship'];
-  return { before: ev.before, after: ev.after };
-}
-
-export const choiceOf = (ev: BondEvent | undefined) => (ev && 'choice' in ev ? ev.choice : undefined);
-export const pickOf = (ev: BondEvent | undefined): BondPick | undefined => (ev && 'pick' in ev ? ev.pick : undefined);
+export const pickOf = (ev: BondEvent | undefined): BondPick | undefined => ev?.pick;
 
 // --- Escolha dentro do evento (change lacos-ate-o-fim) ---
 
@@ -108,7 +96,8 @@ const pickedOption = (s: CampaignState, key: string, n: number) => s.bondPicks?.
 
 /**
  * O evento vencido mais antigo com escolha e sem resposta (ou null). Só conta os vencidos depois que o save ganhou as
- * escolhas (`bondPicksFrom`); um save sem `bondPicks` não tem pendência.
+ * escolhas (`bondPicksFrom`); um save sem `bondPicks` não tem pendência. A resposta −1 (save de antes da change
+ * lacos-so-amizade, no 3º evento) conta como dada.
  */
 export function pendingPick(s: CampaignState, key: string): number | null {
   if (!s.bondPicks || !hasStory(find(key))) return null;
@@ -123,8 +112,7 @@ export function pickScene(s: CampaignState, key: string): Scene {
   const n = pendingPick(s, key);
   const ev = n ? bondEvent(key, n) : undefined;
   if (!ev) return [];
-  const after = eventScenes(ev, s.bondRoutes[key]).after;
-  return after.slice(-1);
+  return ev.after.slice(-1);
 }
 
 /** Grava a resposta do evento pendente, aplica a afinidade pelo tom e devolve a fala que vem depois. */
@@ -138,31 +126,13 @@ export function choosePick(s0: CampaignState, key: string, option: number): { st
   return { state: s, then: opt.then, before, after };
 }
 
-/** A cena que pede a escolha (o fim do 3º evento), se ela estiver pendente. */
-export function bondChoiceScene(s: CampaignState, key: string): Scene | null {
-  if (!isChoicePending(s, key)) return null;
-  const ev = bondEvent(key, BALANCE.bondChoiceEvent);
-  return ev ? eventScenes(ev, undefined).after : null;
-}
-
-/** Grava a escolha e devolve a fala que vem depois dela. */
-export function chooseRoute(s0: CampaignState, key: string, route: Route): { state: CampaignState; then: Scene } {
-  if (!isChoicePending(s0, key)) throw new Error(`sem escolha pendente com ${key}`);
-  const s = clone(s0);
-  s.bondRoutes[key] = route;
-  return { state: s, then: choiceOf(bondEvent(key, BALANCE.bondChoiceEvent))?.[route].then ?? [] };
-}
-
-/** Rever um evento vencido: antes + depois (+ a continuação da escolha, no 3º). Não muda o save. */
+/** Rever um evento vencido: antes + depois + a resposta escolhida (nenhuma, se não houver). Não muda o save. */
 export function eventReview(s: CampaignState, key: string, n: number): Scene | null {
   const ev = bondEvent(key, n);
   if (!ev || n > eventsDone(s, key)) return null;
-  const route = s.bondRoutes[key];
-  const { before, after } = eventScenes(ev, route);
-  const choice = choiceOf(ev);
   const picked = pickedOption(s, key, n);
-  const pick = picked !== undefined ? pickOf(ev)?.options[picked]?.then ?? [] : [];
-  return [...before, ...after, ...(route && choice ? choice[route].then : []), ...pick];
+  const pick = picked !== undefined ? ev.pick.options[picked]?.then ?? [] : [];
+  return [...ev.before, ...ev.after, ...pick];
 }
 
 // --- Epílogo ---
@@ -183,11 +153,10 @@ export function epilogueDuelist(s: CampaignState): DuelistData | null {
   return best?.d ?? null;
 }
 
-export function epilogue(s: CampaignState): { duelist: DuelistData; route: Route; scene: Scene } | null {
+export function epilogue(s: CampaignState): { duelist: DuelistData; scene: Scene } | null {
   const d = epilogueDuelist(s);
   if (!d) return null;
-  const route: Route = s.bondRoutes[d.key] === 'romance' ? 'romance' : 'friendship';
-  const base = DIALOGUE.duelists[d.key].epilogue?.[route] ?? [];
+  const base = DIALOGUE.duelists[d.key].epilogue ?? [];
   // As lembranças das escolhas feitas com o duelista, na ordem dos eventos, antes da última fala.
   const memories: Scene = [];
   for (let n = 1; n <= eventsDone(s, d.key); n++) {
@@ -196,5 +165,5 @@ export function epilogue(s: CampaignState): { duelist: DuelistData; route: Route
     if (remember) memories.push(...remember);
   }
   const scene = memories.length && base.length ? [...base.slice(0, -1), ...memories, ...base.slice(-1)] : base;
-  return { duelist: d, route, scene };
+  return { duelist: d, scene };
 }

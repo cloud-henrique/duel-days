@@ -10,7 +10,7 @@ const goodOf = (key: string, n: number) => pickOf(bondEvent(key, n))!.options.fi
 
 describe('laços até o fim (change lacos-ate-o-fim)', () => {
   it('o 5º evento espera o Tier 2 e o 6º, o Tier 3', () => {
-    const t1 = base({ day: 5, affinity: { joey: 500 }, victories: { joey: 5 }, bondEventsDone: { joey: 4 }, bondRoutes: { joey: 'friendship' } });
+    const t1 = base({ day: 5, affinity: { joey: 500 }, victories: { joey: 5 }, bondEventsDone: { joey: 4 } });
     expect(openBondEvent(t1, 'joey')).toBeNull();
     expect(openBondEvent({ ...t1, day: 8 }, 'joey')).toBeNull(); // o dia não abre tier
     const won = (n: number) => { const o = openTo(n); return { ...o, victories: { ...o.victories, joey: 5 } }; };
@@ -34,9 +34,9 @@ describe('laços até o fim (change lacos-ate-o-fim)', () => {
     expect(() => choosePick(r.state, 'tea', i)).toThrow();
   });
 
-  it('o 3º evento não tem escolha de resposta (tem a de rota)', () => {
+  it('o 3º evento também pede resposta (change lacos-so-amizade)', () => {
     const s = base({ bondEventsDone: { joey: 3 }, bondPicks: { joey: { 1: 0, 2: 0 } } });
-    expect(pendingPick(s, 'joey')).toBeNull();
+    expect(pendingPick(s, 'joey')).toBe(3);
   });
 
   it('save de antes das escolhas: os eventos já vencidos não pedem resposta; o próximo pede', () => {
@@ -45,14 +45,14 @@ describe('laços até o fim (change lacos-ate-o-fim)', () => {
     const p = migrate({ playerName: 'Ana', wins: {}, losses: {}, campaign: old })!;
     expect(p.campaign!.bondPicksFrom).toEqual({ bakura: 2 });
     expect(pendingPick(p.campaign!, 'bakura')).toBeNull();
-    const later = { ...p.campaign!, bondEventsDone: { bakura: 4 }, bondRoutes: { bakura: 'romance' as const } };
+    const later = { ...p.campaign!, bondEventsDone: { bakura: 4 }, bondPicks: { bakura: { 3: 0 } } };
     expect(pendingPick(later, 'bakura')).toBe(4);
   });
 
   it('o epílogo inclui as lembranças antes da última fala', () => {
     const n = 5, i = goodOf('joey', n);
     const remember = pickOf(bondEvent('joey', n))!.options[i].remember!;
-    const s = base({ bondEventsDone: { joey: 6 }, bondRoutes: { joey: 'friendship' }, affinity: { joey: 600 }, bondPicks: { joey: { [n]: i } } });
+    const s = base({ bondEventsDone: { joey: 6 }, affinity: { joey: 600 }, bondPicks: { joey: { [n]: i } } });
     const e = epilogue(s)!;
     expect(e.scene.slice(-1 - remember.length, -1)).toEqual(remember);
     const plain = epilogue({ ...s, bondPicks: {} })!;

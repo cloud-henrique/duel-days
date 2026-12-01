@@ -20,7 +20,7 @@ npx tsx proto/smoke.ts 500          # CPU x CPU com decks aleatórios do pool: t
 npx tsx proto/monkey.ts 100         # mesmo código do Worker (DuelDriver) com os decks da campanha (--cpu=barata|busca[:N])
 npx tsx proto/difficulty.ts 40      # dificuldade: cada duelista x deck inicial, CPU nova dos dois lados, contra a meta do tier
 npx tsx proto/tier-balance.ts 12    # pares dentro de cada tier, "chefe vence a maioria" e o final vence o chefe (--tier=N: só um tier)
-npx tsx proto/story-smoke.ts        # 200 campanhas de 30 dias pelo modelo: cenas, eventos, rotas, chefe e epílogo
+npx tsx proto/story-smoke.ts        # 200 campanhas de 30 dias pelo modelo: cenas, eventos, respostas, chefe e epílogo
 npx tsx proto/economy-smoke.ts      # pacotes da campanha (70/20/10 no slot) e decks válidos (inicial e oponentes)
 npx tsx proto/sort-check.ts         # ordenar o topo do Deck (SORT_CARD) contra o motor real
 node proto/shop-e2e.mjs [url] [--reduzir]   # loja no WebKit contra o dev server (?campaign=shop): comprar, abrir, caixa
@@ -148,11 +148,15 @@ pelo `.hexbg` do `styles.css`.
     duelista do anterior vencido, chefe incluso (`tierCleared`), e só se tiver duelistas; **o dia nunca abre tier**, a
     janela só decide o pacote-prêmio; `bossDefeatedOn` opcional no save; nos testes, `openTo` em `__testing__/tiers.ts`);
   - `state.ts` (o save), `rng.ts` (**todo sorteio sai da semente**: `generator(PURPOSE.x, seed, dia, …)`), `balance.ts`;
-  - `calendar.ts` (30 dias × manhã/tarde/noite; **só o duelo gasta período**), laços (change `lacos-ate-o-fim`): 6
-    eventos por duelista do Tier 1 (o 5º espera o Tier 2 e o 6º o Tier 3, `BALANCE.bondEventTier`), resposta no fim de
-    cada evento menos o 3º (`pick`, gravada em `bondPicks`; `remember` toca no epílogo) e a carta do laço no 4º; o
-    `dialogue-tier1.json` traz a lista `bondEvents` completa (o merge do `copy_campaign_data.py` é por momento), `map.ts` (2 a 4 do tier atual + todos os comuns
-    dos tiers anteriores, chefes liberados e o final; T1 nos pontos fixos, depois anéis: tier atual no meio, antigos mais longe, cada chefe no anel do tier dele; no T4, anéis mais estreitos, `RING4`), `encounter.ts` (qual fala toca), `bond.ts` (afinidade com teto/piso, conversa, eventos, rota, epílogo),
+  - `calendar.ts` (30 dias × manhã/tarde/noite; **só o duelo gasta período**), laços (changes `lacos-ate-o-fim` e
+    `lacos-so-amizade`): **só amizade, sem romance**; 6 eventos por duelista do Tier 1, cada amigo com um problema que o
+    jogador ajuda a resolver (Tristan, a moto; Téa, o emprego; Joey, a casa; Bakura, o RPG; Yugi, a loja do vovô); o 5º
+    espera o Tier 2 e o 6º o Tier 3 (`BALANCE.bondEventTier`), resposta no fim de todo evento (`pick`, gravada em
+    `bondPicks`; `remember` toca no epílogo), a saudação de amigo depois do 3º e a carta do laço no 4º. O `bondRoutes` do
+    save é legado (gravado `{}`, nunca lido) e o `withFriendsOnly` do `progress.ts` (marca `bondVersion: 2`) grava −1 na
+    resposta do 3º de saves antigos; o `dialogue-tier1.json` traz a lista `bondEvents`, as `bondGreetings` e o `epilogue`
+    completos (o merge do `copy_campaign_data.py` é por momento), `map.ts` (2 a 4 do tier atual + todos os comuns
+    dos tiers anteriores, chefes liberados e o final; T1 nos pontos fixos, depois anéis: tier atual no meio, antigos mais longe, cada chefe no anel do tier dele; no T4, anéis mais estreitos, `RING4`), `encounter.ts` (qual fala toca), `bond.ts` (afinidade com teto/piso, conversa, eventos, respostas, epílogo),
     `rewards.ts` (`applyDuel`: DP com bônus, carta, assinatura, chefe, laço e o período), `packs.ts` (loja e sorteio 4+1),
     `flow.ts` (conhecer, `pendingDuel`), `text.ts` (`{nome}` e `{m|f|n}`), `debug.ts` (`?campaign=last-evening|bond|boss|tier2|pegasus|tier3|kaiba|tier4|yamimarik|final|shop`
     em dev ou com `?debug=1`).

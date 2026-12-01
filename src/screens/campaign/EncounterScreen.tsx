@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import { BALANCE } from '../../campaign/balance';
 import {
-  bondChoiceScene, canTalk, choiceOf, bondEvent, choosePick, chooseRoute, conversationScene, eventTitle, hearts, isChoicePending,
-  pendingPick, pickOf, pickScene, playableEvent, talk, talkedToday, TOPIC_NAMES, TOPICS, type ConversationResult, type Topic,
+  canTalk, bondEvent, choosePick, conversationScene, eventTitle, hearts, pendingPick, pickOf, pickScene, playableEvent, talk, talkedToday, TOPIC_NAMES, TOPICS, type ConversationResult, type Topic,
 } from '../../campaign/bond';
 import type { Scene } from '../../campaign/data/types';
 import { greetingScene, preDuelScene } from '../../campaign/encounter';
 import { duelist as duelistData } from '../../campaign/decks';
 import { canDuel } from '../../campaign/flow';
-import { PERIOD_KEYS, type CampaignState, type DuelKind, type Route } from '../../campaign/state';
+import { PERIOD_KEYS, type CampaignState, type DuelKind } from '../../campaign/state';
 import type { Profile } from '../../story/profile';
 import { GameIcon } from '../../ui/icons';
 import { sceneBg } from './assets';
@@ -23,15 +21,13 @@ type Phase =
   | { k: 'talk'; result: ConversationResult }
   | { k: 'pre'; kind: DuelKind; scene: Scene }
   | { k: 'after'; scene: Scene }
-  | { k: 'choice'; scene: Scene }
-  | { k: 'then'; scene: Scene }
   /** A resposta no fim do evento (change lacos-ate-o-fim); `back`: veio do menu (volta a ele) ou do duelo (sai). */
   | { k: 'pick'; scene: Scene; back: 'menu' | 'map' }
   | { k: 'pickThen'; scene: Scene; delta: number; back: 'menu' | 'map' };
 
 /**
  * O encontro com um duelista na cena dele (fundo e lugar pelo tier): saudação → menu (evento, Conversar, Duelar, Voltar) → conversa, fala de
- * antes do duelo, ou a escolha amizade/romance. Depois de um duelo, o App abre o encontro direto na fala de depois.
+ * antes do duelo, ou a resposta pendente de um evento. Depois de um duelo, o App abre o encontro direto na fala de depois.
  */
 export function EncounterScreen({ s, duelist, chars, profile, afterDuel, firstMeeting, onChange, onDuel, onLeave }: {
   s: CampaignState; duelist: string; chars: Record<string, CharInfo>; profile: Profile;
@@ -58,18 +54,12 @@ export function EncounterScreen({ s, duelist, chars, profile, afterDuel, firstMe
   };
 
   const event = playableEvent(s, duelist);
-  const choicePending = isChoicePending(s, duelist);
-  const picking = choicePending ? null : pendingPick(s, duelist);
+  const picking = pendingPick(s, duelist);
   const menu = (
     <>
       {picking !== null && (
         <button className="hud-btn primary" onClick={() => setPhase({ k: 'pick', scene: pickScene(s, duelist), back: 'menu' })}>
           <GameIcon name="heart" size={20} /> {eventTitle(duelist, picking)}
-        </button>
-      )}
-      {choicePending && (
-        <button className="hud-btn primary" onClick={() => setPhase({ k: 'choice', scene: bondChoiceScene(s, duelist) ?? [] })}>
-          <GameIcon name="heart" size={20} /> {eventTitle(duelist, BALANCE.bondChoiceEvent)}
         </button>
       )}
       {event !== null && (
@@ -82,7 +72,7 @@ export function EncounterScreen({ s, duelist, chars, profile, afterDuel, firstMe
           <GameIcon name="talk" size={20} /> {talkedToday(s, duelist) ? 'Conversar · volte amanhã' : 'Conversar'}
         </button>
       )}
-      <button className={`hud-btn ${event !== null || choicePending || picking !== null ? 'secondary' : 'primary'}`} disabled={!canDuel(s, duelist, 'regular')}
+      <button className={`hud-btn ${event !== null || picking !== null ? 'secondary' : 'primary'}`} disabled={!canDuel(s, duelist, 'regular')}
         onClick={() => setPhase({ k: 'pre', kind: 'regular', scene: preDuelScene(s, duelist, 'regular') })}>
         <GameIcon name="duel" size={20} /> Duelar
       </button>
@@ -95,12 +85,6 @@ export function EncounterScreen({ s, duelist, chars, profile, afterDuel, firstMe
     onChange(r.state);
     setPhase({ k: 'talk', result: r.result });
   };
-  const choose = (route: Route) => {
-    const r = chooseRoute(s, duelist, route);
-    onChange(r.state);
-    setPhase({ k: 'then', scene: r.then });
-  };
-  const choice = choiceOf(bondEvent(duelist, BALANCE.bondChoiceEvent));
   const pick = picking !== null ? pickOf(bondEvent(duelist, picking)) : undefined;
   const answer = (i: number, back: 'menu' | 'map') => {
     const r = choosePick(s, duelist, i);
@@ -137,23 +121,9 @@ export function EncounterScreen({ s, duelist, chars, profile, afterDuel, firstMe
       return <Dialogue key="pre" {...common} scene={phase.scene} onDone={() => onDuel(phase.kind)} />;
     case 'after':
       return <Dialogue key="after" {...common} scene={phase.scene}
-        onDone={() => (isChoicePending(s, duelist) ? setPhase({ k: 'choice', scene: NONE })
-          : pendingPick(s, duelist) !== null ? setPhase({ k: 'pick', scene: NONE, back: 'map' }) : onLeave())} />;
-    case 'choice':
-      return (
-        <Dialogue key="choice" {...common} scene={phase.scene} onDone={() => {}}>
-          {choice ? (
-            <>
-              <button className="hud-btn secondary" onClick={() => choose('friendship')}>{choice.friendship.label}</button>
-              <button className="hud-btn secondary" onClick={() => choose('romance')}>{choice.romance.label}</button>
-            </>
-          ) : <button className="hud-btn secondary" onClick={onLeave}>Voltar ao mapa</button>}
-        </Dialogue>
-      );
-    case 'then':
-      return <Dialogue key="then" {...common} scene={phase.scene} onDone={onLeave} />;
+        onDone={() => (pendingPick(s, duelist) !== null ? setPhase({ k: 'pick', scene: NONE, back: 'map' }) : onLeave())} />;
     case 'pick': {
-      // Como a escolha de rota: a última fala do evento (ao voltar pelo menu) e um botão por resposta.
+      // A última fala do evento (ao voltar pelo menu) e um botão por resposta.
       const back = phase.back;
       return (
         <Dialogue key="pick" {...common} scene={phase.scene} onDone={() => {}}>

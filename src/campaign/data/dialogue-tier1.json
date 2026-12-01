@@ -1,5 +1,5 @@
 {
- "_comment": "Correções das falas do Tier 1 do nativo. O copy_campaign_data.py troca só os momentos listados aqui (o resto continua vindo do nativo). A carta-assinatura só chega na 5ª vitória e o prêmio de cada vitória é sorteado do deck do oponente: nenhuma fala de vitória pode entregar uma carta. Os laços (change lacos-ate-o-fim) trazem aqui a lista bondEvents completa: os eventos 1 a 4 do nativo com o texto intacto, a escolha de resposta (pick) de cada um menos o 3º, e os eventos 5 (Tier 2) e 6 (Tier 3, uma versão por rota).",
+ "_comment": "Correções das falas do Tier 1 do nativo. O copy_campaign_data.py troca só os momentos listados aqui (o resto continua vindo do nativo). A carta-assinatura só chega na 5ª vitória e o prêmio de cada vitória é sorteado do deck do oponente: nenhuma fala de vitória pode entregar uma carta. Os laços são só de amizade (change lacos-so-amizade): cada amigo tem um problema que o jogador ajuda a resolver ao longo dos 6 eventos (Tristan, a moto; Téa, o emprego e Nova York; Joey, a casa; Bakura, o RPG; Yugi, a loja do vovô). Este arquivo traz a lista bondEvents completa (todos com a resposta, pick), as saudações de laço (close e friendship) e o epílogo, que substituem os do nativo.",
  "duelists": {
   "tristan": {
    "firstWin": [
@@ -9,147 +9,151 @@
    ],
    "bondEvents": [
     {
-     "title": "Treino escondido",
+     "title": "A moto que não pega",
      "before": [
-      { "speaker": "tristan", "expression": "neutral", "text": "Psiu, {nome}! Aqui atrás do ginásio. Ninguém pode saber que eu tô treinando, principalmente o Joey." },
-      { "speaker": "player", "expression": "surprised", "text": "Treinando escondido? Por quê?" },
-      { "speaker": "tristan", "expression": "blushing", "text": "Porque se ele souber que eu levo isso a sério, vai me zoar até a formatura. Bora duelar?" }
+      { "speaker": "tristan", "expression": "sad", "text": "{nome}, me dá uma mão aqui? Essa lata velha morreu no meio da rua e eu tô empurrando desde a esquina." },
+      { "speaker": "player", "expression": "surprised", "text": "Você tem uma moto?!" },
+      { "speaker": "tristan", "expression": "neutral", "text": "Tenho uma moto parada, que é diferente. Comprei de um vizinho com cada moeda que eu juntei. E agora ela não pega." },
+      { "speaker": "tristan", "expression": "angry", "text": "A oficina quer um dinheiro que eu não tenho. Bora duelar, que eu preciso esfriar a cabeça." }
      ],
      "after": [
-      { "speaker": "tristan", "expression": "surprised", "text": "Perdi de novo... mas agora eu entendi onde errei. Você joga pensando três jogadas na frente." },
-      { "speaker": "player", "expression": "happy", "text": "Você também melhorou muito desde o primeiro duelo." },
-      { "speaker": "tristan", "expression": "happy", "text": "Então tá: amanhã tem mais treino. E esse segredo fica só entre a gente." }
+      { "speaker": "tristan", "expression": "happy", "text": "Ufa. Perder pra você ainda é melhor que ficar olhando pra essa moto." },
+      { "speaker": "player", "expression": "neutral", "text": "E se a gente tentar consertar? Deve ter algum jeito." },
+      { "speaker": "tristan", "expression": "surprised", "text": "A gente? Você entende de moto?" }
      ],
      "pick": {
       "options": [
        {
-        "label": "Prometido. E amanhã eu trago mais desafios pra você.",
+        "label": "Não entendo nada. Mas aprendo junto com você.",
         "tone": "good",
         "then": [
-         { "speaker": "tristan", "expression": "happy", "text": "Isso! Treino secreto oficial. Até senha a gente vai ter." }
-        ]
-       },
-       {
-        "label": "Tá bom. Mas um dia você vai ter que contar pro Joey.",
-        "tone": "neutral",
-        "then": [
-         { "speaker": "tristan", "expression": "neutral", "text": "Um dia. Quando eu vencer ele. Aí a história fica melhor." }
-        ]
-       },
-       {
-        "label": "Sei não... segredo dá trabalho.",
-        "tone": "bad",
-        "then": [
-         { "speaker": "tristan", "expression": "sad", "text": "Ah, qual é, {nome}. Só esse, vai. Eu juro que não peço mais nenhum." }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "title": "A aposta do intervalo",
-     "before": [
-      { "speaker": "tristan", "expression": "sad", "text": "{nome}, fiz besteira. Apostei com o Joey que eu vencia alguém forte antes do fim da semana." },
-      { "speaker": "player", "expression": "surprised", "text": "E esse alguém forte sou eu?" },
-      { "speaker": "tristan", "expression": "happy", "text": "Claro! Se eu chegar perto de te vencer, já posso contar vantagem. Sem pegar leve, hein?" }
-     ],
-     "after": [
-      { "speaker": "tristan", "expression": "sad", "text": "Não deu. Vou ter que pagar o lanche do Joey a semana inteira." },
-      { "speaker": "player", "expression": "happy", "text": "Mas você quase me venceu. Conta isso pra ele." },
-      { "speaker": "tristan", "expression": "happy", "text": "\"Quase venci {nome}\"... É, soa bem melhor do que \"perdi\". Valeu pela ideia!" }
-     ],
-     "pick": {
-      "options": [
-       {
-        "label": "E se ele reclamar, eu divido o lanche com você.",
-        "tone": "good",
-        "then": [
-         { "speaker": "tristan", "expression": "happy", "text": "Fechado! Assim a dívida cai pela metade e a amizade dobra." }
-        ]
-       },
-       {
-        "label": "Da próxima vez, aposta só refrigerante.",
-        "tone": "neutral",
-        "then": [
-         { "speaker": "tristan", "expression": "neutral", "text": "Anotado. Aposta pequena, derrota pequena." }
-        ]
-       },
-       {
-        "label": "Bem feito, quem mandou apostar?",
-        "tone": "bad",
-        "then": [
-         { "speaker": "tristan", "expression": "angry", "text": "Ei! Eu vim aqui atrás de apoio, não de sermão!" }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "title": "O ginásio vazio",
-     "before": [
-      { "speaker": "tristan", "expression": "neutral", "text": "O ginásio fica tão quieto depois da aula... É bom pra pensar." },
-      { "speaker": "tristan", "expression": "sad", "text": "Sabe, a vida toda eu fui o amigo que entra na briga. Mas nos duelos eu sempre fico só torcendo." },
-      { "speaker": "player", "expression": "neutral", "text": "Então hoje você duela por você mesmo." },
-      { "speaker": "tristan", "expression": "angry", "text": "É isso! Vem com tudo, {nome}!" }
-     ],
-     "after": [
-      { "speaker": "tristan", "expression": "sad", "text": "Mesmo perdendo, foi a primeira vez que eu senti que tava lutando do jeito certo." },
-      { "speaker": "tristan", "expression": "blushing", "text": "E foi por sua causa. Fica estranho eu dizer isso? Você é importante pra mim, {nome}." }
-     ],
-     "choice": {
-      "friendship": {
-       "label": "Você também é importante pra mim. Amizade pra valer, Tristan.",
-       "then": [
-        { "speaker": "tristan", "expression": "happy", "text": "Amizade pra valer! Agora ninguém segura a gente." }
-       ]
-      },
-      "romance": {
-       "label": "Não fica estranho, não. Eu gosto muito de estar com você, Tristan.",
-       "then": [
-        { "speaker": "tristan", "expression": "surprised", "text": "Sério?! Eu... caramba, {nome}." },
-        { "speaker": "tristan", "expression": "blushing", "text": "Acho que eu vou passar o resto do dia sorrindo à toa." }
-       ]
-      }
-     }
-    },
-    {
-     "title": "Do lado de dentro da arena",
-     "friendship": {
-      "before": [
-       { "speaker": "tristan", "expression": "happy", "text": "{nome}, decidi: amanhã eu desafio o Joey na frente da turma toda." },
-       { "speaker": "tristan", "expression": "neutral", "text": "Mas antes quero um último teste. Duela comigo como se fosse a final?" },
-       { "speaker": "player", "expression": "happy", "text": "Pode vir. Sem pegar leve." }
-      ],
-      "after": [
-       { "speaker": "tristan", "expression": "happy", "text": "Esse foi o melhor duelo que eu já joguei, mesmo perdendo." },
-       { "speaker": "tristan", "expression": "neutral", "text": "Toma. É o meu Comandante Cibernético, a primeira peça da minha máquina." },
-       { "speaker": "player", "expression": "surprised", "text": "Mas ele é o coração do seu deck!" },
-       { "speaker": "tristan", "expression": "happy", "text": "Por isso mesmo. Sem você, eu nunca ia ter coragem. Amanhã eu vou com tudo!" }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "tristan", "expression": "blushing", "text": "{nome}, a turma montou uma barraca de duelos no festival da escola. Quer ir... comigo?" },
-       { "speaker": "player", "expression": "blushing", "text": "Quero. Muito." },
-       { "speaker": "tristan", "expression": "happy", "text": "Então tá combinado! Mas primeiro um duelo na barraca, pra dar sorte." }
-      ],
-      "after": [
-       { "speaker": "tristan", "expression": "blushing", "text": "Eu ensaiei isso a semana inteira e esqueci tudo. Então vai do jeito que sair." },
-       { "speaker": "tristan", "expression": "blushing", "text": "Eu gosto de você, {nome}. Não é só amizade. É de verdade." },
-       { "speaker": "player", "expression": "blushing", "text": "Eu também gosto de você, Tristan." },
-       { "speaker": "tristan", "expression": "happy", "text": "Fica com o meu Comandante Cibernético. Assim um pedaço do meu deck vai sempre com você." }
-      ]
-     },
-     "pick": {
-      "options": [
-       {
-        "label": "Vou cuidar dele como se fosse o meu deck inteiro.",
-        "tone": "good",
-        "then": [
-         { "speaker": "tristan", "expression": "happy", "text": "Eu sabia que podia confiar em você. Ele tá em boas mãos." }
+         { "speaker": "tristan", "expression": "happy", "text": "Ha! Então somos dois. Amanhã eu trago a caixa de ferramentas do meu pai." }
         ],
         "remember": [
-         { "speaker": "tristan", "expression": "neutral", "text": "Sabe aquele Comandante Cibernético? Eu sempre soube que você ia cuidar bem dele." }
+         { "speaker": "tristan", "expression": "happy", "text": "Lembra quando você disse que não entendia nada de moto, mas aprendia comigo? A gente aprendeu mesmo." }
+        ]
+       },
+       {
+        "label": "Não. Mas dá pra procurar um manual.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "tristan", "expression": "neutral", "text": "Manual... Boa. Deve ter um na biblioteca, perto dos livros que eu nunca peguei." }
+        ]
+       },
+       {
+        "label": "Vende ela e compra outra, ué.",
+        "tone": "bad",
+        "then": [
+         { "speaker": "tristan", "expression": "sad", "text": "Vender? Ela é a primeira coisa que eu comprei sozinho, {nome}." }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "title": "O ferro-velho",
+     "before": [
+      { "speaker": "tristan", "expression": "happy", "text": "Achei o problema! É a bobina de ignição. E o ferro-velho do seu Hiroshi tem uma igualzinha." },
+      { "speaker": "tristan", "expression": "neutral", "text": "Só que tem que cavar no meio da pilha pra achar. Vem comigo?" },
+      { "speaker": "player", "expression": "happy", "text": "Vou. Mas quem perder o duelo carrega a peça." },
+      { "speaker": "tristan", "expression": "angry", "text": "Fechado! Vai ser você carregando, pode escrever." }
+     ],
+     "after": [
+      { "speaker": "tristan", "expression": "sad", "text": "Tá, tá. Eu carrego. Perdi justo, mas carrego reclamando." },
+      { "speaker": "player", "expression": "happy", "text": "Olha ali, embaixo daquela porta de carro! Não é a bobina?" },
+      { "speaker": "tristan", "expression": "happy", "text": "É ela! E o seu Hiroshi fez pela metade do preço quando viu a gente cavando juntos." }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "A outra metade eu pago. Sócio de moto divide tudo.",
+        "tone": "good",
+        "then": [
+         { "speaker": "tristan", "expression": "happy", "text": "Sócio de moto! Isso merece um adesivo no tanque." }
+        ],
+        "remember": [
+         { "speaker": "tristan", "expression": "happy", "text": "Ainda tem o adesivo de sócio no tanque, viu? Metade dessa moto é sua." }
+        ]
+       },
+       {
+        "label": "Sorte a nossa. Agora é só instalar.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "tristan", "expression": "neutral", "text": "Só instalar... Você fala como se fosse fácil. Mas com você fica." }
+        ]
+       },
+       {
+        "label": "Peça de ferro-velho? Vai quebrar de novo.",
+        "tone": "bad",
+        "then": [
+         { "speaker": "tristan", "expression": "angry", "text": "Ei, peça velha também funciona! Olha eu aqui, funcionando." }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "title": "Graxa até o cotovelo",
+     "before": [
+      { "speaker": "tristan", "expression": "neutral", "text": "Peça no lugar, manual aberto... e eu sem coragem de girar a chave." },
+      { "speaker": "tristan", "expression": "sad", "text": "Sabe, a vida toda eu fui o amigo que entra na briga. Mas quando é pra fazer alguma coisa por mim, eu travo." },
+      { "speaker": "player", "expression": "neutral", "text": "Você não tá sozinho. Duela comigo e depois a gente gira essa chave junto." }
+     ],
+     "after": [
+      { "speaker": "tristan", "expression": "surprised", "text": "Perdi, mas fiquei com a cabeça leve. Que esquisito." },
+      { "speaker": "tristan", "expression": "happy", "text": "Segura a lanterna, {nome}? Eu giro a chave." },
+      { "speaker": "player", "expression": "happy", "text": "Pode girar. Tô aqui." },
+      { "speaker": "tristan", "expression": "surprised", "text": "Ela tossiu! Ela tossiu, {nome}! Ainda não pegou, mas tossiu!" }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "Tossir já é meio caminho. Amanhã ela ronca.",
+        "tone": "good",
+        "then": [
+         { "speaker": "tristan", "expression": "happy", "text": "Amanhã ela ronca! Vou dormir abraçado no manual." }
+        ]
+       },
+       {
+        "label": "Deve faltar regular alguma coisa.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "tristan", "expression": "neutral", "text": "O carburador, aposto. Amanhã eu olho com calma." }
+        ]
+       },
+       {
+        "label": "Ou ela só tá pedindo pra se aposentar.",
+        "tone": "bad",
+        "then": [
+         { "speaker": "tristan", "expression": "sad", "text": "Não fala assim perto dela. Ela escuta." }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "title": "A primeira volta",
+     "before": [
+      { "speaker": "tristan", "expression": "happy", "text": "{nome}! Ouviu esse ronco? É ela! Pegou de primeira hoje de manhã!" },
+      { "speaker": "tristan", "expression": "neutral", "text": "E amanhã eu chego de moto e desafio o Joey na frente da turma toda. Mas antes, um último teste. Duela comigo como se fosse a final?" },
+      { "speaker": "player", "expression": "happy", "text": "Pode vir. Sem pegar leve." }
+     ],
+     "after": [
+      { "speaker": "tristan", "expression": "happy", "text": "Esse foi o melhor duelo que eu já joguei, mesmo perdendo." },
+      { "speaker": "tristan", "expression": "neutral", "text": "Toma. É o meu Comandante Cibernético, a primeira peça da minha máquina." },
+      { "speaker": "player", "expression": "surprised", "text": "Mas ele é o coração do seu deck!" },
+      { "speaker": "tristan", "expression": "happy", "text": "Por isso mesmo. Sem você, a moto ainda tava parada e eu ainda tava travado. Agora sobe aí, que a primeira volta é nossa!" }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "Vou cuidar dele como a gente cuidou da moto.",
+        "tone": "good",
+        "then": [
+         { "speaker": "tristan", "expression": "happy", "text": "Então ele tá em boas mãos. As mãos mais sujas de graxa da cidade." }
+        ],
+        "remember": [
+         { "speaker": "tristan", "expression": "neutral", "text": "Sabe aquele Comandante Cibernético? Eu sempre soube que você ia cuidar bem dele, igual cuidou da moto." }
         ]
        },
        {
@@ -173,14 +177,13 @@
      "title": "Uma carta da Serenity",
      "before": [
       { "speaker": "tristan", "expression": "neutral", "text": "{nome}, o Joey foi pro Reino dos Duelistas. Ele quer o prêmio pra pagar a cirurgia da irmã dele, a Serenity." },
-      { "speaker": "tristan", "expression": "sad", "text": "Eu queria ter ido junto. Mas fiquei aqui, de olho pra ninguém mexer com a família dele enquanto isso." },
-      { "speaker": "tristan", "expression": "blushing", "text": "E... a Serenity me mandou uma carta agradecendo. Uma carta. Pra mim." },
-      { "speaker": "player", "expression": "happy", "text": "Alguém tá todo bobo." },
-      { "speaker": "tristan", "expression": "angry", "text": "Não tô nada! Duela comigo antes que eu fique ainda mais vermelho." }
+      { "speaker": "tristan", "expression": "sad", "text": "Eu queria ter ido junto. Mas fiquei pra levar a mãe deles no hospital de moto, toda semana. Alguém tinha que ficar." },
+      { "speaker": "tristan", "expression": "neutral", "text": "E a Serenity me mandou uma carta perguntando do irmão. Não sei o que responder. Duela comigo? No meio do duelo, as palavras aparecem." }
      ],
      "after": [
       { "speaker": "tristan", "expression": "happy", "text": "Valeu. Duelar com você me deixa com a cabeça no lugar." },
-      { "speaker": "tristan", "expression": "neutral", "text": "Eu respondi a carta dela. Escrevi que o Joey vai voltar campeão. Será que eu fiz bem?" }
+      { "speaker": "player", "expression": "neutral", "text": "Escreve o que você me contou: que o Joey tá lutando por ela." },
+      { "speaker": "tristan", "expression": "neutral", "text": "Então tá. Escrevi que o Joey vai voltar campeão. Será que eu fiz bem?" }
      ],
      "pick": {
       "options": [
@@ -191,7 +194,7 @@
          { "speaker": "tristan", "expression": "happy", "text": "É isso! Quando o Joey voltar, a gente faz uma festa pros dois." }
         ],
         "remember": [
-         { "speaker": "tristan", "expression": "blushing", "text": "A Serenity mandou outra carta, sabia? Disse que guardou a minha resposta. E que eu tinha razão sobre o Joey." }
+         { "speaker": "tristan", "expression": "happy", "text": "A Serenity mandou outra carta, sabia? Disse que guardou a minha resposta. E que eu tinha razão sobre o Joey." }
         ]
        },
        {
@@ -213,42 +216,27 @@
     },
     {
      "title": "Na linha de frente",
-     "friendship": {
-      "before": [
-       { "speaker": "tristan", "expression": "angry", "text": "A Batalha da Cidade tá cheia desses Caçadores Raros, {nome}. Eles roubam as cartas raras de quem perde." },
-       { "speaker": "tristan", "expression": "neutral", "text": "Eu não duelo no torneio, mas não vou ficar parado. Vou ficar de olho em cada beco perto do Yugi e do Joey." },
-       { "speaker": "tristan", "expression": "happy", "text": "Só que antes quero ter certeza de que o meu deck aguenta. Um duelo pra valer?" },
-       { "speaker": "player", "expression": "happy", "text": "Pra valer. Vem." }
-      ],
-      "after": [
-       { "speaker": "tristan", "expression": "happy", "text": "Isso! Se aparecer um Caçador Raro na minha frente, ele vai ter uma surpresa." },
-       { "speaker": "player", "expression": "happy", "text": "Você mudou muito desde aquele treino atrás do ginásio." },
-       { "speaker": "tristan", "expression": "neutral", "text": "Mudei. Antes eu só entrava na briga. Agora eu sei por que eu luto: pelos meus amigos. Por você também." }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "tristan", "expression": "blushing", "text": "{nome}, a cidade virou um torneio gigante. Tem duelo em cada esquina... e eu só consigo pensar em você." },
-       { "speaker": "tristan", "expression": "neutral", "text": "Hoje eu vou te acompanhar até o fim do dia, aonde você for. Ninguém mexe com você enquanto eu estiver por perto." },
-       { "speaker": "player", "expression": "blushing", "text": "Meu guarda-costas particular?" },
-       { "speaker": "tristan", "expression": "happy", "text": "O melhor da cidade! Mas antes, um duelo. Pra mostrar que eu também sei lutar com cartas." }
-      ],
-      "after": [
-       { "speaker": "tristan", "expression": "blushing", "text": "Do alto da torre do relógio dá pra ver os telões do torneio. Ficou tudo pequeno lá embaixo." },
-       { "speaker": "tristan", "expression": "blushing", "text": "Eu entrei nessa batalha pra proteger os meus amigos. Mas, no fim, quem me deu coragem foi você." },
-       { "speaker": "player", "expression": "blushing", "text": "Então a gente se protege. Um ao outro." }
-      ]
-     },
+     "before": [
+      { "speaker": "tristan", "expression": "angry", "text": "A Batalha da Cidade tá cheia desses Caçadores Raros, {nome}. Eles roubam as cartas raras de quem perde." },
+      { "speaker": "tristan", "expression": "neutral", "text": "E a Serenity chegou hoje pra ver o Joey nas finais. Eu vou buscar ela de moto no hospital e levar até o dirigível." },
+      { "speaker": "tristan", "expression": "happy", "text": "Só que antes quero ter certeza de que o meu deck aguenta, caso algum Caçador cruze o caminho. Um duelo pra valer?" },
+      { "speaker": "player", "expression": "happy", "text": "Pra valer. Vem." }
+     ],
+     "after": [
+      { "speaker": "tristan", "expression": "happy", "text": "Isso! Se aparecer um Caçador Raro na minha frente, ele vai ter uma surpresa." },
+      { "speaker": "player", "expression": "happy", "text": "Você mudou muito desde aquela moto empurrada no meio da rua." },
+      { "speaker": "tristan", "expression": "neutral", "text": "Mudei. Antes eu só entrava na briga. Agora eu sei consertar as coisas. E sei por quem eu luto: pelos meus amigos. Por você também." }
+     ],
      "pick": {
       "options": [
        {
         "label": "Então a gente segue junto até o fim do torneio.",
         "tone": "good",
         "then": [
-         { "speaker": "tristan", "expression": "happy", "text": "Até o fim. E depois dele também." }
+         { "speaker": "tristan", "expression": "happy", "text": "Até o fim! E a garupa tá reservada pra você." }
         ],
         "remember": [
-         { "speaker": "tristan", "expression": "happy", "text": "E pensar que tudo começou com você me pegando no treino escondido... Lado a lado até aqui." }
+         { "speaker": "tristan", "expression": "happy", "text": "E pensar que tudo começou com uma moto parada no meio da rua... Lado a lado até aqui." }
         ]
        },
        {
@@ -268,6 +256,37 @@
       ]
      }
     }
+   ],
+   "bondGreetings": {
+    "close": [
+     [
+      { "speaker": "tristan", "expression": "happy", "text": "Aí está {o meu parceiro de treino|a minha parceira de treino|quem treina comigo}! O Joey já tá desconfiado, viu?" }
+     ],
+     [
+      { "speaker": "tristan", "expression": "neutral", "text": "{nome}! Guardei um lugar pra você no banco do pátio. Senta aí." }
+     ],
+     [
+      { "speaker": "tristan", "expression": "happy", "text": "Chegou quem eu queria ver. Hoje o deck tá afiado, {nome}." }
+     ]
+    ],
+    "friendship": [
+     [
+      { "speaker": "tristan", "expression": "happy", "text": "E aí, {nome}! Amizade pra valer não tira folga. Se alguém te incomodar, é só me chamar." }
+     ],
+     [
+      { "speaker": "tristan", "expression": "neutral", "text": "Contei pro Joey do nosso treino. Ele riu, mas depois pediu pra treinar junto." }
+     ],
+     [
+      { "speaker": "tristan", "expression": "happy", "text": "Ó o meu sócio de moto! Quando quiser uma carona, o tanque tá cheio." }
+     ]
+    ]
+   },
+   "epilogue": [
+    { "speaker": "tristan", "expression": "happy", "text": "{nome}! Sobe na garupa, que a última volta do mês é nossa." },
+    { "speaker": "tristan", "expression": "happy", "text": "Ah, e adivinha? Duelei com o Joey hoje e deu empate!" },
+    { "speaker": "player", "expression": "happy", "text": "Empate com o Joey? Isso é enorme!" },
+    { "speaker": "tristan", "expression": "neutral", "text": "Ele disse que nunca suou tanto num duelo. E eu sei quem me ensinou a jogar assim. E a consertar moto." },
+    { "speaker": "tristan", "expression": "happy", "text": "Valeu por esses trinta dias. Do lado de dentro da arena é bem melhor." }
    ]
   },
   "tea": {
@@ -288,7 +307,7 @@
      "after": [
       { "speaker": "tea", "expression": "happy", "text": "Promessa selada! E o milk-shake é por minha conta, que funcionária tem desconto." },
       { "speaker": "player", "expression": "happy", "text": "Seu segredo está seguro comigo." },
-      { "speaker": "tea", "expression": "blushing", "text": "Obrigada, {nome}. Fazia tempo que eu não dividia um segredo com alguém." }
+      { "speaker": "tea", "expression": "happy", "text": "Obrigada, {nome}. Fazia tempo que eu não dividia um segredo com alguém." }
      ],
      "pick": {
       "options": [
@@ -319,15 +338,16 @@
     {
      "title": "Passos depois do expediente",
      "before": [
-      { "speaker": "tea", "expression": "blushing", "text": "Ah! {nome}! Eu achei que o salão já estava vazio..." },
+      { "speaker": "tea", "expression": "surprised", "text": "Ah! {nome}! Eu achei que o salão já estava vazio..." },
       { "speaker": "tea", "expression": "happy", "text": "Eu tava ensaiando. Quando o Burger World fecha, o salão vira o meu palco." },
       { "speaker": "player", "expression": "happy", "text": "Dança mais um pouco? Depois a gente duela." },
       { "speaker": "tea", "expression": "happy", "text": "Só se você duelar no ritmo da música!" }
      ],
      "after": [
       { "speaker": "tea", "expression": "neutral", "text": "Posso te contar uma coisa? Eu quero dançar em Nova York. Numa escola de dança de verdade." },
-      { "speaker": "tea", "expression": "blushing", "text": "É por isso que eu trabalho aqui. Cada plantão é um pedacinho da passagem." },
-      { "speaker": "player", "expression": "happy", "text": "É um sonho lindo, Tea." },
+      { "speaker": "tea", "expression": "neutral", "text": "É por isso que eu trabalho aqui. Cada plantão é um pedacinho da passagem." },
+      { "speaker": "tea", "expression": "sad", "text": "Só que o Burger World paga pouco. No ritmo de hoje, eu chego lá com trinta anos." },
+      { "speaker": "player", "expression": "happy", "text": "É um sonho lindo, Tea. E dá pra chegar antes." },
       { "speaker": "tea", "expression": "happy", "text": "Você é a primeira pessoa que não riu quando eu contei." }
      ],
      "pick": {
@@ -346,7 +366,7 @@
         "label": "Por que alguém riria? É um sonho de verdade.",
         "tone": "neutral",
         "then": [
-         { "speaker": "tea", "expression": "blushing", "text": "Porque sonho grande assusta. Mas com você parece menos assustador." }
+         { "speaker": "tea", "expression": "neutral", "text": "Porque sonho grande assusta. Mas com você parece menos assustador." }
         ]
        },
        {
@@ -369,52 +389,52 @@
      "after": [
       { "speaker": "tea", "expression": "surprised", "text": "Você não desistiu nem quando eu tava ganhando. Como você faz isso?" },
       { "speaker": "player", "expression": "happy", "text": "Do mesmo jeito que você vai chegar em Nova York: um passo de cada vez." },
-      { "speaker": "tea", "expression": "blushing", "text": "{nome}... Você sempre sabe o que dizer. Eu nem sei o que eu faria sem você." }
+      { "speaker": "player", "expression": "neutral", "text": "E o primeiro passo é um emprego que pague melhor. Deixa comigo, eu vou perguntar por aí." },
+      { "speaker": "tea", "expression": "surprised", "text": "Você faria isso por mim?" }
      ],
-     "choice": {
-      "friendship": {
-       "label": "Pode contar comigo, Tea. Pra isso serve a amizade.",
-       "then": [
-        { "speaker": "tea", "expression": "happy", "text": "Amizade e milk-shake, a melhor dupla! Senta aí, que hoje é por minha conta." }
-       ]
-      },
-      "romance": {
-       "label": "Eu também não sei o que faria sem você, Tea.",
-       "then": [
-        { "speaker": "tea", "expression": "surprised", "text": "Ah... Você disse isso mesmo?" },
-        { "speaker": "tea", "expression": "blushing", "text": "Meu coração disparou. Olha só, eu tô até sem graça." }
-       ]
-      }
+     "pick": {
+      "options": [
+       {
+        "label": "Já tô fazendo. Amanhã começo pelo vovô do Yugi, ele conhece a cidade inteira.",
+        "tone": "good",
+        "then": [
+         { "speaker": "tea", "expression": "happy", "text": "O vovô Solomon! Ele conhece mesmo todo mundo. Ai, {nome}, nem acredito." }
+        ],
+        "remember": [
+         { "speaker": "tea", "expression": "happy", "text": "Foi você que bateu na porta do vovô Solomon por mim. Eu nunca ia ter coragem sozinha." }
+        ]
+       },
+       {
+        "label": "Posso tentar. Não prometo nada.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "tea", "expression": "neutral", "text": "Tentar já é mais do que todo mundo fez. Obrigada." }
+        ]
+       },
+       {
+        "label": "Mas aí você teria que largar o Burger World...",
+        "tone": "bad",
+        "then": [
+         { "speaker": "tea", "expression": "sad", "text": "E daí? Eu gosto do milk-shake, não do salário, {nome}." }
+        ]
+       }
+      ]
      }
     },
     {
-     "title": "A noite de folga",
-     "friendship": {
-      "before": [
-       { "speaker": "tea", "expression": "happy", "text": "Hoje é minha folga, {nome}! E eu vou gravar a fita da audição pra escola de dança." },
-       { "speaker": "tea", "expression": "sad", "text": "Só que eu tô tremendo inteira. Um duelo antes, pra acalmar?" },
-       { "speaker": "player", "expression": "happy", "text": "Um duelo e depois a fita. Combinado." }
-      ],
-      "after": [
-       { "speaker": "tea", "expression": "happy", "text": "Pronto, gravei! E não errei nenhum passo!" },
-       { "speaker": "tea", "expression": "neutral", "text": "Toma a minha Amizade Brilhante. É a minha carta favorita, porque ela fala da gente." },
-       { "speaker": "player", "expression": "surprised", "text": "Tem certeza, Tea?" },
-       { "speaker": "tea", "expression": "happy", "text": "Absoluta. Onde eu estiver, quero que você lembre que a nossa amizade brilha." }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "tea", "expression": "blushing", "text": "Hoje é minha folga. Então hoje eu sento do outro lado do balcão... com você, se quiser." },
-       { "speaker": "player", "expression": "blushing", "text": "É um encontro?" },
-       { "speaker": "tea", "expression": "blushing", "text": "Pode ser um encontro. Mas primeiro um duelo, que eu tô nervosa demais pra comer." }
-      ],
-      "after": [
-       { "speaker": "tea", "expression": "blushing", "text": "Eu passei a semana inteira pensando em como dizer isso." },
-       { "speaker": "tea", "expression": "blushing", "text": "Eu gosto de você, {nome}. Muito. Mais do que eu consigo explicar dançando." },
-       { "speaker": "player", "expression": "blushing", "text": "Eu também gosto de você, Tea." },
-       { "speaker": "tea", "expression": "happy", "text": "Então fica com a minha Amizade Brilhante. Foi assim que tudo começou entre a gente." }
-      ]
-     },
+     "title": "A indicação",
+     "before": [
+      { "speaker": "tea", "expression": "surprised", "text": "{nome}! O vovô do Yugi falou com a dona da escola de dança da estação. Ela precisa de monitora pras turmas das crianças!" },
+      { "speaker": "tea", "expression": "happy", "text": "Paga o dobro do Burger World. E eu ainda danço o dia inteiro!" },
+      { "speaker": "tea", "expression": "sad", "text": "A entrevista é hoje e eu tô tremendo inteira. Um duelo antes, pra acalmar?" },
+      { "speaker": "player", "expression": "happy", "text": "Um duelo e depois a entrevista. Combinado." }
+     ],
+     "after": [
+      { "speaker": "tea", "expression": "happy", "text": "Consegui! Começo segunda! E ela disse que eu posso usar a sala pra gravar a fita da audição!" },
+      { "speaker": "tea", "expression": "neutral", "text": "Toma a minha Amizade Brilhante. É a minha carta favorita, porque ela fala da gente." },
+      { "speaker": "player", "expression": "surprised", "text": "Tem certeza, Tea?" },
+      { "speaker": "tea", "expression": "happy", "text": "Absoluta. Você abriu essa porta pra mim. Onde eu estiver, quero que você lembre que a nossa amizade brilha." }
+     ],
      "pick": {
       "options": [
        {
@@ -445,7 +465,7 @@
      "title": "O símbolo da amizade",
      "before": [
       { "speaker": "tea", "expression": "neutral", "text": "{nome}, o Yugi foi pro Reino dos Duelistas pra salvar o avô. O Joey e o Tristan foram atrás." },
-      { "speaker": "tea", "expression": "sad", "text": "Eu fiquei. Alguém tinha que cobrir o meu turno no Burger World... mas eu me sinto deixada pra trás." },
+      { "speaker": "tea", "expression": "sad", "text": "Eu fiquei. Não dava pra faltar logo na primeira semana do emprego novo... mas eu me sinto deixada pra trás." },
       { "speaker": "tea", "expression": "neutral", "text": "Eles mandam notícias pelo telefone. Disseram que o Yugi já venceu três duelistas." },
       { "speaker": "player", "expression": "happy", "text": "E você aqui, torcendo por todos eles." },
       { "speaker": "tea", "expression": "happy", "text": "Torcer cansa! Duela comigo, que eu preciso gastar essa energia." }
@@ -485,28 +505,15 @@
     },
     {
      "title": "A audição ao vivo",
-     "friendship": {
-      "before": [
-       { "speaker": "tea", "expression": "happy", "text": "{nome}! A escola de dança respondeu a minha fita: eles querem me ver dançar ao vivo!" },
-       { "speaker": "tea", "expression": "sad", "text": "Só que a audição é no mesmo dia da final da Batalha da Cidade. Eu não quero deixar o Yugi sem torcida." },
-       { "speaker": "player", "expression": "neutral", "text": "Duela comigo. Às vezes a resposta aparece no meio do duelo." }
-      ],
-      "after": [
-       { "speaker": "tea", "expression": "neutral", "text": "Decidi. Vou na final do Yugi de manhã e pego o trem pra audição de tarde. Vai ser corrido, mas dá." },
-       { "speaker": "tea", "expression": "happy", "text": "Ninguém fica pra trás. Nem os meus amigos, nem o meu sonho." }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "tea", "expression": "blushing", "text": "{nome}, a escola de dança me chamou pra audição ao vivo. Você é a primeira pessoa pra quem eu conto." },
-       { "speaker": "tea", "expression": "sad", "text": "E se eu for pra Nova York? A gente... como fica?" },
-       { "speaker": "player", "expression": "blushing", "text": "Duela comigo. Depois a gente pensa nisso juntos." }
-      ],
-      "after": [
-       { "speaker": "tea", "expression": "blushing", "text": "Durante o duelo eu percebi uma coisa. Distância não apaga o que a gente tem." },
-       { "speaker": "tea", "expression": "happy", "text": "Eu vou pra audição. E você vai comigo até a estação, segurando a minha mão. Combinado?" }
-      ]
-     },
+     "before": [
+      { "speaker": "tea", "expression": "happy", "text": "{nome}! A escola de dança respondeu a minha fita: eles querem me ver dançar ao vivo!" },
+      { "speaker": "tea", "expression": "sad", "text": "Só que a audição é no mesmo dia da final da Batalha da Cidade. Eu não quero deixar o Yugi sem torcida." },
+      { "speaker": "player", "expression": "neutral", "text": "Duela comigo. Às vezes a resposta aparece no meio do duelo." }
+     ],
+     "after": [
+      { "speaker": "tea", "expression": "neutral", "text": "Decidi. Vou na final do Yugi de manhã e pego o trem pra audição de tarde. Vai ser corrido, mas dá." },
+      { "speaker": "tea", "expression": "happy", "text": "E a passagem do trem saiu do salário novo. Ninguém fica pra trás: nem os meus amigos, nem o meu sonho." }
+     ],
      "pick": {
       "options": [
        {
@@ -516,7 +523,7 @@
          { "speaker": "tea", "expression": "happy", "text": "Com você na torcida, eu danço até de olhos fechados." }
         ],
         "remember": [
-         { "speaker": "tea", "expression": "blushing", "text": "Naquele dia corrido, entre a final e a audição, você esteve comigo o tempo todo. Eu nunca vou esquecer." }
+         { "speaker": "tea", "expression": "happy", "text": "Naquele dia corrido, entre a final e a audição, você esteve comigo o tempo todo. Eu nunca vou esquecer." }
         ]
        },
        {
@@ -536,6 +543,34 @@
       ]
      }
     }
+   ],
+   "bondGreetings": {
+    "close": [
+     [
+      { "speaker": "tea", "expression": "happy", "text": "{nome}! Guardei a mesa perto da janela pra você." }
+     ],
+     [
+      { "speaker": "tea", "expression": "happy", "text": "Ainda bem que você veio. O turno tava um tédio sem ninguém pra conversar." }
+     ],
+     [
+      { "speaker": "tea", "expression": "happy", "text": "Quer provar o milk-shake novo? É segredo da casa, igual a mim." }
+     ]
+    ],
+    "friendship": [
+     [
+      { "speaker": "tea", "expression": "happy", "text": "Oi, {nome}! Ensaiei uma coreografia nova. Depois você vê e me diz a verdade, tá?" }
+     ],
+     [
+      { "speaker": "tea", "expression": "neutral", "text": "O pote da passagem tá mais cheio. E foi você que me lembrou de não desistir." }
+     ]
+    ]
+   },
+   "epilogue": [
+    { "speaker": "tea", "expression": "neutral", "text": "A escola de dança já fechou. Último dia da sua maratona de duelos, né?" },
+    { "speaker": "tea", "expression": "happy", "text": "O pote da passagem encheu, sabia? Com o salário novo, ainda sobrou pra um milk-shake." },
+    { "speaker": "tea", "expression": "happy", "text": "Ainda não sei a resposta da audição, mas sabe de uma coisa? Eu vou continuar tentando." },
+    { "speaker": "player", "expression": "happy", "text": "E eu vou continuar torcendo." },
+    { "speaker": "tea", "expression": "happy", "text": "Eu sei. É por isso que eu não tenho mais medo, {nome}." }
    ]
   },
   "joey": {
@@ -554,8 +589,9 @@
      ],
      "after": [
       { "speaker": "joey", "expression": "sad", "text": "Perdi o recorde E o duelo. Hoje não é o meu dia." },
-      { "speaker": "player", "expression": "happy", "text": "Foi por pouco nos dois." },
-      { "speaker": "joey", "expression": "happy", "text": "É, foi! Sabe de uma coisa? Gostei de você. Amanhã tem revanche!" }
+      { "speaker": "player", "expression": "happy", "text": "Foi por pouco nos dois. Mas já tá tarde, você não vai pra casa?" },
+      { "speaker": "joey", "expression": "neutral", "text": "Casa? Daqui a pouco. Lá não tem nada pra fazer mesmo." },
+      { "speaker": "joey", "expression": "happy", "text": "Sabe de uma coisa? Gostei de você. Amanhã tem revanche!" }
      ],
      "pick": {
       "options": [
@@ -593,6 +629,7 @@
      "after": [
       { "speaker": "joey", "expression": "surprised", "text": "Caramba, {nome}, você viu aquela jogada que eu quase fiz?" },
       { "speaker": "player", "expression": "neutral", "text": "Vi. Se você esperar mais um turno, ela funciona." },
+      { "speaker": "joey", "expression": "neutral", "text": "Vou treinar isso hoje à noite no sofá do Tristan. Ando dormindo lá de vez em quando." },
       { "speaker": "joey", "expression": "happy", "text": "Esperar um turno... Paciência nunca foi o meu forte, mas eu vou tentar!" }
      ],
      "pick": {
@@ -633,52 +670,57 @@
      ],
      "after": [
       { "speaker": "joey", "expression": "neutral", "text": "Sabe que funcionou? Pela primeira vez hoje, eu me diverti de novo." },
-      { "speaker": "joey", "expression": "blushing", "text": "Valeu por não me deixar sozinho, {nome}. Você é especial, sabia?" }
+      { "speaker": "joey", "expression": "sad", "text": "Não foi só o torneio, sabe. Em casa tá difícil. O meu pai bebe, e quando bebe esquece de tudo. Conta de luz, mercado... de mim." },
+      { "speaker": "joey", "expression": "sad", "text": "Cortaram a luz semana passada. Mas eu tô me virando, não precisa se preocupar." },
+      { "speaker": "player", "expression": "neutral", "text": "Joey, você não precisa dar conta disso sozinho. Dá pra pedir ajuda." }
      ],
-     "choice": {
-      "friendship": {
-       "label": "Pra isso serve a amizade, Joey. Na próxima final, eu tô na torcida.",
-       "then": [
-        { "speaker": "joey", "expression": "happy", "text": "Na torcida, não: do meu lado! Melhores amigos de duelo, combinado?" }
-       ]
-      },
-      "romance": {
-       "label": "Você também é especial pra mim, Joey. Mais do que você imagina.",
-       "then": [
-        { "speaker": "joey", "expression": "surprised", "text": "Mais do que eu imagino? Olha que eu imagino bastante coisa, hein!" },
-        { "speaker": "joey", "expression": "blushing", "text": "Tá, agora eu fiquei vermelho. Não olha pra mim!" }
-       ]
-      }
+     "pick": {
+      "options": [
+       {
+        "label": "A orientadora da escola ajuda nessas coisas. Eu vou junto, se você quiser.",
+        "tone": "good",
+        "then": [
+         { "speaker": "joey", "expression": "surprised", "text": "Junto? Você iria comigo?" },
+         { "speaker": "joey", "expression": "neutral", "text": "Deixa eu pensar um pouco. Mas... valeu por não fazer cara de pena." }
+        ],
+        "remember": [
+         { "speaker": "joey", "expression": "neutral", "text": "Sabe aquela escada do fliperama? Foi ali que você disse que eu não precisava dar conta de tudo sozinho. Eu ainda penso nisso." }
+        ]
+       },
+       {
+        "label": "Enquanto isso, pode jantar lá em casa quando quiser.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "joey", "expression": "happy", "text": "Jantar de graça? Isso eu aceito sem pensar duas vezes!" },
+         { "speaker": "joey", "expression": "neutral", "text": "Valeu, {nome}. Sério." }
+        ]
+       },
+       {
+        "label": "Isso é problema da sua família, Joey. Não é da minha conta.",
+        "tone": "bad",
+        "then": [
+         { "speaker": "joey", "expression": "sad", "text": "É... Tem razão. Esquece que eu falei." }
+        ]
+       }
+      ]
      }
     },
     {
-     "title": "A última ficha",
-     "friendship": {
-      "before": [
-       { "speaker": "joey", "expression": "happy", "text": "{nome}! Gastei a minha última ficha na inscrição da revanche do torneio." },
-       { "speaker": "joey", "expression": "neutral", "text": "Montei o deck com tudo o que você me ensinou. Antes, quero que você teste ele. Sem dó!" },
-       { "speaker": "player", "expression": "happy", "text": "Sem dó. Vamos lá." }
-      ],
-      "after": [
-       { "speaker": "joey", "expression": "happy", "text": "Ele aguentou! Esse deck tá pronto pra qualquer final!" },
-       { "speaker": "joey", "expression": "neutral", "text": "Toma, é o meu Espadachim das Chamas. O meu parceiro de batalha desde o começo." },
-       { "speaker": "player", "expression": "surprised", "text": "Joey, ele é o seu favorito!" },
-       { "speaker": "joey", "expression": "happy", "text": "Por isso mesmo. Parceiro de batalha a gente divide com quem luta do nosso lado." }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "joey", "expression": "blushing", "text": "{nome}, eu juntei fichas a semana inteira. Pulei o lanche e tudo." },
-       { "speaker": "joey", "expression": "blushing", "text": "É pra gente jogar junto hoje. Tipo... um encontro. Se você quiser." },
-       { "speaker": "player", "expression": "blushing", "text": "Eu quero. Mas primeiro um duelo, pra você parar de tremer." }
-      ],
-      "after": [
-       { "speaker": "joey", "expression": "blushing", "text": "Vem cá, na cabine de fotos. Eu preciso falar uma coisa e não quero plateia." },
-       { "speaker": "joey", "expression": "blushing", "text": "Eu gosto de você, {nome}. Não é brincadeira, não é aposta. É de verdade." },
-       { "speaker": "player", "expression": "blushing", "text": "Eu também gosto de você, Joey." },
-       { "speaker": "joey", "expression": "happy", "text": "Sério?! Então fica com o meu Espadachim das Chamas. E com a foto, claro!" }
-      ]
-     },
+     "title": "A conversa na escola",
+     "before": [
+      { "speaker": "joey", "expression": "neutral", "text": "{nome}... Pensei no que você disse. Marquei uma conversa com a orientadora, depois da aula." },
+      { "speaker": "joey", "expression": "sad", "text": "Ela disse que vai chamar uma assistente social. Pra ajudar a minha família, não pra brigar com ninguém." },
+      { "speaker": "joey", "expression": "neutral", "text": "Você vai comigo, né? Mas antes um duelo. Eu tô tremendo mais do que na final." },
+      { "speaker": "player", "expression": "happy", "text": "Vou com você. Um duelo e depois a conversa." }
+     ],
+     "after": [
+      { "speaker": "joey", "expression": "happy", "text": "Pronto, falei tudo. E ninguém me olhou torto." },
+      { "speaker": "joey", "expression": "neutral", "text": "A assistente social vai visitar a gente semana que vem. Vão ajudar com as contas, e ela vai conversar com o meu pai sobre a bebida." },
+      { "speaker": "joey", "expression": "neutral", "text": "Ele não prometeu nada. Mas aceitou a visita, e isso já é muito." },
+      { "speaker": "joey", "expression": "neutral", "text": "Toma, é o meu Espadachim das Chamas. O meu parceiro de batalha desde o começo." },
+      { "speaker": "player", "expression": "surprised", "text": "Joey, ele é o seu favorito!" },
+      { "speaker": "joey", "expression": "happy", "text": "Por isso mesmo. Parceiro de batalha a gente divide com quem luta do nosso lado. E hoje você lutou do meu." }
+     ],
      "pick": {
       "options": [
        {
@@ -710,6 +752,7 @@
      "before": [
       { "speaker": "joey", "expression": "angry", "text": "{nome}, eu vou pro Reino dos Duelistas. Não tem discussão." },
       { "speaker": "joey", "expression": "sad", "text": "A minha irmã, a Serenity, tá perdendo a visão. O prêmio do torneio paga a cirurgia dela." },
+      { "speaker": "joey", "expression": "neutral", "text": "Em casa tá mais tranquilo, com a assistente social acompanhando. Então eu posso ir sem medo." },
       { "speaker": "joey", "expression": "neutral", "text": "Antes de embarcar, quero um último duelo. Contra a pessoa mais forte que eu conheço." },
       { "speaker": "player", "expression": "happy", "text": "Então vem com tudo." }
      ],
@@ -726,7 +769,7 @@
          { "speaker": "joey", "expression": "happy", "text": "Sério? Isso vale mais que o prêmio inteiro, {nome}." }
         ],
         "remember": [
-         { "speaker": "joey", "expression": "blushing", "text": "A Serenity me contou que você ligou pra ela durante o torneio. Ela disse que nunca se sentiu tão perto de mim." }
+         { "speaker": "joey", "expression": "happy", "text": "A Serenity me contou que você ligou pra ela durante o torneio. Ela disse que nunca se sentiu tão perto de mim." }
         ]
        },
        {
@@ -748,28 +791,16 @@
     },
     {
      "title": "Antes do Marik",
-     "friendship": {
-      "before": [
-       { "speaker": "joey", "expression": "happy", "text": "{nome}! Cheguei nas finais da Batalha da Cidade! E a Serenity veio assistir, enxergando tudo!" },
-       { "speaker": "joey", "expression": "neutral", "text": "O próximo é o Marik. Dizem que ele controla as pessoas com aquele Bastão do Milênio. Eu tô com medo, e não tenho vergonha de dizer." },
-       { "speaker": "joey", "expression": "happy", "text": "Por isso eu preciso de um duelo com você. Pra lembrar quem eu sou." }
-      ],
-      "after": [
-       { "speaker": "joey", "expression": "happy", "text": "É isso! Eu sou o Joey Wheeler, e eu não desisto nunca!" },
-       { "speaker": "joey", "expression": "neutral", "text": "Lá do fliperama até as finais... Você esteve em cada passo. Isso eu não esqueço nunca." }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "joey", "expression": "blushing", "text": "{nome}, cheguei nas finais. E a Serenity veio, enxergando. Ela quer te conhecer, sabia? Eu falo de você o tempo todo." },
-       { "speaker": "joey", "expression": "sad", "text": "Amanhã eu enfrento o Marik. Se eu cair, quero que a última coisa boa que eu lembre seja hoje." },
-       { "speaker": "player", "expression": "blushing", "text": "Você não vai cair. Duela comigo." }
-      ],
-      "after": [
-       { "speaker": "joey", "expression": "blushing", "text": "Do convés do dirigível dá pra ver a cidade toda. Eu sabia que ia gostar de te mostrar." },
-       { "speaker": "joey", "expression": "happy", "text": "Amanhã eu vou vencer. Por mim, pela Serenity... e por você." }
-      ]
-     },
+     "before": [
+      { "speaker": "joey", "expression": "happy", "text": "{nome}! Cheguei nas finais da Batalha da Cidade! E a Serenity veio assistir, enxergando tudo!" },
+      { "speaker": "joey", "expression": "neutral", "text": "E o meu pai ligou pra desejar boa sorte. Ele tá indo nas conversas, tá tentando. Faz tempo que eu não ouvia ele assim." },
+      { "speaker": "joey", "expression": "neutral", "text": "O próximo é o Marik. Dizem que ele controla as pessoas com aquele Bastão do Milênio. Eu tô com medo, e não tenho vergonha de dizer." },
+      { "speaker": "joey", "expression": "happy", "text": "Por isso eu preciso de um duelo com você. Pra lembrar quem eu sou." }
+     ],
+     "after": [
+      { "speaker": "joey", "expression": "happy", "text": "É isso! Eu sou o Joey Wheeler, e eu não desisto nunca!" },
+      { "speaker": "joey", "expression": "neutral", "text": "Lá do fliperama até as finais... Você esteve em cada passo. Isso eu não esqueço nunca." }
+     ],
      "pick": {
       "options": [
        {
@@ -799,6 +830,34 @@
       ]
      }
     }
+   ],
+   "bondGreetings": {
+    "close": [
+     [
+      { "speaker": "joey", "expression": "happy", "text": "{nome}! Chegou bem na hora, tô quase batendo o recorde. Dessa vez é sério!" }
+     ],
+     [
+      { "speaker": "joey", "expression": "neutral", "text": "Guardei uma ficha pra você. Só uma, que o dinheiro tá curto." }
+     ],
+     [
+      { "speaker": "joey", "expression": "happy", "text": "Ei, {nome}! Já pensou numa jogada nova pra me ensinar hoje?" }
+     ]
+    ],
+    "friendship": [
+     [
+      { "speaker": "joey", "expression": "happy", "text": "Aí está {o meu melhor amigo|a minha melhor amiga|a minha melhor amizade} de duelo! Bora jogar?" }
+     ],
+     [
+      { "speaker": "joey", "expression": "neutral", "text": "Tô treinando a paciência. Hoje eu já esperei um turno inteiro. Um recorde!" }
+     ]
+    ]
+   },
+   "epilogue": [
+    { "speaker": "joey", "expression": "neutral", "text": "O fliperama tá fechando. Último dia da sua maratona, né?" },
+    { "speaker": "joey", "expression": "happy", "text": "Ganhei a revanche, {nome}! E na final eu esperei um turno, igual você falou." },
+    { "speaker": "player", "expression": "happy", "text": "Eu sabia que você ia conseguir." },
+    { "speaker": "joey", "expression": "neutral", "text": "E sabe o melhor? Hoje eu tô com vontade de ir pra casa. Faz tempo que isso não acontecia." },
+    { "speaker": "joey", "expression": "happy", "text": "Toca aqui! Melhores amigos de duelo, hoje e sempre!" }
    ]
   },
   "bakura": {
@@ -818,7 +877,7 @@
      "after": [
       { "speaker": "bakura", "expression": "happy", "text": "Foi divertido. Há muito tempo eu não me divertia assim." },
       { "speaker": "player", "expression": "happy", "text": "Então vamos repetir." },
-      { "speaker": "bakura", "expression": "blushing", "text": "Eu gostaria muito, {nome}." }
+      { "speaker": "bakura", "expression": "happy", "text": "Eu gostaria muito, {nome}." }
      ],
      "pick": {
       "options": [
@@ -833,7 +892,7 @@
         "label": "Combinado. Aqui no parque, então.",
         "tone": "neutral",
         "then": [
-         { "speaker": "bakura", "expression": "neutral", "text": "No mesmo banco. Vai ser o nosso lugar." }
+         { "speaker": "bakura", "expression": "neutral", "text": "No mesmo banco. Vai ser o nosso ponto de encontro." }
         ]
        },
        {
@@ -856,7 +915,8 @@
      "after": [
       { "speaker": "bakura", "expression": "happy", "text": "Você venceu, então é você quem começa a aventura. O dragão está esperando." },
       { "speaker": "player", "expression": "happy", "text": "Pode mandar o dragão." },
-      { "speaker": "bakura", "expression": "happy", "text": "Ha ha! Fazia tempo que eu não ria assim, {nome}." }
+      { "speaker": "bakura", "expression": "happy", "text": "Ha ha! Fazia tempo que eu não ria assim, {nome}." },
+      { "speaker": "bakura", "expression": "neutral", "text": "Só tem um problema: depois do dragão, eu não sei o que vem. Tenho as regras e as miniaturas, mas a história nunca sai do papel." }
      ],
      "pick": {
       "options": [
@@ -896,59 +956,59 @@
      ],
      "after": [
       { "speaker": "bakura", "expression": "neutral", "text": "Você não foi embora. Mesmo depois do que eu contei." },
-      { "speaker": "bakura", "expression": "blushing", "text": "Eu não quero perder você, {nome}. Você se tornou muito importante para mim." }
+      { "speaker": "player", "expression": "happy", "text": "E não vou. Que tal a gente escrever a história do seu RPG juntos? Aí a gente chama a turma toda pra jogar." },
+      { "speaker": "bakura", "expression": "surprised", "text": "Juntos? Uma aventura de verdade, com todo mundo na mesa?" }
      ],
-     "choice": {
-      "friendship": {
-       "label": "Você não vai me perder, Bakura. Amizade de verdade fica.",
-       "then": [
-        { "speaker": "bakura", "expression": "happy", "text": "Amizade de verdade fica... Vou guardar essas palavras como guardo as minhas miniaturas." }
-       ]
-      },
-      "romance": {
-       "label": "Você também é muito importante pra mim, Bakura. De um jeito especial.",
-       "then": [
-        { "speaker": "bakura", "expression": "surprised", "text": "De um jeito... especial?" },
-        { "speaker": "bakura", "expression": "blushing", "text": "Desculpe, eu fico sem jeito. Mas é um sem jeito feliz." }
-       ]
-      }
+     "pick": {
+      "options": [
+       {
+        "label": "Com todo mundo. E o Joey vai querer ser o rei, pode apostar.",
+        "tone": "good",
+        "then": [
+         { "speaker": "bakura", "expression": "happy", "text": "Ha ha! Então ele vai ter que conquistar o trono. Vou começar o mapa hoje à noite." }
+        ],
+        "remember": [
+         { "speaker": "bakura", "expression": "happy", "text": "Foi você que disse que a gente devia escrever a aventura juntos. Eu nunca tinha tido uma mesa cheia antes." }
+        ]
+       },
+       {
+        "label": "Começa pequeno: só nós dois. Depois a gente chama os outros.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "bakura", "expression": "neutral", "text": "Só nós dois primeiro... É menos assustador assim. Combinado." }
+        ]
+       },
+       {
+        "label": "Escrever dá trabalho. Melhor jogar um pronto.",
+        "tone": "bad",
+        "then": [
+         { "speaker": "bakura", "expression": "sad", "text": "Um pronto... Mas os prontos não têm as minhas miniaturas." }
+        ]
+       }
+      ]
      }
     },
     {
-     "title": "Uma tarde no gramado",
-     "friendship": {
-      "before": [
-       { "speaker": "bakura", "expression": "happy", "text": "{nome}! Chamei todo mundo para jogar RPG aqui no gramado. O Joey já quer ser o rei." },
-       { "speaker": "bakura", "expression": "neutral", "text": "Mas antes, um duelo entre nós dois. Pela tradição." },
-       { "speaker": "player", "expression": "happy", "text": "Pela tradição!" }
-      ],
-      "after": [
-       { "speaker": "bakura", "expression": "happy", "text": "Olha só a mesa cheia... Eu nunca tive isso antes." },
-       { "speaker": "bakura", "expression": "neutral", "text": "Fique com o meu Dian Keto, Mestre da Cura. Para cuidar de você quando eu não puder." },
-       { "speaker": "player", "expression": "surprised", "text": "{Obrigado|Obrigada|Valeu}, Bakura. De verdade." },
-       { "speaker": "bakura", "expression": "happy", "text": "Eu é que agradeço. Agora vamos, que o dragão do Joey não vai se derrotar sozinho." }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "bakura", "expression": "blushing", "text": "Eu... preparei um piquenique. Sanduíches, suco e uma toalha xadrez." },
-       { "speaker": "bakura", "expression": "blushing", "text": "É para nós. Antes, um duelo? Eu fico menos nervoso com as cartas na mão." },
-       { "speaker": "player", "expression": "blushing", "text": "Um duelo, e depois o piquenique." }
-      ],
-      "after": [
-       { "speaker": "bakura", "expression": "blushing", "text": "{nome}, eu ensaiei esta frase enquanto pintava três miniaturas seguidas." },
-       { "speaker": "bakura", "expression": "blushing", "text": "Eu gosto de você. Muito. Com você, eu não tenho medo de nada." },
-       { "speaker": "player", "expression": "blushing", "text": "Eu também gosto de você, Bakura." },
-       { "speaker": "bakura", "expression": "happy", "text": "Então fique com o meu Dian Keto, Mestre da Cura. Ele cuida de quem é importante para mim." }
-      ]
-     },
+     "title": "A aventura no gramado",
+     "before": [
+      { "speaker": "bakura", "expression": "happy", "text": "{nome}! A aventura está pronta: três capítulos, um mapa e um dragão no final. Escrevemos tudo!" },
+      { "speaker": "bakura", "expression": "neutral", "text": "Chamei todo mundo para jogar aqui no gramado. O Joey já quer ser o rei, como você disse." },
+      { "speaker": "bakura", "expression": "neutral", "text": "Mas antes, um duelo entre nós dois. Pela tradição." },
+      { "speaker": "player", "expression": "happy", "text": "Pela tradição!" }
+     ],
+     "after": [
+      { "speaker": "bakura", "expression": "happy", "text": "Olha só a mesa cheia... Eu nunca tive isso antes." },
+      { "speaker": "bakura", "expression": "neutral", "text": "Fique com o meu Dian Keto, Mestre da Cura. Para cuidar de você quando eu não puder." },
+      { "speaker": "player", "expression": "surprised", "text": "{Obrigado|Obrigada|Valeu}, Bakura. De verdade." },
+      { "speaker": "bakura", "expression": "happy", "text": "Eu é que agradeço. Agora vamos, que o dragão que a gente escreveu não vai se derrotar sozinho." }
+     ],
      "pick": {
       "options": [
        {
         "label": "E eu cuido de você também, Bakura.",
         "tone": "good",
         "then": [
-         { "speaker": "bakura", "expression": "blushing", "text": "Ninguém nunca me disse isso. Obrigado, {nome}." }
+         { "speaker": "bakura", "expression": "happy", "text": "Ninguém nunca me disse isso. Obrigado, {nome}." }
         ]
        },
        {
@@ -983,10 +1043,10 @@
      "pick": {
       "options": [
        {
-        "label": "Prometo. Eu vou te chamar de volta, quantas vezes for preciso.",
+        "label": "Prometo. E vou escrever no livro de regras da nossa mesa: ninguém joga sozinho.",
         "tone": "good",
         "then": [
-         { "speaker": "bakura", "expression": "blushing", "text": "Obrigado... Essa promessa vale mais que qualquer item do milênio." }
+         { "speaker": "bakura", "expression": "happy", "text": "Regra número um. Essa promessa vale mais que qualquer item do milênio." }
         ],
         "remember": [
          { "speaker": "bakura", "expression": "neutral", "text": "Teve dias em que a voz do Anel falou mais alto. Mas você sempre me chamou de volta, como prometeu." }
@@ -1011,28 +1071,15 @@
     },
     {
      "title": "O outro Bakura",
-     "friendship": {
-      "before": [
-       { "speaker": "bakura", "expression": "neutral", "text": "Na Batalha da Cidade, o outro eu apareceu. Ele quase machucou os nossos amigos, {nome}." },
-       { "speaker": "bakura", "expression": "sad", "text": "O Yugi conseguiu me trazer de volta. Mas eu fiquei com medo de mim mesmo." },
-       { "speaker": "bakura", "expression": "happy", "text": "Só que hoje eu acordei e pensei: o meu jogo ainda é meu. Duela comigo, do jeito de sempre?" }
-      ],
-      "after": [
-       { "speaker": "bakura", "expression": "happy", "text": "Fui eu que joguei. Cada carta. Eu senti." },
-       { "speaker": "bakura", "expression": "neutral", "text": "Enquanto eu tiver amigos assim, a escuridão do Anel não me leva. Obrigado por ficar, {nome}." }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "bakura", "expression": "blushing", "text": "{nome}, depois de tudo na Batalha da Cidade, você ainda quer passar a tarde comigo?" },
-       { "speaker": "bakura", "expression": "sad", "text": "O outro eu fez coisas horríveis. E se ele voltar quando eu estiver com você?" },
-       { "speaker": "player", "expression": "blushing", "text": "Eu fico. Duela comigo e para de se preocupar." }
-      ],
-      "after": [
-       { "speaker": "bakura", "expression": "blushing", "text": "Pintei uma cena nova para a mesa de RPG: nós dois atravessando uma ponte sobre as sombras." },
-       { "speaker": "bakura", "expression": "happy", "text": "Do outro lado, tem luz. Foi você que me mostrou que ela existe." }
-      ]
-     },
+     "before": [
+      { "speaker": "bakura", "expression": "neutral", "text": "Na Batalha da Cidade, o outro eu apareceu. Ele quase machucou os nossos amigos, {nome}." },
+      { "speaker": "bakura", "expression": "sad", "text": "O Yugi conseguiu me trazer de volta. Mas eu fiquei com medo de mim mesmo." },
+      { "speaker": "bakura", "expression": "happy", "text": "Só que hoje eu acordei e pensei: o meu jogo ainda é meu. Duela comigo, do jeito de sempre?" }
+     ],
+     "after": [
+      { "speaker": "bakura", "expression": "happy", "text": "Fui eu que joguei. Cada carta. Eu senti." },
+      { "speaker": "bakura", "expression": "neutral", "text": "Enquanto eu tiver amigos assim, a escuridão do Anel não me leva. Obrigado por ficar, {nome}." }
+     ],
      "pick": {
       "options": [
        {
@@ -1046,7 +1093,7 @@
         "label": "Se ele voltar, a gente enfrenta junto.",
         "tone": "neutral",
         "then": [
-         { "speaker": "bakura", "expression": "neutral", "text": "Junto. É uma palavra boa." }
+         { "speaker": "bakura", "expression": "neutral", "text": "Junto. Igual na nossa mesa. Ninguém joga sozinho." }
         ]
        },
        {
@@ -1059,6 +1106,37 @@
       ]
      }
     }
+   ],
+   "bondGreetings": {
+    "close": [
+     [
+      { "speaker": "bakura", "expression": "happy", "text": "{nome}! Eu guardei o banco da sombra para você." }
+     ],
+     [
+      { "speaker": "bakura", "expression": "neutral", "text": "Terminei mais uma miniatura. Queria mostrar para você primeiro." }
+     ],
+     [
+      { "speaker": "bakura", "expression": "happy", "text": "Que bom que você veio. O parque fica menos solitário assim." }
+     ]
+    ],
+    "friendship": [
+     [
+      { "speaker": "bakura", "expression": "happy", "text": "Amizade de verdade fica, lembra? Por isso eu sabia que você ia aparecer." }
+     ],
+     [
+      { "speaker": "bakura", "expression": "neutral", "text": "O Joey quer jogar RPG de novo. Você vem também, não vem, {nome}?" }
+     ],
+     [
+      { "speaker": "bakura", "expression": "happy", "text": "Escrevi mais duas páginas da aventura. Lê comigo? Preciso da sua opinião sobre o dragão." }
+     ]
+    ]
+   },
+   "epilogue": [
+    { "speaker": "bakura", "expression": "neutral", "text": "O parque à noite é tão calmo... Eu queria te mostrar uma coisa." },
+    { "speaker": "bakura", "expression": "happy", "text": "É uma miniatura sua. Pintei para a mesa do nosso RPG." },
+    { "speaker": "player", "expression": "surprised", "text": "Ficou incrível!" },
+    { "speaker": "bakura", "expression": "neutral", "text": "A turma já pediu um segundo capítulo. Você escreve comigo de novo?" },
+    { "speaker": "bakura", "expression": "happy", "text": "Assim você nunca sai da aventura, {nome}. Nem quando o mês acabar." }
    ]
   },
   "yugi": {
@@ -1080,7 +1158,7 @@
      "after": [
       { "speaker": "yugi", "expression": "happy", "text": "Que duelo! O vovô até parou de varrer a loja pra assistir." },
       { "speaker": "player", "expression": "happy", "text": "A sua loja é incrível, Yugi." },
-      { "speaker": "yugi", "expression": "blushing", "text": "Volta sempre, tá? Eu gosto de mostrar os jogos pra quem entende." }
+      { "speaker": "yugi", "expression": "happy", "text": "Volta sempre, tá? Eu gosto de mostrar os jogos pra quem entende." }
      ],
      "pick": {
       "options": [
@@ -1126,10 +1204,10 @@
         "label": "Então o seu pedido também realizou o meu.",
         "tone": "good",
         "then": [
-         { "speaker": "yugi", "expression": "blushing", "text": "Assim eu fico sem palavras, {nome}." }
+         { "speaker": "yugi", "expression": "happy", "text": "Assim eu fico sem palavras, {nome}." }
         ],
         "remember": [
-         { "speaker": "yugi", "expression": "blushing", "text": "Sabe o pedido do Enigma? Você disse que ele realizou o seu também. Eu penso nisso toda vez que olho pra ele." }
+         { "speaker": "yugi", "expression": "happy", "text": "Sabe o pedido do Enigma? Você disse que ele realizou o seu também. Eu penso nisso toda vez que olho pra ele." }
         ]
        },
        {
@@ -1153,57 +1231,57 @@
      "title": "Depois de fechar a loja",
      "before": [
       { "speaker": "yugi", "expression": "neutral", "text": "O vovô já foi dormir. A loja fica diferente com as luzes baixas, né?" },
-      { "speaker": "yugi", "expression": "sad", "text": "Antes do Enigma, eu era o menino que todo mundo esquecia. Às vezes eu ainda me sinto assim." },
-      { "speaker": "player", "expression": "neutral", "text": "Duela comigo. Ninguém esquece quem joga como você." }
+      { "speaker": "yugi", "expression": "sad", "text": "Ultimamente ela fica vazia o dia todo. Desde que abriram aquela loja enorme no centro, quase ninguém entra aqui." },
+      { "speaker": "yugi", "expression": "sad", "text": "O vovô diz que tá tudo bem, mas eu vi ele fazendo contas de madrugada." },
+      { "speaker": "player", "expression": "neutral", "text": "Duela comigo. Às vezes uma ideia aparece no meio do duelo." }
      ],
      "after": [
-      { "speaker": "yugi", "expression": "neutral", "text": "Posso te perguntar uma coisa, {nome}? O que você pensa de mim?" },
-      { "speaker": "yugi", "expression": "blushing", "text": "Desculpa, foi uma pergunta esquisita. Mas é que você é muito importante pra mim." }
+      { "speaker": "yugi", "expression": "surprised", "text": "Espera... É isso! Duelo chama gente. E se a loja fizer um torneio?" },
+      { "speaker": "player", "expression": "happy", "text": "Com inscrição barata, pacote de prêmio e a turma toda ajudando." },
+      { "speaker": "yugi", "expression": "happy", "text": "Você me ajuda a organizar? Cartaz, chaves, tudo?" }
      ],
-     "choice": {
-      "friendship": {
-       "label": "Você é uma das melhores amizades que eu já tive, Yugi.",
-       "then": [
-        { "speaker": "yugi", "expression": "happy", "text": "Uma das melhores amizades... Acho que o meu pedido foi atendido duas vezes." }
-       ]
-      },
-      "romance": {
-       "label": "Eu penso em você mais do que deveria, Yugi.",
-       "then": [
-        { "speaker": "yugi", "expression": "surprised", "text": "Mais do que deveria?" },
-        { "speaker": "yugi", "expression": "blushing", "text": "Isso me deixou feliz de um jeito que eu nem sei explicar." }
-       ]
-      }
+     "pick": {
+      "options": [
+       {
+        "label": "Ajudo. Eu faço os cartazes e espalho pela escola inteira.",
+        "tone": "good",
+        "then": [
+         { "speaker": "yugi", "expression": "happy", "text": "A escola inteira! O vovô vai ter que comprar cadeira nova." }
+        ],
+        "remember": [
+         { "speaker": "yugi", "expression": "happy", "text": "Ainda tem um cartaz do torneio colado na vitrine. O vovô não deixa ninguém tirar. Diz que foi você que fez." }
+        ]
+       },
+       {
+        "label": "Ajudo no que der. Mas chama o Joey também.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "yugi", "expression": "neutral", "text": "O Joey vai querer jogar, não organizar. Mas tudo bem: quanto mais gente, melhor." }
+        ]
+       },
+       {
+        "label": "Torneio dá trabalho demais pra uma loja pequena.",
+        "tone": "bad",
+        "then": [
+         { "speaker": "yugi", "expression": "sad", "text": "Talvez... Mas eu não quero ficar parado vendo a loja do vovô esvaziar." }
+        ]
+       }
+      ]
      }
     },
     {
-     "title": "A última partida",
-     "friendship": {
-      "before": [
-       { "speaker": "yugi", "expression": "happy", "text": "{nome}! O vovô e eu organizamos um torneio na loja. E adivinha quem chegou na final?" },
-       { "speaker": "yugi", "expression": "happy", "text": "Nós dois! Vamos fazer dessa final o melhor duelo do mês." },
-       { "speaker": "player", "expression": "happy", "text": "O melhor do mês. Combinado." }
-      ],
-      "after": [
-       { "speaker": "yugi", "expression": "happy", "text": "Foi o melhor duelo do mês, sem dúvida. O vovô até chorou um pouquinho." },
-       { "speaker": "yugi", "expression": "neutral", "text": "Toma, é a minha Força do Espelho. Ela me protegeu em muitos duelos." },
-       { "speaker": "player", "expression": "surprised", "text": "Yugi, essa carta é rara demais!" },
-       { "speaker": "yugi", "expression": "happy", "text": "Amizade de verdade é mais rara. Agora ela vai te proteger por mim." }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "yugi", "expression": "blushing", "text": "{nome}, eu inventei um jogo. Ele só funciona com duas pessoas... e eu queria jogar com você." },
-       { "speaker": "yugi", "expression": "blushing", "text": "Mas primeiro um duelo. Eu preciso de coragem pro que vem depois." },
-       { "speaker": "player", "expression": "blushing", "text": "Pode contar comigo." }
-      ],
-      "after": [
-       { "speaker": "yugi", "expression": "blushing", "text": "No meu jogo, a última peça é uma frase. E a frase é esta:" },
-       { "speaker": "yugi", "expression": "blushing", "text": "Eu gosto de você, {nome}. Desde a primeira vez que você entrou na loja." },
-       { "speaker": "player", "expression": "blushing", "text": "Eu também gosto de você, Yugi." },
-       { "speaker": "yugi", "expression": "happy", "text": "Então fica com a minha Força do Espelho. Pra te proteger quando eu não estiver por perto." }
-      ]
-     },
+     "title": "O torneio da loja",
+     "before": [
+      { "speaker": "yugi", "expression": "happy", "text": "{nome}, olha essa fila! A loja nunca teve tanta gente. O torneio foi um sucesso!" },
+      { "speaker": "yugi", "expression": "happy", "text": "E adivinha quem chegou na final? Nós dois! Vamos fazer dessa final o melhor duelo do mês." },
+      { "speaker": "player", "expression": "happy", "text": "O melhor do mês. Combinado." }
+     ],
+     "after": [
+      { "speaker": "yugi", "expression": "happy", "text": "Foi o melhor duelo do mês, sem dúvida. O vovô vendeu tanto pacote que até chorou um pouquinho." },
+      { "speaker": "yugi", "expression": "neutral", "text": "Toma, é a minha Força do Espelho. Ela me protegeu em muitos duelos." },
+      { "speaker": "player", "expression": "surprised", "text": "Yugi, essa carta é rara demais!" },
+      { "speaker": "yugi", "expression": "happy", "text": "Amizade de verdade é mais rara. Você ajudou a salvar a loja do vovô. Agora ela vai te proteger por mim." }
+     ],
      "pick": {
       "options": [
        {
@@ -1241,32 +1319,34 @@
      ],
      "after": [
       { "speaker": "yugi", "expression": "surprised", "text": "No fim do duelo, você sentiu? A voz disse que você joga com o coração." },
-      { "speaker": "yugi", "expression": "neutral", "text": "Ele não lembra quem é. Nem o próprio nome. Eu prometi que vou ajudar ele a descobrir." }
+      { "speaker": "yugi", "expression": "sad", "text": "Só que, sem o vovô e sem mim, a loja fica fechada. Logo agora que ela tinha voltado a encher." },
+      { "speaker": "player", "expression": "happy", "text": "Pode ir tranquilo. Eu cuido da loja até vocês voltarem." },
+      { "speaker": "yugi", "expression": "surprised", "text": "Você faria isso?" }
      ],
      "pick": {
       "options": [
        {
-        "label": "Então eu ajudo vocês dois.",
+        "label": "Faço. Abro de manhã, fecho de noite e guardo o caixa pro vovô.",
         "tone": "good",
         "then": [
-         { "speaker": "yugi", "expression": "happy", "text": "Vocês dois... É a primeira vez que alguém conta ele também. Obrigado, {nome}." }
+         { "speaker": "yugi", "expression": "happy", "text": "Assim eu vou com o coração leve. Obrigado, {nome}. De nós dois." }
         ],
         "remember": [
-         { "speaker": "yugi", "expression": "happy", "text": "Você prometeu ajudar a gente a descobrir o nome dele. E ajudou, sabia? Cada duelo foi uma pista." }
+         { "speaker": "yugi", "expression": "happy", "text": "Enquanto eu estava no Reino dos Duelistas, você cuidou da loja do vovô. Ele conta essa história pra todo cliente que entra." }
         ]
        },
        {
-        "label": "Deve ser estranho dividir a cabeça com alguém.",
+        "label": "Faço. Mas me ensina a usar a caixa registradora antes.",
         "tone": "neutral",
         "then": [
-         { "speaker": "yugi", "expression": "neutral", "text": "Às vezes é. Mas também é bom nunca estar sozinho." }
+         { "speaker": "yugi", "expression": "neutral", "text": "É fácil! Só não aperta o botão vermelho. Ninguém sabe o que ele faz." }
         ]
        },
        {
-        "label": "Será que não é só nervosismo, Yugi?",
+        "label": "Hmm... Posso abrir só no fim de semana?",
         "tone": "bad",
         "then": [
-         { "speaker": "yugi", "expression": "sad", "text": "Talvez... Mas eu sinto ele, {nome}." }
+         { "speaker": "yugi", "expression": "sad", "text": "Ah... Tudo bem. Já é alguma coisa." }
         ]
        }
       ]
@@ -1274,28 +1354,15 @@
     },
     {
      "title": "O nome do Faraó",
-     "friendship": {
-      "before": [
-       { "speaker": "yugi", "expression": "neutral", "text": "{nome}, o Marik tem as cartas dos deuses egípcios. Dizem que elas guardam as memórias do Faraó." },
-       { "speaker": "yugi", "expression": "happy", "text": "Se eu vencer a Batalha da Cidade, ele pode lembrar quem é. Eu e ele vamos até o fim." },
-       { "speaker": "yugi", "expression": "neutral", "text": "Mas antes, quero um duelo só nosso. Sem deuses, sem destino. Só cartas e amigos." }
-      ],
-      "after": [
-       { "speaker": "yugi", "expression": "happy", "text": "É disso que eu precisava. Lembrar por que eu comecei a jogar." },
-       { "speaker": "yugi", "expression": "neutral", "text": "Quando o Faraó lembrar o nome dele, eu quero que você esteja lá. Você faz parte dessa história." }
-      ]
-     },
-     "romance": {
-      "before": [
-       { "speaker": "yugi", "expression": "blushing", "text": "{nome}, amanhã é a final da Batalha da Cidade. O Faraó pode descobrir quem ele é... e ir embora." },
-       { "speaker": "yugi", "expression": "sad", "text": "Eu tenho medo de ficar sozinho de novo. Até lembrar que agora eu tenho você." },
-       { "speaker": "player", "expression": "blushing", "text": "Você nunca vai ficar sozinho, Yugi. Duela comigo." }
-      ],
-      "after": [
-       { "speaker": "yugi", "expression": "blushing", "text": "Na loja, com as luzes baixas, tudo parece mais calmo. Até o meu coração." },
-       { "speaker": "yugi", "expression": "happy", "text": "Aconteça o que acontecer amanhã, eu sei quem eu sou. Eu sou o Yugi. E eu escolhi você." }
-      ]
-     },
+     "before": [
+      { "speaker": "yugi", "expression": "neutral", "text": "{nome}, o Marik tem as cartas dos deuses egípcios. Dizem que elas guardam as memórias do Faraó." },
+      { "speaker": "yugi", "expression": "happy", "text": "Se eu vencer a Batalha da Cidade, ele pode lembrar quem é. Eu e ele vamos até o fim." },
+      { "speaker": "yugi", "expression": "neutral", "text": "Mas antes, quero um duelo só nosso. Sem deuses, sem destino. Só cartas e amigos." }
+     ],
+     "after": [
+      { "speaker": "yugi", "expression": "happy", "text": "É disso que eu precisava. Lembrar por que eu comecei a jogar." },
+      { "speaker": "yugi", "expression": "neutral", "text": "Quando o Faraó lembrar o nome dele, eu quero que você esteja lá. Você faz parte dessa história." }
+     ],
      "pick": {
       "options": [
        {
@@ -1303,6 +1370,9 @@
         "tone": "good",
         "then": [
          { "speaker": "yugi", "expression": "happy", "text": "Com você ali, nenhum deus egípcio me assusta." }
+        ],
+        "remember": [
+         { "speaker": "yugi", "expression": "happy", "text": "Na final da Batalha da Cidade, eu olhei pra arquibancada e lá estava você. Do lado de nós dois." }
         ]
        },
        {
@@ -1322,6 +1392,33 @@
       ]
      }
     }
+   ],
+   "bondGreetings": {
+    "close": [
+     [
+      { "speaker": "yugi", "expression": "happy", "text": "{nome}! O vovô perguntou de você hoje. Acho que ele gosta mais de você do que de mim." }
+     ],
+     [
+      { "speaker": "yugi", "expression": "neutral", "text": "Separei uns jogos novos pra te mostrar. Você é a primeira pessoa a ver." }
+     ],
+     [
+      { "speaker": "yugi", "expression": "happy", "text": "Que bom te ver! A loja fica mais animada quando você chega." }
+     ]
+    ],
+    "friendship": [
+     [
+      { "speaker": "yugi", "expression": "happy", "text": "Oi, {nome}! Já arrumei a mesa do fundo. Hoje tem jogo novo!" }
+     ],
+     [
+      { "speaker": "yugi", "expression": "neutral", "text": "O Joey disse que agora o nosso grupo tem cinco. Eu concordo com ele." }
+     ]
+    ]
+   },
+   "epilogue": [
+    { "speaker": "yugi", "expression": "happy", "text": "Último dia, {nome}! O vovô montou o tabuleiro pra gente jogar em três." },
+    { "speaker": "yugi", "expression": "neutral", "text": "Ele disse que nunca viu a loja tão cheia de risada quanto neste mês. Nem tão cheia de cliente." },
+    { "speaker": "player", "expression": "happy", "text": "Foi um mês incrível." },
+    { "speaker": "yugi", "expression": "happy", "text": "Sabe o que eu aprendi? A amizade é o melhor jogo que existe." }
    ]
   }
  }
