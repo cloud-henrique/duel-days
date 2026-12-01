@@ -29,6 +29,8 @@ node proto/screens-e2e.mjs [url]     # telas fora do duelo na tela larga (1440×
 node proto/webkit-e2e.mjs [url] [normal|rápida|desligada] [--reduzir] [--turno]   # fluxo no WebKit (Playwright) contra o preview
 node proto/duel-e2e.mjs [url] [--reduzir]   # duelo inteiro no WebKit, na velocidade normal: mede se fica preso numa encenação
 npx tsx proto/move-reason.ts        # confere o `reason` do MSG_MOVE (patch do ocgcore-wasm)
+npx tsx proto/lockstep/run.ts 10    # protótipo do PvP em lockstep: retransmissor + 2 processos com motor próprio; mesmo vencedor e resumo nos dois lados, quedas com reaplicação (--atraso=ms, --sem-queda, --acaso=0.2, --sabotar: tem de acusar dessincronia)
+npx tsx proto/lockstep/interleave.ts 20   # o mesmo duelo sozinho e intercalado com outros no mesmo motor: só a ordem das CARD_HINT muda (--sem-dicas: tudo igual)
 ```
 
 Pipeline de dados (gera arquivos NÃO versionados; veja README): `npm run fetch-data`, `python3 scripts/import_dm.py` (era DM:
@@ -276,6 +278,8 @@ pelo `.hexbg` do `styles.css`.
 - Botões da tela de duelo que também são `.hud-btn` precisam de seletor com as duas classes: o `styles.css` carrega
   depois do `duel.css` e o padding do `.hud-btn` ganharia.
 - Cartas que o motor não aguenta vão em `raw/pool/blocklist.json` (rode `export_data.py` depois).
+- **A ordem das `CARD_HINT` depende da memória do motor**: com outros duelos (ou cópias da busca) no mesmo motor, as
+  mesmas dicas saem em outra ordem; o estado do jogo não muda. Nunca compare essa ordem entre motores (resumo do PvP).
 - **Consulta com `OcgQueryFlags.TYPE` quebra o leitor do `ocgcore-wasm`** (devolve nulo e desalinha o resto): o tipo da
   carta vem da base (`view.ts`).
 - **Resposta recusada de um prompt automático ou da CPU virava laço** (o driver devolvia ao jogador o último prompt dele e o
