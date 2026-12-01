@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_AVATAR, PLAYER_AVATARS, cleanName, playerStats, profileOf, say, welcomeTitle } from './profile';
+import { DEFAULT_AVATAR, PLAYER_AVATARS, cleanName, friendScore, playerStats, profileOf, recordFriendDuel, say, welcomeTitle } from './profile';
+import type { Progress } from './progress';
 
 describe('profileOf', () => {
   it('save antigo: o nome do save, o primeiro avatar e o tratamento neutro', () => {
@@ -48,5 +49,24 @@ describe('tratamento', () => {
   it('título das boas-vindas', () => {
     expect(welcomeTitle('she', 'Ana')).toBe('Bem-vinda ao Duel Days, Ana!');
     expect(welcomeTitle('neutral')).toBe('Boas-vindas ao Duel Days!');
+  });
+});
+
+describe('placar contra os amigos (duelo-com-amigos)', () => {
+  const base: Progress = { playerName: 'Ana', wins: { joey: 3 }, losses: { tea: 1 }, campaign: null };
+  it('Derrota no placar: a desistência conta como derrota e as estatísticas do perfil não mudam', () => {
+    const p = recordFriendDuel(base, 'carla', 'forfeit');
+    expect(friendScore(p, 'carla')).toEqual({ wins: 0, losses: 1 });
+    expect(playerStats(p)).toEqual(playerStats(base));
+    expect([p.wins, p.losses]).toEqual([base.wins, base.losses]);
+  });
+  it('vitória soma vitória; empate soma derrota; cada amigo à parte', () => {
+    let p = recordFriendDuel(base, 'bruno', 'win');
+    p = recordFriendDuel(p, 'bruno', 'win');
+    p = recordFriendDuel(p, 'bruno', 'draw');
+    p = recordFriendDuel(p, 'carla', 'lose');
+    expect(p.friendRecord).toEqual({ bruno: { wins: 2, losses: 1 }, carla: { wins: 0, losses: 1 } });
+    expect(friendScore(p, 'dani')).toEqual({ wins: 0, losses: 0 });
+    expect(base).not.toHaveProperty('friendRecord');
   });
 });

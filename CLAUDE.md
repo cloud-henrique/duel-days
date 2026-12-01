@@ -13,7 +13,7 @@ npm test                            # testes de unidade (Vitest; arquivos src/**
 npx vite build                      # build de produção (PWA)
 npx vite preview --port 5181 --host 127.0.0.1   # serve o dist/ (é o que o túnel do celular aponta)
 
-npx vite build && npx wrangler pages deploy dist --project-name dueldays --branch main   # produção: https://dueldays.pages.dev (Cloudflare Pages + Access, leva as `functions/`); o push NÃO publica
+npx vite build && npx wrangler pages deploy dist --project-name dueldays --branch main   # produção: https://dueldays.pages.dev (Cloudflare Pages + Access, leva as `functions/`); o push NÃO publica; migração nova? `migrations apply --remote` ANTES
 npx vite build && npx wrangler pages dev dist --port 8788 --binding DEV_EMAIL=dev@duel-days.test   # app + /api/save com D1 local (preview_start "cloud")
 npx wrangler d1 migrations apply dueldays-saves --local|--remote   # tabelas do save (migrations/)
 npx tsx proto/smoke.ts 500          # CPU x CPU com decks aleatórios do pool: travas, laços, erros de Lua (--barata: política da CPU; --deuses: decks densos com os 3 Deuses Egípcios)
@@ -214,6 +214,15 @@ pelo `.hexbg` do `styles.css`.
     (quando: abertura com teto de `OPEN_WAIT_MS`, envio 2 s depois de gravar, `keepalive` ao ir para o segundo plano,
     busca na volta e no `online`; durante o duelo não troca o save). UI em `src/screens/sync/` (`SyncBadge` no título e
     no mapa, `ConflictDialog`, `PulledNotice`).
+  - **Duelar com amigos** (change `duelo-com-amigos`): `GET /api/friends` (`server/friends.ts`, invólucro em
+    `functions/api/friends.ts`, contrato `Friend` no `protocol.ts`) lê o `data` de cada outra linha de `saves` e devolve
+    só id, nome, avatar e o deck ativo (saneado: nome cortado, cartas inteiras, ≤ 60/15); nunca o e-mail nem o resto do
+    save. O id é da tabela `players` (`migrations/0002_players.sql`): aleatório, criado na primeira listagem, sobrevive ao
+    "Apagar progresso". O app (`src/story/friendsClient.ts`, tela `src/screens/friends/`) valida o deck pelo
+    `validateDeck` sem a coleção; o duelo é a CPU `comum` com o deck do amigo, DP pelo `applyFriendDuel`
+    (`src/campaign/friends.ts`: `duelDP` com o `currentTier`, desistência sem DP, sem período nem limite) e o placar em
+    `Progress.friendRecord` (`recordFriendDuel`). Sem servidor: `?friends=demo` (dev ou `?debug=1`) usa a lista fixa de
+    `src/story/__testing__/friends.ts`.
   - Campanha de depuração (`?campaign=…`) e `?sync=off` desligam a sincronização; o save mudado pela depuração é gravado
     com `writeDebugProgress` (marcado) e cede ao da conta na próxima sincronização: nunca sobe.
 - `src/game/decks.ts`: regras do deck (pelo `FORMAT`: 20–30, Extra ≤ 5, ≤3 cópias, limitadas a 1, limitado à coleção) e `randomDeck`
@@ -320,8 +329,9 @@ pelo `.hexbg` do `styles.css`.
   **O deploy é só pelo `wrangler`** (comando em "Comandos"): o projeto do Pages não tem Git ligado ("Git Provider: No") e o
   repositório não tem CI, então `git push` não publica nada. O envio é direto do `dist/` local, porque a arte das cartas
   não vai ao Git; publique depois do push (`npx wrangler pages deployment list --project-name dueldays` mostra o commit
-  de cada deploy). O manifest usa `useCredentials` por causa do Access. O túnel `cloudflared` é temporário. O
-  `wrangler.toml` é a fonte das ligações (D1) e variáveis (`ACCESS_AUD`, `ACCESS_TEAM`) do projeto: o painel não vale
+  de cada deploy). O manifest usa `useCredentials` por causa do Access. O túnel `cloudflared` é temporário. Migração nova no
+  `migrations/` vai ao D1 de produção (`npx wrangler d1 migrations apply dueldays-saves --remote`) **antes** do
+  `pages deploy`. O `wrangler.toml` é a fonte das ligações (D1) e variáveis (`ACCESS_AUD`, `ACCESS_TEAM`) do projeto: o painel não vale
   para elas. Quem joga precisa estar na política "Amigos" para ter save na conta.
 - Personagens: só Duel Monsters (e variações como DSoD); sprites do Duel Links, variante `chara007`, rosto 240×240
   sobreposto ao corpo em (260, 120).

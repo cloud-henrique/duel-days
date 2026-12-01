@@ -1,0 +1,19 @@
+/* "Duelar com amigos" (change duelo-com-amigos): a lista dos amigos da nuvem. */
+.friends-msg { margin: 30px auto 0; text-align: center; max-width: 420px; }
+.friends-msg.hud { display: grid; justify-items: center; gap: 12px; padding: 18px 16px; }
+.friends-msg p { margin: 0; color: var(--txt); font-size: 15px; }
+.friendlist { list-style: none; margin: 0; padding: 0 0 calc(12px + env(safe-area-inset-bottom)); flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.friendrow.hud { width: 100%; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border: 0; color: var(--txt); text-align: left; font: inherit; }
+.friendrow img { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; object-position: top; background: var(--well); border: 2px solid var(--line); }
+.friendinfo { display: grid; gap: 3px; min-width: 0; }
+.friendname { font: 700 17px/1.1 var(--font-game); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frienddeck { display: flex; align-items: center; gap: 4px; color: var(--cyan-text); font-size: 13px; overflow: hidden; white-space: nowrap; }
+.friendproblem { display: flex; align-items: flex-start; gap: 4px; color: var(--acc); font-size: 12px; line-height: 1.25; }
+.friendproblem svg { flex-shrink: 0; margin-top: 1px; }
+.friendscore { font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--txt); }
+.friendrow.off { opacity: .55; }
+.friendrow.off img { filter: grayscale(1); }
+
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) {
+  .friendlist, .friends .friends-msg.hud { width: min(100%, 720px); margin-inline: auto; }
+}

@@ -2,7 +2,7 @@
  * Perfil do jogador (change visual-base): nome, avatar, tratamento e as estatísticas. Funções puras sobre o `Progress`;
  * os campos novos são opcionais no save e lidos sempre por `profileOf`, com os padrões dos saves antigos.
  */
-import type { Progress } from './progress';
+import type { FriendScore, Progress } from './progress';
 
 /** Tratamento nos textos com gênero. "Neutro" evita a palavra com gênero em vez de inventar terminação. */
 export type Address = 'he' | 'she' | 'neutral';
@@ -49,6 +49,19 @@ export function playerStats(p: Pick<Progress, 'wins' | 'losses'>) {
   const wins = sum(p.wins), losses = sum(p.losses);
   const total = wins + losses;
   return { wins, losses, rate: total ? Math.round((wins / total) * 100) : null };
+}
+
+/** O placar contra um amigo (zero se nunca duelou). */
+export const friendScore = (p: Pick<Progress, 'friendRecord'>, id: string): FriendScore => p.friendRecord?.[id] ?? { wins: 0, losses: 0 };
+
+/**
+ * Soma um duelo com amigo ao placar dele (change duelo-com-amigos): empate e desistência contam como derrota, como no
+ * `playerStats`. As estatísticas do perfil (`wins`/`losses`) não mudam.
+ */
+export function recordFriendDuel<P extends Progress>(p: P, id: string, result: 'win' | 'lose' | 'draw' | 'forfeit'): P {
+  const cur = friendScore(p, id);
+  const next = result === 'win' ? { ...cur, wins: cur.wins + 1 } : { ...cur, losses: cur.losses + 1 };
+  return { ...p, friendRecord: { ...p.friendRecord, [id]: next } };
 }
 
 /** O texto conforme o tratamento: `say(address, { he: 'Bem-vindo', she: 'Bem-vinda', neutral: 'Boas-vindas' })`. */

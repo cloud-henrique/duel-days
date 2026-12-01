@@ -72,14 +72,14 @@ describe('indicador', () => {
   });
 
   it('no título, entre o perfil e os ajustes', () => {
-    withSync({ status: 'synced' }, <TitleScreen progress={newProgress('Ana')} onPlay={vi.fn()} onDecks={vi.fn()} onProfile={vi.fn()} onSettings={vi.fn()} />);
+    withSync({ status: 'synced' }, <TitleScreen progress={newProgress('Ana')} onPlay={vi.fn()} onDecks={vi.fn()} onFriends={vi.fn()} onProfile={vi.fn()} onSettings={vi.fn()} />);
     expect(document.querySelector('.titletop .syncbadge')).toBeTruthy();
   });
 });
 
 describe('abertura esperando a nuvem', () => {
   it('a campanha fica travada com "Sincronizando…" e libera depois', () => {
-    const h = { onPlay: vi.fn(), onDecks: vi.fn(), onProfile: vi.fn(), onSettings: vi.fn() };
+    const h = { onPlay: vi.fn(), onDecks: vi.fn(), onFriends: vi.fn(), onProfile: vi.fn(), onSettings: vi.fn() };
     const p = { ...newProgress('Ana'), campaign: debugPreset('boss', null) };
     const { rerender } = render(<TitleScreen progress={p} {...h} syncing />);
     const play = screen.getByRole('button', { name: /Continuar/ }) as HTMLButtonElement;

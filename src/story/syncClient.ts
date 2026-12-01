@@ -28,6 +28,16 @@ const KEEPALIVE_MAX = 60_000;
 
 const isJson = (r: Response) => (r.headers.get('Content-Type') ?? '').includes('application/json');
 
+/**
+ * A falha que a resposta indica antes de ler o corpo (também usada pelo `friendsClient.ts`): redirecionada para o login
+ * do Access ou sem identidade (`expired`), ou uma página em vez de JSON (`local`: o `npm run dev` sem `/api/`).
+ */
+export function failureOf(res: Response): Failure | null {
+  if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400) || res.status === 401 || res.status === 403) return 'expired';
+  if (!isJson(res) && res.status !== 204) return 'local';
+  return null;
+}
+
 export function httpApi(url = `${import.meta.env.BASE_URL}api/save`, fetcher: typeof fetch = (...a) => fetch(...a)): SyncApi {
   async function call(method: string, body?: unknown, keepalive = false): Promise<{ res: Response } | { failure: Failure }> {
     const text = body === undefined ? undefined : JSON.stringify(body);
@@ -41,11 +51,8 @@ export function httpApi(url = `${import.meta.env.BASE_URL}api/save`, fetcher: ty
     } catch {
       return { failure: 'offline' };
     }
-    if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400) || res.status === 401 || res.status === 403) {
-      return { failure: 'expired' };
-    }
-    if (!isJson(res) && res.status !== 204) return { failure: 'local' };
-    return { res };
+    const failure = failureOf(res);
+    return failure ? { failure } : { res };
   }
   const read = async <T,>(r: Awaited<ReturnType<typeof call>>, ok: (res: Response) => Promise<T>, notFound?: T): Promise<ApiResult<T>> => {
     if ('failure' in r) return { ok: false, failure: r.failure };

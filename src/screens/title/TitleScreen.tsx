@@ -35,11 +35,13 @@ function TitleOrb() {
 
 /**
  * Tela de título: o orbe com o leque, o logo "Yu-Gi-Oh!" (arte fora do git; some se não carregar), "DUEL DAYS" metálico,
- * o perfil, o indicador da nuvem e os ajustes no topo, "Campanha"/"Continuar" e "Meu deck". Só entradas para o que já
+ * o perfil, o indicador da nuvem e os ajustes no topo, "Campanha"/"Continuar", "Meu deck" e "Duelar com amigos" (change
+ * duelo-com-amigos). Só entradas para o que já
  * existe. `syncing`: a abertura ainda espera a nuvem (até ~3 s), e a campanha fica travada para não jogar sobre um save velho.
  */
-export function TitleScreen({ progress, onPlay, onDecks, onProfile, onSettings, syncing = false }: {
-  progress: Progress; onPlay: () => void; onDecks: () => void; onProfile: () => void; onSettings: () => void; syncing?: boolean;
+export function TitleScreen({ progress, onPlay, onDecks, onFriends, onProfile, onSettings, syncing = false }: {
+  progress: Progress; onPlay: () => void; onDecks: () => void; onFriends: () => void; onProfile: () => void; onSettings: () => void;
+  syncing?: boolean;
 }) {
   const [logoOk, setLogoOk] = useState(true);
   const profile = profileOf(progress);
@@ -69,7 +71,10 @@ export function TitleScreen({ progress, onPlay, onDecks, onProfile, onSettings, 
           </span>
           <GameIcon name="chevron" size={20} />
         </button>
-        <button className="hud-btn titledeck" onClick={onDecks}><GameIcon name="deck" size={20} /> Meu deck</button>
+        <div className="titlerow">
+          <button className="hud-btn titledeck" onClick={onDecks}><GameIcon name="deck" size={20} /> Meu deck</button>
+          <button className="hud-btn titledeck" onClick={onFriends}><GameIcon name="duel" size={20} /> Duelar com amigos</button>
+        </div>
       </div>
       <p className="titlefoot stats">Projeto pessoal, sem fins comerciais</p>
     </div>

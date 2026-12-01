@@ -47,6 +47,13 @@ describe('migrate', () => {
     expect(migrate(JSON.parse(JSON.stringify(p)))).toEqual(p);
   });
 
+  it('o placar contra os amigos (duelo-com-amigos) fica, mesmo quando a campanha recomeça', () => {
+    const friendRecord = { abc: { wins: 2, losses: 1 } };
+    expect(migrate({ playerName: 'Rui', wins: {}, losses: {}, friendRecord, campaign: newCampaign(9) })?.friendRecord).toEqual(friendRecord);
+    expect(migrate({ playerName: 'Rui', wins: {}, losses: {}, friendRecord, campaign: { ...newCampaign(9), version: 1 } })).toMatchObject({ friendRecord, campaign: null });
+    expect(migrate({ playerName: 'Rui', wins: {}, losses: {}, campaign: null })).not.toHaveProperty('friendRecord');
+  });
+
   it('lixo vira "sem save"', () => {
     expect(migrate(null)).toBeNull();
     expect(migrate({ coins: 3 })).toBeNull();

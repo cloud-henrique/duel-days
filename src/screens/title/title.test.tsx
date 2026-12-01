@@ -8,7 +8,7 @@ import { newCampaign } from '../../campaign/state';
 
 afterEach(cleanup);
 const base: Progress = { playerName: 'Ana', wins: {}, losses: {}, campaign: null };
-const handlers = () => ({ onPlay: vi.fn(), onDecks: vi.fn(), onProfile: vi.fn(), onSettings: vi.fn() });
+const handlers = () => ({ onPlay: vi.fn(), onDecks: vi.fn(), onFriends: vi.fn(), onProfile: vi.fn(), onSettings: vi.fn() });
 
 describe('TitleScreen', () => {
   it('sem campanha: "Campanha"; entradas só do que existe', () => {
@@ -42,6 +42,17 @@ describe('TitleScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ajustes' }));
     expect(h.onProfile).toHaveBeenCalledOnce();
     expect(h.onSettings).toHaveBeenCalledOnce();
+  });
+
+  it('Duelar com amigos: a entrada chama onFriends, com ou sem campanha (a tela "sem deck" é decidida no App)', () => {
+    for (const progress of [base, { ...base, campaign: newCampaign(1) }]) {
+      const h = handlers();
+      render(<TitleScreen progress={progress} {...h} />);
+      fireEvent.click(screen.getByRole('button', { name: /Duelar com amigos/ }));
+      expect(h.onFriends).toHaveBeenCalledOnce();
+      expect(h.onDecks).not.toHaveBeenCalled();
+      cleanup();
+    }
   });
 
   it('sem o logo: some, sem imagem quebrada', () => {

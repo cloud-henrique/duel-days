@@ -44,6 +44,11 @@ import { MapScreen } from './screens/campaign/MapScreen';
 import { BondsScreen } from './screens/campaign/BondsScreen';
 import { StatusScreen } from './screens/campaign/StatusScreen';
 import { CampaignEnd } from './screens/campaign/CampaignEnd';
+import { FriendsScreen, friendAvatar } from './screens/friends/FriendsScreen';
+import { fetchFriends, wantsDemoFriends } from './story/friendsClient';
+import { applyFriendDuel } from './campaign/friends';
+import { recordFriendDuel } from './story/profile';
+import type { Friend } from '../server/protocol';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -65,6 +70,7 @@ function trackFor(s: Screen): Track {
     case 'shop': case 'shop-pack': case 'shop-structure': return 'shop';
     case 'encounter': case 'scene': return 'encounter';
     case 'duel': { const d = duelistData(s.duelist); return d.isBoss || d.isFinal ? 'boss-duel' : 'duel'; }
+    case 'friend-duel': return 'duel';
     default: return 'title';
   }
 }
@@ -76,9 +82,28 @@ type Screen =
   | { v: 'collection'; back: Screen }
   | { v: 'encounter'; duelist: string; after?: Scene; first?: boolean; champion?: string }
   | { v: 'duel'; duelist: string; kind: DuelKind }
+  /** Duelar com amigos (change duelo-com-amigos): a lista e o duelo contra o deck de um deles (`n`: um duelo novo a cada escolha). */
+  | { v: 'friends' } | { v: 'friend-duel'; friend: Friend; n: number }
   /** Uma cena avulsa (rever evento, epílogo) no lugar do duelista; depois, `then`. */
   /** `bg`/`place`: o fundo e o nome do lugar quando não são os do duelista (as cenas de grupo, change cenas-e-mensagens). */
   | { v: 'scene'; duelist: string; scene: Scene; then: Screen; bg?: string; place?: string };
+
+/** O duelo acontece nesta tela (a nuvem não troca o save e os avisos esperam). */
+const inDuel = (s: Screen) => s.v === 'duel' || s.v === 'friend-duel';
+
+/** O DP do duelo com amigo no formato do encerramento: sem cartas nem laço. */
+export function friendOutroReward(dp: ReturnType<typeof applyFriendDuel>['dp']): OutroReward {
+  return {
+    baseDP: dp.base, totalDP: dp.total, bonuses: dp.bonuses.map((x) => ({ label: BONUS_NAMES[x.kind], dp: x.dp })),
+    cards: [], bond: null, notes: [],
+  };
+}
+
+/** A lista dos amigos: a da nuvem, ou a fixa de conferência com `?friends=demo` (dev ou `?debug=1`). */
+async function loadFriends() {
+  const demo = wantsDemoFriends(location.search) ? (await import('./story/__testing__/friends')).demoFriends() : null;
+  return fetchFriends({ sync: syncMode(), demo });
+}
 
 /** A recompensa do modelo no formato do encerramento do duelo. */
 export function outroReward(r: DuelReward, duelistName: string): OutroReward {
@@ -107,6 +132,9 @@ export function App() {
   const [ready, setReady] = useState(false);
   /** O resultado do duelo que acabou, calculado no encerramento e gravado no "Continuar". */
   const applied = useRef<ReturnType<typeof applyDuel> | null>(null);
+  const appliedFriend = useRef<ReturnType<typeof applyFriendDuel> | null>(null);
+  /** Conta os duelos com amigo: cada escolha monta um duelo novo. */
+  const friendDuels = useRef(0);
 
   // --- Save na nuvem ---
   const screenRef = useRef(screen);
@@ -120,7 +148,7 @@ export function App() {
   const [engine] = useState(() => createSyncEngine({
     api: httpApi(), store: { load: loadLocal, markSynced, replace: replaceLocal }, device: thisDevice, enabled: syncMode(),
     // A troca espera o fim do duelo: o resultado gravado vira pendência e cai na escolha, se a nuvem andou.
-    canPull: () => screenRef.current.v !== 'duel',
+    canPull: () => !inDuel(screenRef.current),
     onPulled: (p, when, device) => {
       setProg(p);
       if (p?.campaign) preloadMaps(PERIOD_KEYS[p.campaign.period]);
@@ -173,11 +201,11 @@ export function App() {
 
   const overlays = (
     <>
-      {sync.status === 'conflict' && sync.conflict && conflictOpen && screen.v !== 'duel' && (
+      {sync.status === 'conflict' && sync.conflict && conflictOpen && !inDuel(screen) && (
         <ConflictDialog local={sync.conflict.local} remote={sync.conflict.remote}
           onChoose={(c) => engine.resolve(c)} onLater={() => setConflictOpen(false)} />
       )}
-      {notice !== false && screen.v !== 'duel' && <PulledNotice device={notice} onClose={() => setNotice(false)} />}
+      {notice !== false && !inDuel(screen) && <PulledNotice device={notice} onClose={() => setNotice(false)} />}
     </>
   );
   return <SyncProvider engine={engine} openConflict={() => setConflictOpen(true)}>{body()}{overlays}</SyncProvider>;
@@ -209,6 +237,7 @@ export function App() {
     // --- Fora da campanha ---
     if (screen.v === 'title') {
       return <TitleScreen progress={prog} onPlay={enterCampaign} syncing={opening} onDecks={() => go(c ? { v: 'decks', back: { v: 'title' } } : { v: 'nodeck' })}
+        onFriends={() => go(c ? { v: 'friends' } : { v: 'nodeck' })}
         onProfile={() => go({ v: 'profile' })} onSettings={() => go({ v: 'settings' })} />;
     }
     if (screen.v === 'profile') return <ProfileScreen progress={prog} onBack={toTitle} onChange={(p) => save({ ...prog, playerName: p.name, avatar: p.avatar, address: p.address })} />;
@@ -338,6 +367,35 @@ export function App() {
                 losses: won ? prog.losses : { ...prog.losses, [duelist]: (prog.losses[duelist] ?? 0) + 1 },
               });
               go({ v: 'encounter', duelist, after: r.after, champion: r.reward.champion ?? undefined });
+            }} />
+        );
+      }
+      case 'friends':
+        return <FriendsScreen progress={prog} cards={data.cards} load={loadFriends} onBack={toTitle}
+          onPick={(friend) => {
+            // O deck ativo do jogador inválido leva ao editor, como no encontro da campanha.
+            if (validateDeck(activeDeckOf(c), data.cards, c.collection).length) return go({ v: 'decks', back: { v: 'friends' } });
+            go({ v: 'friend-duel', friend, n: ++friendDuels.current });
+          }} />;
+      case 'friend-duel': {
+        const { friend, n } = screen;
+        const mine = activeDeckOf(c);
+        return (
+          <DuelScreen key={`friend:${friend.id}:${n}`} cards={data.cards}
+            mine={{ main: mine.main, extra: mine.extra }} foe={{ main: friend.deck.main, extra: friend.deck.extra }}
+            opponent={{ id: friendAvatar(friend), name: friend.name }} cpu="comum"
+            player={{ id: profile.avatar, name: profile.name }}
+            settings={settings} onSettings={(s) => save({ ...prog, settings: s })}
+            rewardFor={(summary: DuelSummary) => {
+              appliedFriend.current = applyFriendDuel(c, summary);
+              return friendOutroReward(appliedFriend.current.dp);
+            }}
+            onEnd={(summary) => {
+              const r = appliedFriend.current ?? applyFriendDuel(c, summary);
+              appliedFriend.current = null;
+              // Só o DP e o placar contra o amigo: período, cartas, laços e as estatísticas do perfil ficam.
+              save({ ...recordFriendDuel(prog, friend.id, summary.result), campaign: r.state });
+              go({ v: 'friends' });
             }} />
         );
       }

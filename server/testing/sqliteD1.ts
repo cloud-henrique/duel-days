@@ -1,5 +1,5 @@
 // O contrato do D1 (`server/d1.ts`) sobre o `node:sqlite`, para os testes rodarem o SQL de verdade.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import type { D1Like, D1Result, D1Statement } from '../d1';
 
@@ -8,7 +8,9 @@ const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite') as typeof
 
 export function sqliteD1(): D1Like & { raw: InstanceType<typeof DatabaseSync> } {
   const raw = new DatabaseSync(':memory:');
-  raw.exec(readFileSync(new URL('../../migrations/0001_saves.sql', import.meta.url), 'utf8'));
+  // Todas as migrações, em ordem (como o `wrangler d1 migrations apply`).
+  const dir = new URL('../../migrations/', import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.sql')).sort()) raw.exec(readFileSync(new URL(f, dir), 'utf8'));
   const stmt = (sql: string, values: unknown[] = []): D1Statement & { exec(): D1Result } => {
     const args = () => values as (string | number | null)[];
     const exec = (): D1Result => ({ meta: { changes: Number(raw.prepare(sql).run(...args()).changes) } });

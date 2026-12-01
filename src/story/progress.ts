@@ -42,8 +42,15 @@ export interface Progress {
   address?: 'he' | 'she' | 'neutral';
   /** Preferências; ausente em saves antigos (leia com `withDefaults`). */
   settings?: Partial<Settings>;
+  /**
+   * O placar contra cada amigo (change duelo-com-amigos), pelo id opaco da conta dele; fora das estatísticas do perfil.
+   * Ausente até o primeiro duelo com amigo. Sobrevive a uma campanha nova.
+   */
+  friendRecord?: Record<string, FriendScore>;
   campaign: CampaignState | null;
 }
+
+export interface FriendScore { wins: number; losses: number }
 
 export const newProgress = (playerName: string): Progress => ({ playerName, wins: {}, losses: {}, campaign: null });
 
@@ -111,6 +118,7 @@ export function migrate(raw: unknown): Progress | null {
   if (p.avatar !== undefined) out.avatar = p.avatar;
   if (p.address !== undefined) out.address = p.address;
   if (p.settings !== undefined) out.settings = p.settings;
+  if (p.friendRecord !== undefined) out.friendRecord = p.friendRecord;
   return out;
 }
 
