@@ -53,6 +53,13 @@ export interface CampaignState {
   /** Eventos já vencidos com cada duelista quando o save ganhou as escolhas: esses não pedem escolha depois. */
   bondPicksFrom?: Record<string, number>;
   lastConversationDay: Record<string, number>;
+  /** Passeios e presentes (change tempo-e-passeios), todos opcionais: lugares e presentes já experimentados com cada
+   *  amigo (o caderninho), o dia do último presente e os pedidos (pelo número do evento que o pedido destrava). */
+  outingsTried?: Record<string, string[]>;
+  giftsTried?: Record<string, string[]>;
+  lastGiftDay?: Record<string, number>;
+  requestsSeen?: Record<string, number[]>;
+  requestsDone?: Record<string, number[]>;
   lastBondEventLossDay: Record<string, number>;
   /** Duelistas já encontrados (para a tela de Laços). */
   met: string[];

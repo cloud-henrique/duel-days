@@ -137,6 +137,22 @@
 .scene-menu .topicgrid .hud-btn { justify-content: center; text-align: center; }
 .scene-menu .hud-btn.danger { justify-content: center; }
 .topichint { margin: 0; color: #9cb3d6; font-size: 14px; }
+/* Conversar, Sair com… e Dar presente (change tempo-e-passeios): três botões menores lado a lado, ícone em cima, para o
+   menu caber sem rolar no celular. */
+.scene-menu .menurow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.scene-menu .menurow .hud-btn { flex-direction: column; justify-content: center; text-align: center; gap: 2px; padding: 8px 4px;
+  font-size: 14px; line-height: 1.15; }
+.scene-menu .menurow .hud-btn small { display: block; font-size: 11px; color: var(--dim); font-weight: 600; }
+/* Listas de escolha do passeio e do presente: nome, selos e o preço à direita. */
+.scene-menu .choicelist { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; }
+.scene-menu .choicelist .hud-btn { padding: 10px 14px; }
+.choicelist .cname { flex: 1 1 auto; }
+.choicelist .cprice { margin-left: auto; font-size: 14px; white-space: nowrap; }
+.tag { font: 700 11px var(--font-game); font-style: normal; padding: 2px 6px; border-radius: 3px; color: var(--ink); white-space: nowrap; }
+.tag.request { background: var(--acc); }
+.tag.taste-loves { background: var(--me); }
+.tag.taste-neutral { background: var(--dim); }
+.tag.taste-dislikes { background: var(--foe); }
 /* Enquanto alguém fala, a folha deixa o toque passar para a área de avançar (um <button>: o iOS não entrega toques a
    uma <div>); o "Pular" continua tocável. */
 .scene-sheet-wrap.speaking { pointer-events: none; }
@@ -179,6 +195,13 @@
 .bondcard li.done { color: #e6f0ff; }
 .bondcard li span { margin-right: 8px; }
 .bondcard li .hud-btn { padding: 4px 10px; font-size: 12px; }
+/* Pedido em aberto e caderninho (change tempo-e-passeios). */
+.bondrequest { margin: 10px 0 0; font-size: 14px; color: var(--txt); display: flex; gap: 8px; align-items: baseline; }
+.notebook { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; }
+.notebook .notes { flex: 1 1 140px; }
+.notebook h5 { margin: 0 0 4px; font: 700 12px var(--font-game); color: var(--cyan-text); text-transform: uppercase; letter-spacing: .04em; }
+.notebook ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--txt); }
+.bondcard .notebook li { color: var(--txt); }
 .bonds .empty { text-align: center; margin-top: 30px; }
 
 /* Status e fim */
@@ -213,7 +236,12 @@
   .scene-bottom { max-width: 880px; margin-inline: auto; }
   .scene-menu { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
   .scene-menu > .hud-btn { flex: 1 1 0; min-width: 160px; justify-content: center; text-align: center; }
-  .scene-menu > .ask, .scene-menu > .topichint, .scene-menu > .topicgrid { flex: 0 0 100%; }
+  .scene-menu > .ask, .scene-menu > .topichint, .scene-menu > .topicgrid, .scene-menu > .choicelist { flex: 0 0 100%; }
+  /* A fileira de três do celular se desfaz: os três viram botões do menu como os outros, numa linha quando couberem. */
+  .scene-menu > .menurow { display: contents; }
+  .scene-menu > .hud-btn, .scene-menu .menurow > .hud-btn { flex: 1 1 0; min-width: 170px; white-space: nowrap; flex-direction: row; justify-content: center;
+    text-align: center; gap: 8px; padding: 12px 14px; font-size: 16px; }
+  .scene-menu .menurow > .hud-btn small { display: none; }
   .scene-menu .topicgrid { grid-template-columns: repeat(4, 1fr); }
   .scene-menu > .hud-btn.danger { flex: 0 0 auto; margin-inline: auto; padding-inline: 28px; }
   /* Os sprites terminam na coxa e a folha estreita não esconde essa borda: o pé do personagem desce até o pé da tela

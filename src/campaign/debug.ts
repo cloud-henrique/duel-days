@@ -19,6 +19,9 @@
  *   pronto para abrir; a Tea com o 6º aberto. O `last-evening` traz uma resposta lembrada da Tea.
  * - `speed-check` (change speed-duel): deck ativo de 20 com Polimerização + materiais (Flame Swordsman no Extra), Umi e
  *   cartas que banem (D.D. Warrior Lady, Soul Release, Bottomless Trap Hole), para conferir Fusão, Campo e banimento.
+ * - `passeio` (change tempo-e-passeios): dia 8, Tier 2 aberto (os amigos do Tier 1 ficam no mapa em todo período),
+ *   2000 DP; o Tristan com o 1º evento respondido (o pedido do manual valendo, ainda não visto) e a Téa com o 3º
+ *   respondido (o pedido do vovô valendo, já visto).
  * - `legacy-v1`: grava a campanha como versão 1 (a de antes do Speed Duel) e o app recarrega: o `migrate` a descarta.
  */
 import { TIERS } from './data/types';
@@ -50,6 +53,7 @@ export function debugPreset(name: string, s0: CampaignState | null, poolIds: rea
       Object.assign(s.affinity, { tristan: 100, tea: 300, joey: 400, bakura: 210 });
       Object.assign(s.bondEventsDone, { tea: 3, joey: 3 });
       s.bondPicks = { ...s.bondPicks, tea: { 1: 0, 2: 0 }, joey: { 1: 0, 2: 0, 3: 0 } };
+      s.requestsDone = { ...s.requestsDone, tea: [2], joey: [2, 4] };
       return s;
     case 'boss':
       beatAll();
@@ -121,6 +125,17 @@ export function debugPreset(name: string, s0: CampaignState | null, poolIds: rea
       s.activeDeck = 'speed-check';
       return s;
     }
+    case 'passeio':
+      Object.assign(s, { day: 8, period: 0, dp: 2000, concluded: false });
+      openThrough(2);
+      s.met = [...new Set([...s.met, 'tristan', 'tea', 'joey', 'bakura', 'yugi'])];
+      Object.assign(s.affinity, { tristan: 200, tea: 380 });
+      Object.assign(s.bondEventsDone, { tristan: 1, tea: 3 });
+      s.bondPicks = { ...s.bondPicks, tristan: { 1: 0 }, tea: { 1: 0, 2: 0, 3: 0 } };
+      s.bondPicksFrom = { ...s.bondPicksFrom, tristan: 0, tea: 0 };
+      s.requestsDone = { ...s.requestsDone, tea: [2] };
+      s.requestsSeen = { ...s.requestsSeen, tea: [2, 4] };
+      return s;
     case 'legacy-v1':
       return { ...s, version: 1 } as unknown as CampaignState;
     case 'all-cards':

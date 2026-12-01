@@ -6,6 +6,7 @@
 import campaignJson from './campaign.json';
 import dialogueJson from './dialogue.json';
 import packsJson from './packs.json';
+import outingsJson from './outings.json';
 
 export type Expression = 'neutral' | 'happy' | 'sad' | 'angry' | 'surprised' | 'blushing';
 
@@ -127,3 +128,36 @@ export const tierOfDuelist = (key: string): TierData | undefined => TIER_OF.get(
 export const tierByNumber = (n: number): TierData | undefined => TIERS.find((t) => t.number === n);
 export const DIALOGUE = dialogueJson as unknown as DialogueData;
 export const PACKS = packsJson as unknown as PackData[];
+
+// --- Passeios, presentes e pedidos (change tempo-e-passeios; `outings.json`, escrito à mão e importado direto) ---
+
+/** Gosto do amigo por um lugar ou presente. */
+export type Taste = 'loves' | 'neutral' | 'dislikes';
+/** Lugar do passeio: fundo (`bg-<bg>.jpg`) e os períodos em que abre (0 manhã, 1 tarde, 2 noite). */
+export interface Place { key: string; name: string; bg: string; periods: number[] }
+export interface Gift { key: string; name: string; price: number }
+/** O que o amigo adora e o que não curte; o resto é "tanto faz". */
+export interface Tastes { loves: string[]; dislikes: string[] }
+interface RequestBase {
+  /** O evento que o pedido destrava (vale depois do anterior vencido e respondido). */
+  event: number;
+  title: string;
+  /** Como aparece nos Laços (o que fazer). */
+  hint: string;
+  /** A cena do pedido (no lugar da saudação, na primeira vez) e a do pedido cumprido. */
+  ask: Scene;
+  done: Scene;
+}
+export interface OutingRequest extends RequestBase { kind: 'outing'; place: string; periods: number[] }
+export interface ItemRequest extends RequestBase { kind: 'item'; item: Gift }
+export type FriendRequest = OutingRequest | ItemRequest;
+export interface FriendOutings {
+  places: Tastes;
+  gifts: Tastes;
+  /** Uma cena por lugar e uma reação por presente. */
+  outings: Record<string, Scene>;
+  giftLines: Record<string, Scene>;
+  requests: FriendRequest[];
+}
+export interface OutingsData { places: Place[]; gifts: Gift[]; friends: Record<string, FriendOutings> }
+export const OUTINGS = outingsJson as unknown as OutingsData;

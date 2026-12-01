@@ -44,6 +44,14 @@ export const BALANCE = {
   conversationDislikedPoints: -15,
   conversationRumorsPoints: 5,
   closeGreetingHearts: 2,
+  /** Passeio (change tempo-e-passeios): afinidade pelo gosto do amigo pelo lugar. Gasta o período, sem DP nem carta. */
+  outingLoved: 40,
+  outingNeutral: 20,
+  outingDisliked: -10,
+  /** Presente: afinidade pelo gosto. Um por amigo por dia; não gasta período. O item de um pedido não muda a afinidade. */
+  giftLoved: 30,
+  giftNeutral: 10,
+  giftDisliked: -10,
 
   startingLifePoints: FORMAT.lp,
 } as const;

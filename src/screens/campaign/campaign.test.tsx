@@ -15,6 +15,7 @@ import { StatusScreen } from './StatusScreen';
 import { CampaignEnd } from './CampaignEnd';
 import { TIERS } from '../../campaign/data/types';
 import { EncounterScreen } from './EncounterScreen';
+import { BondsScreen } from './BondsScreen';
 import { Dialogue, Sprite, StageMemory } from './Dialogue';
 import type { CharInfo } from './chars';
 import { openTo } from '../../campaign/__testing__/tiers';
@@ -229,6 +230,7 @@ describe('EncounterScreen sem laço', () => {
         profile={profile}
         onChange={vi.fn()}
         onDuel={vi.fn()}
+        onSpent={vi.fn()}
         onLeave={vi.fn()}
       />,
     );
@@ -238,6 +240,70 @@ describe('EncounterScreen sem laço', () => {
     expect(screen.queryByRole('button', { name: /Conversar/ })).toBeNull();
     expect(screen.getByRole('button', { name: /Duelar/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Voltar ao mapa/ })).toBeTruthy();
+  });
+});
+
+describe('EncounterScreen: passeios e presentes (change tempo-e-passeios)', () => {
+  const profile = { name: 'Ana', avatar: 'x', address: 'she' as const };
+  const friendDay = (extra: Partial<CampaignState> = {}) => {
+    const open = openTo(2);
+    return { ...newCampaign(5), ...open, day: 8, period: 0 as const, dp: 500, ...extra };
+  };
+  const mount = (s: CampaignState, onChange = vi.fn(), onSpent = vi.fn()) =>
+    render(<EncounterScreen s={s} duelist='bakura' chars={{}} profile={profile} onChange={onChange} onDuel={vi.fn()}
+      onLeave={vi.fn()} onSpent={onSpent} />);
+
+  it('o menu tem a fileira Conversar / Sair com… / Dar presente', () => {
+    mount(friendDay());
+    fireEvent.click(screen.getByRole('button', { name: /Pular/ }));
+    const row = document.querySelector('.menurow')!;
+    expect(within(row as HTMLElement).getAllByRole('button').map(b => b.textContent?.trim())).toEqual(['Conversar', 'Sair com…', 'Dar presente']);
+  });
+
+  it('passeio: a lista de lugares abertos, a cena com o fundo do lugar e o período gasto', () => {
+    const onChange = vi.fn(), onSpent = vi.fn();
+    mount(friendDay(), onChange, onSpent);
+    fireEvent.click(screen.getByRole('button', { name: /Pular/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Sair com/ }));
+    expect(screen.queryByRole('button', { name: /^Palco/ })).toBeNull(); // só à noite
+    fireEvent.click(screen.getByRole('button', { name: /^Museu/ }));
+    const saved = onChange.mock.calls[0][0] as CampaignState;
+    expect(saved.period).toBe(1);
+    expect(saved.affinity.bakura).toBe(40);
+    expect(document.querySelector('.heartsdelta.up')?.textContent).toBe('+40');
+    expect(screen.getByText('Museu')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Pular/ }));
+    expect(onSpent).toHaveBeenCalled();
+  });
+
+  it('presente: o preço em DP, o DP descontado e a reação', () => {
+    const onChange = vi.fn();
+    mount(friendDay(), onChange);
+    fireEvent.click(screen.getByRole('button', { name: /Pular/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Dar presente/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Kit de tintas/ }));
+    const saved = onChange.mock.calls[0][0] as CampaignState;
+    expect(saved.dp).toBe(250);
+    expect(saved.period).toBe(0);
+    expect(document.querySelector('.heartsdelta.up')?.textContent).toBe('+30');
+  });
+});
+
+describe('BondsScreen: caderninho e pedido (change tempo-e-passeios)', () => {
+  it('mostra só o experimentado, com o gosto, e o pedido em aberto', () => {
+    const s = {
+      ...newCampaign(5), met: ['bakura', 'tristan'],
+      outingsTried: { bakura: ['palco', 'museu'] }, giftsTried: { bakura: ['milkshake'] },
+      bondEventsDone: { tristan: 1 }, victories: { tristan: 1 }, affinity: { tristan: 150 }, bondPicks: { tristan: { 1: 0 } },
+    };
+    render(<BondsScreen s={s} onBack={vi.fn()} onReview={vi.fn()} />);
+    const card = (name: string) => screen.getByText(name).closest('section')!;
+    const bakura = within(card('Bakura'));
+    expect(bakura.getByText('Museu').closest('li')?.textContent).toContain('Adora');
+    expect(bakura.getByText('Palco').closest('li')?.textContent).toContain('Não curte');
+    expect(bakura.getByText('Milk-shake').closest('li')?.textContent).toContain('Tanto faz');
+    expect(bakura.queryByText('Parque')).toBeNull();
+    expect(within(card('Tristan')).getByText(/manual da moto/)).toBeTruthy();
   });
 });
 
@@ -256,6 +322,7 @@ describe('EncounterScreen: resposta no fim do evento (change lacos-ate-o-fim)', 
         afterDuel={[{ speaker: 'tea', expression: 'happy', text: 'Fim do evento.' }]}
         onChange={onChange}
         onDuel={vi.fn()}
+        onSpent={vi.fn()}
         onLeave={onLeave}
       />,
     );
@@ -274,6 +341,7 @@ describe('EncounterScreen: resposta no fim do evento (change lacos-ate-o-fim)', 
         afterDuel={[]}
         onChange={onChange}
         onDuel={vi.fn()}
+        onSpent={vi.fn()}
         onLeave={onLeave}
       />,
     );
@@ -298,6 +366,7 @@ describe('EncounterScreen: resposta no fim do evento (change lacos-ate-o-fim)', 
         profile={profile}
         onChange={vi.fn()}
         onDuel={vi.fn()}
+        onSpent={vi.fn()}
         onLeave={vi.fn()}
       />,
     );
@@ -453,6 +522,7 @@ describe('palco: entrada esmaecendo só na primeira aparição (change sprites-e
           profile={profile}
           onChange={vi.fn()}
           onDuel={vi.fn()}
+          onSpent={vi.fn()}
           onLeave={vi.fn()}
         />
       </StageMemory>,

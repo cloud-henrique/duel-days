@@ -61,13 +61,13 @@ describe('eventos de laço', () => {
   it('o 1º abre com 100 de afinidade e uma vitória; o 4º abre sem escolha de rota (change lacos-so-amizade)', () => {
     expect(openBondEvent(base({ affinity: { tea: 100 } }), 'tea')).toBeNull();
     expect(openBondEvent(base({ affinity: { tea: 100 }, victories: { tea: 1 } }), 'tea')).toBe(1);
-    const third = base({ affinity: { tea: 400 }, victories: { tea: 5 }, bondEventsDone: { tea: 3 }, bondPicks: { tea: { 1: 0, 2: 0, 3: 0 } } });
+    const third = base({ affinity: { tea: 400 }, victories: { tea: 5 }, bondEventsDone: { tea: 3 }, bondPicks: { tea: { 1: 0, 2: 0, 3: 0 } }, requestsDone: { tea: [4] } });
     expect(openBondEvent(third, 'tea')).toBe(4);
     expect(needsAttention(third, 'tea')).toBe(true);
   });
 
   it('vencer o evento fecha e marca; perder deixa aberto e some até amanhã', () => {
-    const s = withPresent('joey', base({ affinity: { joey: 200 }, victories: { joey: 3 }, bondEventsDone: { joey: 1 } }));
+    const s = withPresent('joey', base({ affinity: { joey: 200 }, victories: { joey: 3 }, bondEventsDone: { joey: 1 }, requestsDone: { joey: [2] } }));
     expect(openBondEvent(s, 'joey')).toBe(2);
     const won = applyDuel(s, 'joey', 'bondEvent', { result: 'win', turns: 20, lifePoints: 100 });
     expect(won.state.bondEventsDone.joey).toBe(2);
@@ -81,7 +81,7 @@ describe('eventos de laço', () => {
   });
 
   it('vencer o 4º evento dá a carta do laço', () => {
-    const s = withPresent('joey', base({ affinity: { joey: 400 }, victories: { joey: 9 }, bondEventsDone: { joey: 3 } }));
+    const s = withPresent('joey', base({ affinity: { joey: 400 }, victories: { joey: 9 }, bondEventsDone: { joey: 3 }, requestsDone: { joey: [4] } }));
     const r = applyDuel(s, 'joey', 'bondEvent', { result: 'win', turns: 20, lifePoints: 100 });
     const FLAME_SWORDSMAN = 45231177;
     expect(r.reward.cards.find((c) => c.kind === 'bondGift')?.id).toBe(FLAME_SWORDSMAN);

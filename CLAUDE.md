@@ -20,8 +20,8 @@ npx tsx proto/smoke.ts 500          # CPU x CPU com decks aleatórios do pool: t
 npx tsx proto/monkey.ts 100         # mesmo código do Worker (DuelDriver) com os decks da campanha (--cpu=barata|busca[:N])
 npx tsx proto/difficulty.ts 40      # dificuldade: cada duelista x deck inicial, CPU nova dos dois lados, contra a meta do tier
 npx tsx proto/tier-balance.ts 12    # pares dentro de cada tier, "chefe vence a maioria" e o final vence o chefe (--tier=N: só um tier)
-npx tsx proto/story-smoke.ts        # 200 campanhas de 30 dias pelo modelo: cenas, eventos, respostas, chefe e epílogo
-npx tsx proto/economy-smoke.ts      # pacotes da campanha (70/20/10 no slot) e decks válidos (inicial e oponentes)
+npx tsx proto/story-smoke.ts        # 200 campanhas de 30 dias pelo modelo: cenas, eventos, respostas, passeios, presentes, pedidos, chefe e epílogo
+npx tsx proto/economy-smoke.ts      # pacotes da campanha (70/20/10 no slot), decks válidos (inicial e oponentes) e preços dos presentes
 npx tsx proto/sort-check.ts         # ordenar o topo do Deck (SORT_CARD) contra o motor real
 node proto/shop-e2e.mjs [url] [--reduzir]   # loja no WebKit contra o dev server (?campaign=shop): comprar, abrir, caixa
 node proto/deck-e2e.mjs [url] [--reduzir]   # editor no WebKit (dev server): gaveta, ordem, zoom, arrastar, recusa, Coleção
@@ -137,7 +137,8 @@ pelo `.hexbg` do `styles.css`.
 - `src/campaign/` (changes `campanha-dm` e `campanha-tiers`): a campanha Duel Monsters por tiers, **modelo puro** (funções
   que recebem um `CampaignState` e devolvem outro, testadas):
   - `data/` (`campaign.json`, `dialogue.json`, `packs.json` gerados pelo `copy_campaign_data.py`; escritos à mão:
-    `tiers.json` (Tier 2+, cenas, pontos do mapa, dias das coleções) e `dialogue-tier*.json` (um por tier, juntados momento a momento: o `dialogue-tier1.json` só corrige cenas do nativo;
+    `tiers.json` (Tier 2+, cenas, pontos do mapa, dias das coleções), `outings.json` (passeios, presentes e pedidos; importado
+    direto pelo `types.ts`, fora do `copy_campaign_data.py`) e `dialogue-tier*.json` (um por tier, juntados momento a momento: o `dialogue-tier1.json` só corrige cenas do nativo;
     nenhuma fala de vitória entrega carta, a assinatura só chega na 5ª vitória: `data.test.ts`; o `dialogue-tier4.json` traz
     também o `champion`, as cenas de campeão); `decks.json` gerado; `types.ts` com `TIERS`, `DUELISTS`, `duelistByKey`);
   - Tier 4 (change `tier4-finais`), o último: 4 comuns, o chefe Yami Marik e o **duelo final** (`isFinal`: o Yami Yugi,
@@ -148,7 +149,7 @@ pelo `.hexbg` do `styles.css`.
     duelista do anterior vencido, chefe incluso (`tierCleared`), e só se tiver duelistas; **o dia nunca abre tier**, a
     janela só decide o pacote-prêmio; `bossDefeatedOn` opcional no save; nos testes, `openTo` em `__testing__/tiers.ts`);
   - `state.ts` (o save), `rng.ts` (**todo sorteio sai da semente**: `generator(PURPOSE.x, seed, dia, …)`), `balance.ts`;
-  - `calendar.ts` (30 dias × manhã/tarde/noite; **só o duelo gasta período**), laços (changes `lacos-ate-o-fim` e
+  - `calendar.ts` (30 dias × manhã/tarde/noite; **só o duelo e o passeio gastam período**), laços (changes `lacos-ate-o-fim` e
     `lacos-so-amizade`): **só amizade, sem romance**; 6 eventos por duelista do Tier 1, cada amigo com um problema que o
     jogador ajuda a resolver (Tristan, a moto; Téa, o emprego; Joey, a casa; Bakura, o RPG; Yugi, a loja do vovô); o 5º
     espera o Tier 2 e o 6º o Tier 3 (`BALANCE.bondEventTier`), resposta no fim de todo evento (`pick`, gravada em
@@ -156,13 +157,17 @@ pelo `.hexbg` do `styles.css`.
     save é legado (gravado `{}`, nunca lido) e o `withFriendsOnly` do `progress.ts` (marca `bondVersion: 2`) grava −1 na
     resposta do 3º de saves antigos; o `dialogue-tier1.json` traz a lista `bondEvents`, as `bondGreetings` e o `epilogue`
     completos (o merge do `copy_campaign_data.py` é por momento), `map.ts` (2 a 4 do tier atual + todos os comuns
-    dos tiers anteriores, chefes liberados e o final; T1 nos pontos fixos, depois anéis: tier atual no meio, antigos mais longe, cada chefe no anel do tier dele; no T4, anéis mais estreitos, `RING4`), `encounter.ts` (qual fala toca), `bond.ts` (afinidade com teto/piso, conversa, eventos, respostas, epílogo),
+    dos tiers anteriores, chefes liberados e o final; T1 nos pontos fixos, depois anéis: tier atual no meio, antigos mais longe, cada chefe no anel do tier dele; no T4, anéis mais estreitos, `RING4`), `encounter.ts` (qual fala toca; a cena de um pedido novo vem antes da saudação), `bond.ts` (afinidade com teto/piso, conversa, eventos, respostas, pedidos, epílogo),
+    `outings.ts` (change `tempo-e-passeios`: o "Sair com…" em 8 lugares com períodos, que gasta o período e pode terminar a
+    campanha; presentes com DP, um por amigo por dia; gostos fixos (adora/tanto faz/não curte) e o caderninho dos Laços; 2
+    pedidos por amigo, de passeio ou de item, travam um evento cada até serem cumpridos; pontos no `BALANCE`),
     `rewards.ts` (`applyDuel`: DP com bônus, carta, assinatura, chefe, laço e o período), `packs.ts` (loja e sorteio 4+1),
-    `flow.ts` (conhecer, `pendingDuel`), `text.ts` (`{nome}` e `{m|f|n}`), `debug.ts` (`?campaign=last-evening|bond|boss|tier2|pegasus|tier3|kaiba|tier4|yamimarik|final|shop`
+    `flow.ts` (conhecer, `pendingDuel`), `text.ts` (`{nome}` e `{m|f|n}`), `debug.ts` (`?campaign=last-evening|bond|boss|tier2|pegasus|tier3|kaiba|tier4|yamimarik|final|shop|passeio`
     em dev ou com `?debug=1`).
 - `src/screens/campaign/`: `MapScreen` (só as cabeças nos pontos, como no Tag Force Special; barra Deck/Coleção/Laços/Loja e o
   menu do cabeçalho abre as Opções com o Status; + `CampaignHeader`, `Hearts`), `CollectionScreen` (totais e a grade da maleta),
-  `EncounterScreen` (cena do duelista: fundo e lugar; sem corações nem Conversar para quem não tem laço), `Dialogue` (o palco do
+  `EncounterScreen` (cena do duelista: fundo e lugar; sem corações nem Conversar para quem não tem laço; com laço, a fileira
+  Conversar / Sair com… / Dar presente, desfeita na tela larga; o passeio troca o fundo pelo do lugar e chama `onSpent`), `Dialogue` (o palco do
   nativo: `TopBar` com lugar e subtítulo, placa de corações, fundo desfocado com o filtro do período e o circuito,
   personagem a 60% da altura abaixo da barra (do outro lado do jogador, quem falou por último: a cena de campeão tem vários), folha de baixo com placa do nome e brilho na cor de quem fala, "Pular"), `BondsScreen`, `StatusScreen`, `CampaignEnd`, `chars.ts`
   (chave do nativo → sprite; expressões), `assets.ts` (arte com degradê de reserva), `campaign.css`.

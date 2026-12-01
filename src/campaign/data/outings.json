@@ -1,0 +1,657 @@
+{
+ "_comment": "Passeios, presentes e pedidos dos amigos do Tier 1 (change tempo-e-passeios). Escrito à mão e importado direto pelo types.ts (fora do copy_campaign_data.py). Os gostos são fixos; os pontos ficam no BALANCE.",
+ "places": [
+  {
+   "key": "parque",
+   "name": "Parque",
+   "bg": "parque",
+   "periods": [0, 1, 2]
+  },
+  {
+   "key": "museu",
+   "name": "Museu",
+   "bg": "museu",
+   "periods": [0, 1]
+  },
+  {
+   "key": "cais",
+   "name": "Cais",
+   "bg": "cais",
+   "periods": [1, 2]
+  },
+  {
+   "key": "palco",
+   "name": "Palco",
+   "bg": "palco",
+   "periods": [2]
+  },
+  {
+   "key": "loja-de-jogos",
+   "name": "Loja de Jogos do Vovô",
+   "bg": "loja-de-jogos",
+   "periods": [0, 1, 2]
+  },
+  {
+   "key": "escola",
+   "name": "Escola Domino",
+   "bg": "escola",
+   "periods": [0, 1]
+  },
+  {
+   "key": "praca-museu",
+   "name": "Praça do Museu",
+   "bg": "praca-museu",
+   "periods": [0, 1, 2]
+  },
+  {
+   "key": "rua-domino",
+   "name": "Rua de Domino",
+   "bg": "rua-domino",
+   "periods": [0, 1, 2]
+  }
+ ],
+ "gifts": [
+  {
+   "key": "milkshake",
+   "name": "Milk-shake",
+   "price": 100
+  },
+  {
+   "key": "revista-motos",
+   "name": "Revista de motos",
+   "price": 150
+  },
+  {
+   "key": "fita-musica",
+   "name": "Fita de música",
+   "price": 150
+  },
+  {
+   "key": "bolo",
+   "name": "Bolo da padaria",
+   "price": 150
+  },
+  {
+   "key": "livro-misterio",
+   "name": "Livro de mistério",
+   "price": 150
+  },
+  {
+   "key": "ingresso-cinema",
+   "name": "Ingresso de cinema",
+   "price": 200
+  },
+  {
+   "key": "quebra-cabeca",
+   "name": "Quebra-cabeça",
+   "price": 200
+  },
+  {
+   "key": "kit-tintas",
+   "name": "Kit de tintas",
+   "price": 250
+  }
+ ],
+ "friends": {
+  "tristan": {
+   "places": {
+    "loves": [
+     "cais",
+     "rua-domino"
+    ],
+    "dislikes": [
+     "museu"
+    ]
+   },
+   "gifts": {
+    "loves": [
+     "revista-motos",
+     "bolo"
+    ],
+    "dislikes": [
+     "quebra-cabeca"
+    ]
+   },
+   "outings": {
+    "parque": [
+     { "speaker": "tristan", "expression": "neutral", "text": "Parque, é? Dá pra jogar uma bola ali no gramado. Não é moto, mas serve." }
+    ],
+    "museu": [
+     { "speaker": "tristan", "expression": "sad", "text": "Museu... {nome}, essas estátuas olham pra mim igual o professor de matemática." },
+     { "speaker": "tristan", "expression": "angry", "text": "Tô contando os minutos pra sair daqui. Sem ofensa." }
+    ],
+    "cais": [
+     { "speaker": "tristan", "expression": "happy", "text": "O cais! Daqui dá pra ouvir as motos passando na avenida." },
+     { "speaker": "tristan", "expression": "happy", "text": "Um dia eu venho até aqui de moto. Com você na garupa, claro." }
+    ],
+    "palco": [
+     { "speaker": "tristan", "expression": "neutral", "text": "Show de rock no palco da praça? Até que o barulho é legal." }
+    ],
+    "loja-de-jogos": [
+     { "speaker": "tristan", "expression": "neutral", "text": "A loja do vovô do Yugi. Eu sempre fico olhando as caixas de cartas de máquina." }
+    ],
+    "escola": [
+     { "speaker": "tristan", "expression": "neutral", "text": "Escola fora do horário de aula? Tá, mas só porque é com você." }
+    ],
+    "praca-museu": [
+     { "speaker": "tristan", "expression": "happy", "text": "A praça do museu é boa pra comer um espetinho e ver o movimento." }
+    ],
+    "rua-domino": [
+     { "speaker": "tristan", "expression": "happy", "text": "A rua de Domino! Passa cada moto aqui que eu fico até tonto." },
+     { "speaker": "tristan", "expression": "happy", "text": "Ó aquela ali, {nome}! Um dia a minha vai brilhar igual." }
+    ]
+   },
+   "giftLines": {
+    "milkshake": [
+     { "speaker": "tristan", "expression": "happy", "text": "Milk-shake? Valeu! Gelado é sempre bem-vindo." }
+    ],
+    "revista-motos": [
+     { "speaker": "tristan", "expression": "surprised", "text": "Revista de motos?! A edição desse mês!" },
+     { "speaker": "tristan", "expression": "happy", "text": "Vou ler de capa a capa. Duas vezes!" }
+    ],
+    "fita-musica": [
+     { "speaker": "tristan", "expression": "neutral", "text": "Fita de música? Boa pra ouvir enquanto mexo na moto. Valeu." }
+    ],
+    "bolo": [
+     { "speaker": "tristan", "expression": "happy", "text": "Bolo da padaria da esquina? Você me conhece demais, {nome}!" }
+    ],
+    "livro-misterio": [
+     { "speaker": "tristan", "expression": "neutral", "text": "Livro de mistério... Vou tentar. Se eu dormir no capítulo um, a culpa é dele." }
+    ],
+    "ingresso-cinema": [
+     { "speaker": "tristan", "expression": "happy", "text": "Ingresso de cinema? Filme de ação, espero!" }
+    ],
+    "quebra-cabeca": [
+     { "speaker": "tristan", "expression": "sad", "text": "Quebra-cabeça de mil peças? {nome}, eu não tenho a paciência do Yugi..." }
+    ],
+    "kit-tintas": [
+     { "speaker": "tristan", "expression": "neutral", "text": "Tinta? Dá pra pintar uma listra na moto. Quem sabe." }
+    ]
+   },
+   "requests": [
+    {
+     "event": 2,
+     "title": "O manual da moto",
+     "hint": "Procurar o manual da moto na biblioteca da Escola, à tarde.",
+     "kind": "outing",
+     "place": "escola",
+     "periods": [1],
+     "ask": [
+      { "speaker": "tristan", "expression": "neutral", "text": "{nome}, pra descobrir o que essa moto tem, eu preciso do manual dela." },
+      { "speaker": "tristan", "expression": "happy", "text": "A biblioteca da escola tem um! Vem comigo procurar? Ela só abre à tarde." }
+     ],
+     "done": [
+      { "speaker": "tristan", "expression": "happy", "text": "Achei! E olha só a página 42: o defeito tem cara de ser a bobina de ignição." },
+      { "speaker": "tristan", "expression": "happy", "text": "Amanhã eu confiro na moto. Valeu por vir caçar livro comigo, {nome}!" }
+     ]
+    },
+    {
+     "event": 4,
+     "title": "O kit do carburador",
+     "hint": "Comprar o kit do carburador em \"Dar presente\".",
+     "kind": "item",
+     "item": {
+      "key": "kit-carburador",
+      "name": "Kit do carburador",
+      "price": 250
+     },
+     "ask": [
+      { "speaker": "tristan", "expression": "sad", "text": "A moto tossiu, mas não pegou. É o carburador, {nome}. Precisa de um kit novo." },
+      { "speaker": "tristan", "expression": "neutral", "text": "Eu tô juntando, mas vai demorar... Será que você me ajuda nessa?" }
+     ],
+     "done": [
+      { "speaker": "tristan", "expression": "surprised", "text": "O kit do carburador?! Você comprou mesmo?" },
+      { "speaker": "tristan", "expression": "happy", "text": "Hoje à noite eu monto. Amanhã você vai ouvir essa moto roncar!" }
+     ]
+    }
+   ]
+  },
+  "tea": {
+   "places": {
+    "loves": [
+     "palco",
+     "rua-domino"
+    ],
+    "dislikes": [
+     "escola"
+    ]
+   },
+   "gifts": {
+    "loves": [
+     "fita-musica",
+     "ingresso-cinema"
+    ],
+    "dislikes": [
+     "revista-motos"
+    ]
+   },
+   "outings": {
+    "parque": [
+     { "speaker": "tea", "expression": "happy", "text": "O parque tem espaço de sobra pra ensaiar uns passos. Segura a minha bolsa?" }
+    ],
+    "museu": [
+     { "speaker": "tea", "expression": "neutral", "text": "O museu é bonito. Silencioso demais pra mim, mas bonito." }
+    ],
+    "cais": [
+     { "speaker": "tea", "expression": "neutral", "text": "O vento do cais bagunça o cabelo, mas a vista compensa." }
+    ],
+    "palco": [
+     { "speaker": "tea", "expression": "happy", "text": "O palco da praça! Olha essas luzes, {nome}!" },
+     { "speaker": "tea", "expression": "happy", "text": "Um dia eu subo num palco assim. E você vai estar na primeira fila." }
+    ],
+    "loja-de-jogos": [
+     { "speaker": "tea", "expression": "neutral", "text": "A loja do vovô. O Yugi fica tão feliz quando alguém aparece aqui." }
+    ],
+    "escola": [
+     { "speaker": "tea", "expression": "sad", "text": "Escola de novo? Eu passo o dia inteiro aqui e ainda tenho que esconder o emprego..." }
+    ],
+    "praca-museu": [
+     { "speaker": "tea", "expression": "happy", "text": "Na praça sempre tem alguém tocando violão. Dá vontade de dançar." }
+    ],
+    "rua-domino": [
+     { "speaker": "tea", "expression": "happy", "text": "A rua de Domino! Vitrines, música, gente andando... Eu adoro essa rua." },
+     { "speaker": "tea", "expression": "happy", "text": "E o Burger World é bem ali. Hoje eu tô de folga, então hoje eu sou cliente!" }
+    ]
+   },
+   "giftLines": {
+    "milkshake": [
+     { "speaker": "tea", "expression": "happy", "text": "Milk-shake de outro lugar? Não conta pro meu gerente. Obrigada!" }
+    ],
+    "revista-motos": [
+     { "speaker": "tea", "expression": "sad", "text": "Revista de motos? Acho que você me confundiu com o Tristan..." }
+    ],
+    "fita-musica": [
+     { "speaker": "tea", "expression": "happy", "text": "Uma fita de música! Já sei a coreografia que eu vou montar com ela!" }
+    ],
+    "bolo": [
+     { "speaker": "tea", "expression": "happy", "text": "Bolo? Ai, a dieta de bailarina... Tá, um pedacinho só." }
+    ],
+    "livro-misterio": [
+     { "speaker": "tea", "expression": "neutral", "text": "Livro de mistério! Vou ler no trem. Obrigada, {nome}." }
+    ],
+    "ingresso-cinema": [
+     { "speaker": "tea", "expression": "happy", "text": "Ingresso de cinema! Faz tanto tempo que eu não tenho uma tarde livre pra isso!" }
+    ],
+    "quebra-cabeca": [
+     { "speaker": "tea", "expression": "neutral", "text": "Quebra-cabeça? Vou montar com o Yugi. Ele vai adorar me ensinar." }
+    ],
+    "kit-tintas": [
+     { "speaker": "tea", "expression": "neutral", "text": "Tintas? Posso pintar o cenário do próximo ensaio. Boa ideia!" }
+    ]
+   },
+   "requests": [
+    {
+     "event": 2,
+     "title": "A sapatilha rasgada",
+     "hint": "Dar uma sapatilha de ensaio nova em \"Dar presente\".",
+     "kind": "item",
+     "item": {
+      "key": "sapatilha",
+      "name": "Sapatilha de ensaio",
+      "price": 200
+     },
+     "ask": [
+      { "speaker": "tea", "expression": "sad", "text": "Olha só, {nome}: a minha sapatilha de ensaio rasgou bem na ponta." },
+      { "speaker": "tea", "expression": "neutral", "text": "Uma nova custa quase uma semana de gorjeta. Vou ter que ensaiar de meia..." }
+     ],
+     "done": [
+      { "speaker": "tea", "expression": "surprised", "text": "Uma sapatilha nova?! E é do meu número!" },
+      { "speaker": "tea", "expression": "happy", "text": "Hoje, depois do expediente, o salão vira palco de novo. Você vem ver?" }
+     ]
+    },
+    {
+     "event": 4,
+     "title": "Uma palavra com o vovô",
+     "hint": "Ir com a Téa à Loja de Jogos falar com o vovô Solomon sobre o emprego.",
+     "kind": "outing",
+     "place": "loja-de-jogos",
+     "periods": [0, 1, 2],
+     "ask": [
+      { "speaker": "tea", "expression": "neutral", "text": "{nome}, você disse que ia falar com o vovô do Yugi sobre um emprego pra mim..." },
+      { "speaker": "tea", "expression": "sad", "text": "Eu fico sem jeito de pedir sozinha. Vai comigo até a loja?" }
+     ],
+     "done": [
+      { "speaker": "player", "expression": "neutral", "text": "Vovô, a Téa dança muito. O senhor conhece alguém que precise dela?" },
+      { "speaker": "tea", "expression": "happy", "text": "Ele conhece a dona da escola de dança da estação! Vai ligar pra ela amanhã!" }
+     ]
+    }
+   ]
+  },
+  "joey": {
+   "places": {
+    "loves": [
+     "parque",
+     "rua-domino"
+    ],
+    "dislikes": [
+     "escola"
+    ]
+   },
+   "gifts": {
+    "loves": [
+     "bolo",
+     "milkshake"
+    ],
+    "dislikes": [
+     "livro-misterio"
+    ]
+   },
+   "outings": {
+    "parque": [
+     { "speaker": "joey", "expression": "happy", "text": "O parque! Aqui eu treino arremesso, duelo, cochilo... Tudo!" },
+     { "speaker": "joey", "expression": "happy", "text": "Valeu por me tirar de casa hoje, {nome}. Sério." }
+    ],
+    "museu": [
+     { "speaker": "joey", "expression": "neutral", "text": "Museu? Tem umas espadas antigas ali. Isso até que é maneiro." }
+    ],
+    "cais": [
+     { "speaker": "joey", "expression": "neutral", "text": "A Serenity adorava ver os barcos daqui quando a gente era pequeno." }
+    ],
+    "palco": [
+     { "speaker": "joey", "expression": "happy", "text": "Show de rock! Se ninguém olhar, eu toco guitarra no ar." }
+    ],
+    "loja-de-jogos": [
+     { "speaker": "joey", "expression": "happy", "text": "A loja do vovô! Vou só olhar as cartas... Só olhar, juro." }
+    ],
+    "escola": [
+     { "speaker": "joey", "expression": "angry", "text": "Escola fora do horário? {nome}, isso é tortura!" },
+     { "speaker": "joey", "expression": "sad", "text": "Tá, eu fico. Mas só porque é você." }
+    ],
+    "praca-museu": [
+     { "speaker": "joey", "expression": "neutral", "text": "A praça tem um carrinho de pipoca. Já é motivo suficiente." }
+    ],
+    "rua-domino": [
+     { "speaker": "joey", "expression": "happy", "text": "A rua do fliperama! Bora, que a máquina de luta tá chamando o meu nome!" }
+    ]
+   },
+   "giftLines": {
+    "milkshake": [
+     { "speaker": "joey", "expression": "happy", "text": "Milk-shake de chocolate! Você é {o melhor amigo|a melhor amiga|a melhor pessoa} do mundo!" }
+    ],
+    "revista-motos": [
+     { "speaker": "joey", "expression": "neutral", "text": "Revista de motos? Vou ler e depois passo pro Tristan. Valeu!" }
+    ],
+    "fita-musica": [
+     { "speaker": "joey", "expression": "happy", "text": "Fita de rock? Vou ouvir no último volume!" }
+    ],
+    "bolo": [
+     { "speaker": "joey", "expression": "happy", "text": "Bolo inteiro?! Pra mim?! Hoje eu janto que nem rei!" }
+    ],
+    "livro-misterio": [
+     { "speaker": "joey", "expression": "sad", "text": "Livro? Sem figura? {nome}, eu durmo na primeira página..." }
+    ],
+    "ingresso-cinema": [
+     { "speaker": "joey", "expression": "happy", "text": "Cinema! Bora ver um filme de luta juntos!" }
+    ],
+    "quebra-cabeca": [
+     { "speaker": "joey", "expression": "neutral", "text": "Quebra-cabeça... Vou dar pro Yugi montar. Eu fico com a caixa." }
+    ],
+    "kit-tintas": [
+     { "speaker": "joey", "expression": "neutral", "text": "Tinta? Vou pintar um dragão na minha caixa de deck. De olhos vermelhos, claro." }
+    ]
+   },
+   "requests": [
+    {
+     "event": 2,
+     "title": "Fichas pro treino",
+     "hint": "Dar fichas do fliperama em \"Dar presente\".",
+     "kind": "item",
+     "item": {
+      "key": "fichas",
+      "name": "Fichas do fliperama",
+      "price": 100
+     },
+     "ask": [
+      { "speaker": "joey", "expression": "neutral", "text": "O torneio do fliperama tá chegando, mas eu tô sem ficha pra treinar na máquina." },
+      { "speaker": "joey", "expression": "sad", "text": "E pedir em casa não dá. Você me arruma umas? Eu pago quando puder." }
+     ],
+     "done": [
+      { "speaker": "joey", "expression": "surprised", "text": "Um saquinho inteiro de fichas?!" },
+      { "speaker": "joey", "expression": "happy", "text": "Não precisa pagar? Então eu pago em vitórias, {nome}. Pode cobrar!" }
+     ]
+    },
+    {
+     "event": 4,
+     "title": "A sala da orientadora",
+     "hint": "Ir com o Joey à sala da orientadora, na Escola, de manhã.",
+     "kind": "outing",
+     "place": "escola",
+     "periods": [0],
+     "ask": [
+      { "speaker": "joey", "expression": "neutral", "text": "{nome}... Eu pensei no que você falou. Sobre pedir ajuda." },
+      { "speaker": "joey", "expression": "sad", "text": "De manhã, antes da aula, você vai comigo até a sala da orientadora? Só pra marcar a conversa." }
+     ],
+     "done": [
+      { "speaker": "joey", "expression": "neutral", "text": "Marcado. Ela foi legal, nem perguntou nada na frente dos outros." },
+      { "speaker": "joey", "expression": "happy", "text": "Valeu por ficar do meu lado na porta, {nome}. Sozinho eu tinha dado meia-volta." }
+     ]
+    }
+   ]
+  },
+  "bakura": {
+   "places": {
+    "loves": [
+     "museu",
+     "parque"
+    ],
+    "dislikes": [
+     "palco"
+    ]
+   },
+   "gifts": {
+    "loves": [
+     "kit-tintas",
+     "livro-misterio"
+    ],
+    "dislikes": [
+     "fita-musica"
+    ]
+   },
+   "outings": {
+    "parque": [
+     { "speaker": "bakura", "expression": "happy", "text": "O banco da sombra, no parque. É o meu lugar preferido para pintar." },
+     { "speaker": "bakura", "expression": "happy", "text": "Com companhia, ele fica ainda melhor." }
+    ],
+    "museu": [
+     { "speaker": "bakura", "expression": "happy", "text": "O museu! Olhe estas peças egípcias, {nome}. Cada uma guarda uma história." },
+     { "speaker": "bakura", "expression": "neutral", "text": "Eu poderia passar o dia inteiro aqui. Obrigado por vir comigo." }
+    ],
+    "cais": [
+     { "speaker": "bakura", "expression": "neutral", "text": "O cais é calmo. O barulho da água me ajuda a pensar." }
+    ],
+    "palco": [
+     { "speaker": "bakura", "expression": "sad", "text": "É... alto demais aqui. Desculpe, {nome}, a multidão me deixa nervoso." }
+    ],
+    "loja-de-jogos": [
+     { "speaker": "bakura", "expression": "happy", "text": "A loja do vovô do Yugi tem dados de RPG lindos. Só vou olhar." }
+    ],
+    "escola": [
+     { "speaker": "bakura", "expression": "neutral", "text": "A escola vazia é tranquila. Quase parece um cenário de aventura." }
+    ],
+    "praca-museu": [
+     { "speaker": "bakura", "expression": "neutral", "text": "A praça do museu tem pombos demais. Mas a fonte é bonita." }
+    ],
+    "rua-domino": [
+     { "speaker": "bakura", "expression": "neutral", "text": "A rua de Domino é cheia de vitrines. Aquela loja ali vende tintas, sabia?" }
+    ]
+   },
+   "giftLines": {
+    "milkshake": [
+     { "speaker": "bakura", "expression": "happy", "text": "Milk-shake de morango? Obrigado, {nome}. É muito gentil." }
+    ],
+    "revista-motos": [
+     { "speaker": "bakura", "expression": "neutral", "text": "Motos? Posso usar como referência para uma miniatura nova. Obrigado." }
+    ],
+    "fita-musica": [
+     { "speaker": "bakura", "expression": "sad", "text": "Música alta... Eu agradeço, mas não costumo ouvir isso." }
+    ],
+    "bolo": [
+     { "speaker": "bakura", "expression": "happy", "text": "Bolo! Vou dividir com a turma na próxima sessão de RPG." }
+    ],
+    "livro-misterio": [
+     { "speaker": "bakura", "expression": "surprised", "text": "Um livro de mistério! Eu adoro esses!" },
+     { "speaker": "bakura", "expression": "happy", "text": "Já estou pensando em usar a trama na nossa próxima aventura." }
+    ],
+    "ingresso-cinema": [
+     { "speaker": "bakura", "expression": "neutral", "text": "Cinema... Se for um filme de suspense, eu vou com prazer." }
+    ],
+    "quebra-cabeca": [
+     { "speaker": "bakura", "expression": "neutral", "text": "Um quebra-cabeça. O Yugi diria que é um ótimo presente. Obrigado." }
+    ],
+    "kit-tintas": [
+     { "speaker": "bakura", "expression": "surprised", "text": "Um kit de tintas? Com o dourado e o prateado!" },
+     { "speaker": "bakura", "expression": "happy", "text": "As próximas miniaturas vão ficar lindas. Obrigado, {nome}!" }
+    ]
+   },
+   "requests": [
+    {
+     "event": 2,
+     "title": "Pincéis finos",
+     "hint": "Dar pincéis finos em \"Dar presente\".",
+     "kind": "item",
+     "item": {
+      "key": "pinceis",
+      "name": "Pincéis finos",
+      "price": 150
+     },
+     "ask": [
+      { "speaker": "bakura", "expression": "sad", "text": "Os meus pincéis finos quebraram. Sem eles, não consigo pintar os olhos das miniaturas." },
+      { "speaker": "bakura", "expression": "neutral", "text": "A loja da rua de Domino tem, mas... está um pouco caro para mim agora." }
+     ],
+     "done": [
+      { "speaker": "bakura", "expression": "surprised", "text": "Pincéis finos! Do tamanho certo!" },
+      { "speaker": "bakura", "expression": "happy", "text": "Vou pintar o dragão da nossa próxima partida hoje mesmo. Obrigado, {nome}." }
+     ]
+    },
+    {
+     "event": 4,
+     "title": "O banco do parque",
+     "hint": "Escrever a aventura com o Bakura no banco do Parque, à tarde.",
+     "kind": "outing",
+     "place": "parque",
+     "periods": [1],
+     "ask": [
+      { "speaker": "bakura", "expression": "neutral", "text": "{nome}, já desenhei o mapa da aventura. Falta escrever a história." },
+      { "speaker": "bakura", "expression": "happy", "text": "Escreve comigo no banco do parque, à tarde? A luz lá é perfeita para pensar." }
+     ],
+     "done": [
+      { "speaker": "bakura", "expression": "happy", "text": "Três capítulos, um vilão e um dragão no final. Está pronta!" },
+      { "speaker": "bakura", "expression": "happy", "text": "Agora é chamar a turma. Pela primeira vez, eu vou ter uma mesa cheia." }
+     ]
+    }
+   ]
+  },
+  "yugi": {
+   "places": {
+    "loves": [
+     "loja-de-jogos",
+     "museu"
+    ],
+    "dislikes": [
+     "cais"
+    ]
+   },
+   "gifts": {
+    "loves": [
+     "quebra-cabeca",
+     "milkshake"
+    ],
+    "dislikes": [
+     "revista-motos"
+    ]
+   },
+   "outings": {
+    "parque": [
+     { "speaker": "yugi", "expression": "happy", "text": "O parque! O Joey diz que aqui é o melhor lugar pra duelar ao ar livre." }
+    ],
+    "museu": [
+     { "speaker": "yugi", "expression": "happy", "text": "O museu! Tem uma exposição egípcia nova. Você sente? O Enigma ficou quentinho." },
+     { "speaker": "yugi", "expression": "happy", "text": "Obrigado por vir comigo, {nome}. Eu sempre quis ver essa ala." }
+    ],
+    "cais": [
+     { "speaker": "yugi", "expression": "sad", "text": "O cais me dá um arrepio... Parece que tem alguém olhando lá da água." }
+    ],
+    "palco": [
+     { "speaker": "yugi", "expression": "neutral", "text": "Um show? É barulhento, mas o pessoal parece feliz." }
+    ],
+    "loja-de-jogos": [
+     { "speaker": "yugi", "expression": "happy", "text": "Você veio passar o tempo na loja comigo? O vovô vai adorar!" },
+     { "speaker": "yugi", "expression": "happy", "text": "Vamos testar aquele jogo novo da prateleira de cima!" }
+    ],
+    "escola": [
+     { "speaker": "yugi", "expression": "neutral", "text": "A escola depois da aula... Dá pra ouvir o clube de xadrez lá em cima." }
+    ],
+    "praca-museu": [
+     { "speaker": "yugi", "expression": "happy", "text": "Tem um senhor que joga xadrez aqui na praça. Um dia eu ainda ganho dele." }
+    ],
+    "rua-domino": [
+     { "speaker": "yugi", "expression": "neutral", "text": "A rua de Domino fica bonita com as luzes das vitrines." }
+    ]
+   },
+   "giftLines": {
+    "milkshake": [
+     { "speaker": "yugi", "expression": "happy", "text": "Milk-shake! O vovô nunca deixa eu tomar antes do jantar. Obrigado!" }
+    ],
+    "revista-motos": [
+     { "speaker": "yugi", "expression": "sad", "text": "Revista de motos? Acho que essa era pro Tristan, {nome}..." }
+    ],
+    "fita-musica": [
+     { "speaker": "yugi", "expression": "neutral", "text": "Uma fita! Vou ouvir enquanto arrumo a vitrine." }
+    ],
+    "bolo": [
+     { "speaker": "yugi", "expression": "happy", "text": "Bolo! Vou dividir com o vovô depois de fechar a loja." }
+    ],
+    "livro-misterio": [
+     { "speaker": "yugi", "expression": "neutral", "text": "Um livro de mistério. Parece um jogo, só que com páginas." }
+    ],
+    "ingresso-cinema": [
+     { "speaker": "yugi", "expression": "happy", "text": "Cinema! Faz tempo que eu não saio da loja pra isso." }
+    ],
+    "quebra-cabeca": [
+     { "speaker": "yugi", "expression": "surprised", "text": "Um quebra-cabeça novo?!" },
+     { "speaker": "yugi", "expression": "happy", "text": "Esse eu monto em uma semana. Não em oito anos, prometo!" }
+    ],
+    "kit-tintas": [
+     { "speaker": "yugi", "expression": "neutral", "text": "Tintas? Dá pra pintar os cartazes da loja com elas. Obrigado." }
+    ]
+   },
+   "requests": [
+    {
+     "event": 3,
+     "title": "O inventário do vovô",
+     "hint": "Ajudar no inventário da Loja de Jogos, à noite.",
+     "kind": "outing",
+     "place": "loja-de-jogos",
+     "periods": [2],
+     "ask": [
+      { "speaker": "yugi", "expression": "sad", "text": "{nome}, o vovô vai fazer o inventário da loja hoje à noite. Ele anda cansado, e as vendas estão fracas..." },
+      { "speaker": "yugi", "expression": "neutral", "text": "Você me ajuda a contar as caixas depois que a loja fechar?" }
+     ],
+     "done": [
+      { "speaker": "yugi", "expression": "neutral", "text": "Duzentas e doze caixas. E quase nenhuma saiu este mês." },
+      { "speaker": "yugi", "expression": "sad", "text": "O vovô disse que está tudo bem. Mas eu vi a cara dele quando fechou o caderno." }
+     ]
+    },
+    {
+     "event": 4,
+     "title": "Cartazes do torneio",
+     "hint": "Dar cartolina e canetas em \"Dar presente\".",
+     "kind": "item",
+     "item": {
+      "key": "cartolina",
+      "name": "Cartolina e canetas",
+      "price": 100
+     },
+     "ask": [
+      { "speaker": "yugi", "expression": "happy", "text": "O torneio da loja está confirmado! Agora falta avisar a cidade inteira." },
+      { "speaker": "yugi", "expression": "neutral", "text": "Se a gente tivesse cartolina e canetas, dava pra fazer os cartazes hoje mesmo." }
+     ],
+     "done": [
+      { "speaker": "yugi", "expression": "happy", "text": "Cartolina e canetas coloridas! Vamos fazer o cartaz mais bonito de Domino!" },
+      { "speaker": "player", "expression": "happy", "text": "E eu espalho pela escola inteira amanhã cedo." }
+     ]
+    }
+   ]
+  }
+ }
+}

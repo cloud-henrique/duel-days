@@ -18,13 +18,17 @@ import { openUnopened, buy, canBuy, collectionPacks } from '../src/campaign/pack
 import { applyDuel, type DuelOutcome } from '../src/campaign/rewards';
 import { generator, pick, randInt } from '../src/campaign/rng';
 import { newCampaign, type CampaignState } from '../src/campaign/state';
-import { DIALOGUE, TIERS } from '../src/campaign/data/types';
+import { DIALOGUE, OUTINGS, TIERS } from '../src/campaign/data/types';
 import { currentTier, tierCleared, tierOf, tierOpenDay } from '../src/campaign/tiers';
+import { activeRequest, markRequestSeen, requestUnseen } from '../src/campaign/bond';
+import { canGive, canGoOut, giftOptions, giveGift, goOut, openPlaces, outingRequestAt } from '../src/campaign/outings';
 import { fillText } from '../src/campaign/text';
 
 const N = Number(process.argv[2] ?? 200);
 const seen = new Set<string>();
-let scenes = 0, bossWins = 0, ended = 0, epilogues = 0, prizes = 0, withMemories = 0;
+let scenes = 0, bossWins = 0, ended = 0, epilogues = 0, prizes = 0, withMemories = 0, outings = 0, gifts = 0, requestsDone = 0;
+/** Dias entre o pedido passar a valer e ser cumprido (change tempo-e-passeios). */
+const requestWait: number[] = [];
 /** Os tiers com duelistas além do primeiro. */
 const LATER = TIERS.slice(1).filter((t) => t.duelists.length);
 const LAST = LATER[LATER.length - 1]?.number ?? 1;
@@ -50,6 +54,9 @@ for (let n = 0; n < N; n++) {
   // tier, mais tempo com os amigos (os últimos eventos de laço esperam por ele).
   const drive = [0.85, 0.6, 0.4][n % 3];
   while (s.unopenedPacks.length) s = openUnopened(s).state;
+  // Quanto passeia em vez de duelar (change tempo-e-passeios): alterna entre as campanhas.
+  const outingRate = [0.1, 0.2, 0.3][n % 3];
+  const requestSince: Record<string, number> = {};
   let guard = 0;
   while (!s.concluded) {
     if (++guard > 200) fail(`campanha ${n} não terminou`);
@@ -73,11 +80,47 @@ for (let n = 0; n < N; n++) {
         s = r.state;
         seen.add(`${d.key}:resposta:${e}`);
       }
+      // Pedido novo (change tempo-e-passeios): a cena dele no lugar da saudação; o de item, entregue se der.
+      const req = activeRequest(s, d.key);
+      if (req) requestSince[`${d.key}:${req.event}`] ??= s.day;
+      if (requestUnseen(s, d.key)) { check(req!.ask, `pedido ${d.key} ${req!.event}`); s = markRequestSeen(s, d.key); }
+      if (req?.kind === 'item' && canGive(s, d.key) && giftOptions(s, d.key).some((o) => o.request && !o.disabled)) {
+        const r = giveGift(s, d.key, req.item.key);
+        check(r.result.scene, `pedido cumprido ${d.key} ${req.event}`);
+        s = r.state; requestsDone++; seen.add(`${d.key}:pedido:${req.event}`);
+        requestWait.push(s.day - requestSince[`${d.key}:${req.event}`]);
+      }
+      // Presente de vez em quando, um dos que der para pagar.
+      const affordable = canGive(s, d.key) ? giftOptions(s, d.key).filter((o) => !o.request && !o.disabled) : [];
+      if (affordable.length && g() < 0.15) {
+        const r = giveGift(s, d.key, affordable[randInt(g, affordable.length)].gift.key);
+        check(r.result.scene, `presente ${d.key}`);
+        s = r.state; gifts++;
+      }
       if (canTalk(s, d.key)) {
         const r = talk(s, d.key, pick(g, TOPICS)!);
         check(conversationScene(d.key, r.result), `conversa ${d.key}`);
         s = r.state;
       }
+    }
+    // Passeio no lugar e no período de um pedido em aberto, quase sempre; senão, às vezes, um passeio qualquer (gasta o
+    // período, como o duelo).
+    const forRequest = here.find((d) => canGoOut(s, d.key) && openPlaces(s).some((p) => outingRequestAt(s, d.key, p.key)));
+    const friendsHere = here.filter((d) => canGoOut(s, d.key));
+    const outingWith = forRequest && g() < 0.85 ? forRequest : friendsHere.length && g() < outingRate ? friendsHere[randInt(g, friendsHere.length)] : null;
+    if (outingWith) {
+      const places = openPlaces(s);
+      const place = places.find((p) => outingRequestAt(s, outingWith.key, p.key)) ?? places[randInt(g, places.length)];
+      const req = outingRequestAt(s, outingWith.key, place.key);
+      const r = goOut(s, outingWith.key, place.key);
+      check(r.result.scene, `passeio ${outingWith.key} ${place.key}`);
+      if (req) {
+        check(r.result.request ?? [], `pedido cumprido ${outingWith.key} ${req.event}`);
+        requestsDone++; seen.add(`${outingWith.key}:pedido:${req.event}`);
+        requestWait.push(s.day - (requestSince[`${outingWith.key}:${req.event}`] ?? s.day));
+      }
+      s = r.state; outings++;
+      continue;
     }
     // Um duelo por período: o evento aberto primeiro; senão, quase sempre quem falta vencer no tier atual (o chefe
     // incluso: é quem abre o próximo tier); senão alguém.
@@ -125,6 +168,7 @@ const missing: string[] = [];
 for (const k of keys) {
   for (let e = 1; e <= BALANCE.bondEvents; e++) if (!seen.has(`${k}:evento:${e}`)) missing.push(`${k} evento ${e}`);
   for (let e = 1; e <= BALANCE.bondEvents; e++) if (!seen.has(`${k}:resposta:${e}`)) missing.push(`${k} resposta ${e}`);
+  for (const r of OUTINGS.friends[k].requests) if (!seen.has(`${k}:pedido:${r.event}`)) missing.push(`${k} pedido ${r.event}`);
 }
 console.log(`${ended}/${N} campanhas até o dia 30 | ${scenes} cenas | chefe vencido em ${bossWins} | epílogos ${epilogues} (com lembrança: ${withMemories})`);
 for (const t of LATER) {
@@ -144,5 +188,6 @@ const avg = (xs: number[] = []) => (xs.length ? Math.round(xs.reduce((a, b) => a
 console.log('DP médio na noite do último dia de cada tier:', Object.fromEntries(TIERS.map((t) => [`T${t.number} (dia ${t.lastDay})`, avg(dpAtEnd[t.number])])));
 const absent = LATER.flatMap((t) => t.duelists.map((d) => d.key)).filter((k) => !metLater.has(k));
 if (absent.length) { console.log('dos tiers novos, nunca apareceram:', absent.join(', ')); process.exitCode = 1; }
-console.log(`eventos e respostas alcançados: ${seen.size}`, missing.length ? `| faltam: ${missing.join(', ')}` : '| todos');
+console.log(`passeios ${outings} | presentes ${gifts} | pedidos cumpridos ${requestsDone} (espera média ${avg(requestWait)} dia(s), máxima ${requestWait.length ? Math.max(...requestWait) : '-'})`);
+console.log(`eventos, respostas e pedidos alcançados: ${seen.size}`, missing.length ? `| faltam: ${missing.join(', ')}` : '| todos');
 if (missing.length) process.exitCode = 1;

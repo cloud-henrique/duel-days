@@ -1,6 +1,6 @@
 /** Qual fala toca no encontro: saudação, antes e depois do duelo (`Campaign+Dialogue` do nativo). */
 import { BALANCE } from './balance';
-import { bondEvent, eventsDone, openBondEvent } from './bond';
+import { activeRequest, bondEvent, eventsDone, openBondEvent, requestUnseen } from './bond';
 import { DIALOGUE, duelistByKey, type Scene } from './data/types';
 import { seedPosition } from './map';
 import { PURPOSE, generator, randInt } from './rng';
@@ -36,10 +36,14 @@ export function greetingBand(s: CampaignState, key: string): GreetingBand {
   return (s.affinity[key] ?? 0) >= BALANCE.closeGreetingHearts * BALANCE.pointsPerHeart ? 'close' : null;
 }
 
-/** A saudação: a de primeiro encontro (quem tem), senão a da faixa do laço, senão a comum. */
+/**
+ * A saudação: a de primeiro encontro (quem tem); senão a cena de um pedido novo, ainda não visto (change
+ * tempo-e-passeios); senão a da faixa do laço; senão a comum.
+ */
 export function greetingScene(s: CampaignState, key: string, first = !s.met.includes(key)): Scene {
   const dl = DIALOGUE.duelists[key];
   if (first && dl.firstGreeting?.length) return variant(s, key, dl.firstGreeting, MOMENT.greeting);
+  if (requestUnseen(s, key)) return activeRequest(s, key)!.ask;
   const band = greetingBand(s, key);
   const banded = band ? dl.bondGreetings?.[band] : undefined;
   if (band && banded?.length) return variant(s, key, banded, MOMENT[band]);

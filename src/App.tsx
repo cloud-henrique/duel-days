@@ -292,6 +292,7 @@ export function App() {
             <EncounterScreen s={c} duelist={screen.duelist} chars={chars} profile={profile}
               afterDuel={screen.after} firstMeeting={screen.first} onChange={setCampaign}
               onLeave={screen.after ? () => afterEncounter(screen.champion) : toMap}
+              onSpent={() => afterEncounter()}
               onDuel={(kind) => {
                 const problems = validateDeck(activeDeckOf(c), data.cards, c.collection);
                 if (problems.length) return go({ v: 'decks', back: { v: 'map' } });

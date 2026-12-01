@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { championScene, openBondEvent, pendingPick } from './bond';
+import { activeRequest, championScene, openBondEvent, pendingPick, requestUnseen } from './bond';
 import { debugPreset } from './debug';
 import { present } from './map';
 import { newCampaign } from './state';
@@ -42,6 +42,15 @@ describe('debugPreset', () => {
     expect(pendingPick(s, 'tea')).toBe(3);
     expect(openBondEvent(s, 'joey')).toBe(4);
     expect(s.bondRoutes).toEqual({});
+  });
+
+  it('passeio (change tempo-e-passeios): Tristan e Téa no mapa, o pedido do Tristan novo e o da Téa já visto', () => {
+    const s = debugPreset('passeio', newCampaign(7))!;
+    expect(present(s).map(d => d.key)).toEqual(expect.arrayContaining(['tristan', 'tea']));
+    expect(requestUnseen(s, 'tristan')).toBe(true);
+    expect(activeRequest(s, 'tea')?.event).toBe(4);
+    expect(requestUnseen(s, 'tea')).toBe(false);
+    expect(s.dp).toBe(2000);
   });
 
   it('preset desconhecido não muda nada', () => {

@@ -1,12 +1,16 @@
 import { BALANCE } from '../../campaign/balance';
-import { eventsDone, eventTitle, hearts, needsAttention, storyDuelists } from '../../campaign/bond';
+import { activeRequest, eventsDone, eventTitle, hearts, needsAttention, storyDuelists } from '../../campaign/bond';
+import { notebook, TASTE_NAMES, type NotebookEntry } from '../../campaign/outings';
 import type { CampaignState } from '../../campaign/state';
 import { GameIcon } from '../../ui/icons';
 import { faceOf } from './assets';
 import { TopBar } from '../../ui/TopBar';
 import { Hearts } from './MapScreen';
 
-/** Laços: os duelistas já encontrados, com corações e os eventos vencidos (que dá para rever). */
+/**
+ * Laços: os duelistas já encontrados, com corações, os eventos vencidos (que dá para rever), o pedido em aberto e o
+ * caderninho dos lugares e presentes já experimentados (change tempo-e-passeios).
+ */
 export function BondsScreen({ s, onReview, onBack }: { s: CampaignState; onReview: (duelist: string, n: number) => void; onBack: () => void }) {
   const met = storyDuelists().filter((d) => s.met.includes(d.key));
   return (
@@ -17,6 +21,8 @@ export function BondsScreen({ s, onReview, onBack }: { s: CampaignState; onRevie
       <div className="bondlist">
         {met.map((d) => {
           const done = eventsDone(s, d.key);
+          const req = activeRequest(s, d.key);
+          const notes = notebook(s, d.key);
           return (
             <section key={d.key} className="bondcard hud">
               <header>
@@ -32,10 +38,30 @@ export function BondsScreen({ s, onReview, onBack }: { s: CampaignState; onRevie
                   </li>
                 ))}
               </ol>
+              {req && <p className="bondrequest"><em className="tag request">Pedido</em> {req.hint}</p>}
+              {(notes.places.length > 0 || notes.gifts.length > 0) && (
+                <div className="notebook">
+                  <Notes title="Lugares" list={notes.places} />
+                  <Notes title="Presentes" list={notes.gifts} />
+                </div>
+              )}
             </section>
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/** Uma coluna do caderninho: o que já foi experimentado, com o gosto descoberto. */
+function Notes({ title, list }: { title: string; list: NotebookEntry[] }) {
+  if (!list.length) return null;
+  return (
+    <div className="notes">
+      <h5>{title}</h5>
+      <ul>
+        {list.map((e) => <li key={e.key}>{e.name} <em className={`tag taste-${e.taste}`}>{TASTE_NAMES[e.taste]}</em></li>)}
+      </ul>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { CardRecord } from '../../engine/session';
 import { validateDeck } from '../../game/decks';
 import { expand } from '../decks';
-import { CAMPAIGN, DIALOGUE, DUELISTS, PACKS, TIERS } from './types';
+import { CAMPAIGN, DIALOGUE, DUELISTS, OUTINGS, PACKS, TIERS } from './types';
 
 const CARDS = 'public/data/cards.json';
 
@@ -56,6 +56,50 @@ describe('dados da campanha', () => {
   it('nenhum romance no conteúdo (change lacos-so-amizade)', () => {
     const json = JSON.stringify(DIALOGUE);
     expect(json).not.toMatch(/"romance"|"choice"/);
+  });
+
+  it('passeios, presentes e pedidos (change tempo-e-passeios): o outings.json completo para cada amigo', () => {
+    const places = OUTINGS.places.map(p => p.key), gifts = OUTINGS.gifts.map(g => g.key);
+    expect(places).toHaveLength(8);
+    expect(gifts).toHaveLength(8);
+    expect(Object.keys(OUTINGS.friends).sort()).toEqual(TIERS[0].duelists.map(d => d.key).sort());
+    for (const [key, f] of Object.entries(OUTINGS.friends)) {
+      for (const [kind, all] of [['places', places], ['gifts', gifts]] as const) {
+        expect(f[kind].loves, `${key} ${kind}`).toHaveLength(2);
+        expect(f[kind].dislikes, `${key} ${kind}`).toHaveLength(1);
+        for (const k of [...f[kind].loves, ...f[kind].dislikes]) expect(all, `${key} ${kind}`).toContain(k);
+      }
+      expect(Object.keys(f.outings).sort(), key).toEqual([...places].sort());
+      expect(Object.keys(f.giftLines).sort(), key).toEqual([...gifts].sort());
+      for (const sc of [...Object.values(f.outings), ...Object.values(f.giftLines)]) expect(sc.length, key).toBeGreaterThan(0);
+      // Um lugar adorado aberto em cada período: o passeio bom existe a qualquer hora.
+      for (const period of [0, 1, 2]) {
+        expect(f.places.loves.some(k => OUTINGS.places.find(p => p.key === k)!.periods.includes(period)), `${key} período ${period}`).toBe(true);
+      }
+      expect(f.requests, key).toHaveLength(2);
+      for (const r of f.requests) {
+        expect(r.event, `${key} ${r.title}`).toBeGreaterThanOrEqual(2);
+        expect(r.event, `${key} ${r.title}`).toBeLessThanOrEqual(4);
+        expect(r.ask.length && r.done.length && r.hint.length, `${key} ${r.title}`).toBeTruthy();
+        if (r.kind === 'outing') {
+          const place = OUTINGS.places.find(p => p.key === r.place);
+          expect(place, `${key} ${r.title}`).toBeTruthy();
+          expect(r.periods.every(p => place!.periods.includes(p)), `${key} ${r.title}: período fechado`).toBe(true);
+        } else {
+          expect(gifts, `${key} ${r.title}`).not.toContain(r.item.key);
+          expect(r.item.price, `${key} ${r.title}`).toBeGreaterThan(0);
+        }
+      }
+      expect(new Set(f.requests.map(r => r.event)).size, key).toBe(2);
+    }
+  });
+
+  it.skipIf(!existsSync('public/campaign'))('todo lugar do passeio tem o fundo copiado', () => {
+    expect(OUTINGS.places.filter(p => !existsSync(`public/campaign/bg-${p.bg}.jpg`)).map(p => p.key)).toEqual([]);
+  });
+
+  it('nenhum romance nos passeios (change tempo-e-passeios)', () => {
+    expect(JSON.stringify(OUTINGS)).not.toMatch(/romance|encontro a dois|namor|beij/i);
   });
 
   it('Tier 2: 5 comuns e o Pegasus de chefe, sem laço, com falas e cena', () => {

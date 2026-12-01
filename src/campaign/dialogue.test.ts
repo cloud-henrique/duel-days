@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { DIALOGUE, type Line } from './data/types';
+import { DIALOGUE, OUTINGS, type Line } from './data/types';
 import { greetingBand, greetingScene, postDuelScene, preDuelScene } from './encounter';
 import { fillText, type Address } from './text';
 import { newCampaign } from './state';
 
-/** Toda fala do conteúdo, de qualquer lugar do JSON. */
+/** Toda fala do conteúdo, de qualquer lugar do JSON (as falas e os passeios, change tempo-e-passeios). */
 function allLines(): Line[] {
   const out: Line[] = [];
   const walk = (x: unknown) => {
@@ -15,6 +15,7 @@ function allLines(): Line[] {
     }
   };
   walk(DIALOGUE);
+  walk(OUTINGS);
   return out;
 }
 

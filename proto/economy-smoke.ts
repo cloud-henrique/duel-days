@@ -1,8 +1,10 @@
 // Valida a economia da campanha (change `campanha-dm`): pacotes de cada coleção e de personagem (tamanho, raridade do
-// slot perto de 70/20/10, toda carta existe no cards.json) e o deck inicial e os decks dos oponentes (válidos).
+// slot perto de 70/20/10, toda carta existe no cards.json), o deck inicial e os decks dos oponentes (válidos) e os preços
+// dos presentes e dos itens de pedido (change tempo-e-passeios: cada um cabe no DP de uma vitória do Tier 1).
 // Uso: npx tsx proto/economy-smoke.ts
 import { readFileSync } from 'node:fs';
-import { PACKS, DUELISTS } from '../src/campaign/data/types';
+import { OUTINGS, PACKS, DUELISTS } from '../src/campaign/data/types';
+import { baseDPFor } from '../src/campaign/rewards';
 import { duelistDeck, starterCards, starterDeck } from '../src/campaign/decks';
 import { draw } from '../src/campaign/packs';
 import { generator } from '../src/campaign/rng';
@@ -38,4 +40,14 @@ check('inicial', starterDeck());
   if (missing.length || starterCards().length !== 40) fail = true;
 }
 for (const d of DUELISTS) check(d.key, duelistDeck(d.key));
+// Presentes e itens de pedido: nenhum custa mais que uma vitória do Tier 1 (o presente não pode travar o laço por DP).
+{
+  const win = baseDPFor(1);
+  const items = [...OUTINGS.gifts.map((g) => ({ ...g, who: 'presente' })),
+    ...Object.entries(OUTINGS.friends).flatMap(([k, f]) => f.requests.flatMap((r) => (r.kind === 'item' ? [{ ...r.item, who: `pedido ${k}` }] : [])))];
+  for (const it of items) {
+    console.log(it.who.padEnd(16), it.name.padEnd(22), String(it.price).padStart(4), 'DP', `(${(it.price / win).toFixed(2)} vitória)`);
+    if (it.price > win || it.price <= 0) fail = true;
+  }
+}
 if (fail) throw new Error('economia com problemas');

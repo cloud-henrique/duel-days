@@ -36,7 +36,7 @@ describe('laços só de amizade (change lacos-so-amizade)', () => {
     for (const line of remembers) expect(ep.scene).not.toContain(line);
   });
 
-  it('save parado na escolha de rota (3 eventos, sem rota): nada pendente e o 4º abre com 400', () => {
+  it('save parado na escolha de rota (3 eventos, sem rota): nada pendente e o 4º abre com 400 e o pedido cumprido', () => {
     const c = load(
       oldSave({
         victories: { joey: 4 },
@@ -47,8 +47,10 @@ describe('laços só de amizade (change lacos-so-amizade)', () => {
       }),
     );
     expect(pendingPick(c, 'joey')).toBeNull();
-    expect(openBondEvent(c, 'joey')).toBe(4);
+    // O 4º do Joey tem pedido (change tempo-e-passeios): o "!" é o pedido novo; cumprido, o evento abre.
+    expect(openBondEvent(c, 'joey')).toBeNull();
     expect(needsAttention(c, 'joey')).toBe(true);
+    expect(openBondEvent({ ...c, requestsDone: { joey: [4] } }, 'joey')).toBe(4);
   });
 
   it('save já migrado com o 3º vencido e a resposta pendente continua pedindo a resposta', () => {

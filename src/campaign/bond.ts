@@ -1,6 +1,6 @@
 /** Laços: afinidade em corações, conversa, eventos de laço (só amizade, change lacos-so-amizade) e epílogo (`Campaign+Bond` do nativo). */
 import { BALANCE } from './balance';
-import { DIALOGUE, DUELISTS, duelistByKey, type BondEvent, type BondPick, type DuelistData, type PickTone, type Scene } from './data/types';
+import { DIALOGUE, DUELISTS, OUTINGS, duelistByKey, type BondEvent, type BondPick, type DuelistData, type FriendRequest, type PickTone, type Scene } from './data/types';
 import { isPresent, seedPosition } from './map';
 import { PURPOSE, generator, pick } from './rng';
 import { clone, type CampaignState } from './state';
@@ -32,6 +32,8 @@ export function openBondEvent(s: CampaignState, key: string): number | null {
   const tier = BALANCE.bondEventTier[done + 1];
   if (tier && !isTierOpen(s, tier)) return null;
   if (done === 0 && (s.victories[key] ?? 0) === 0) return null;
+  // Evento com pedido (change tempo-e-passeios): só abre com o pedido cumprido.
+  if (requestFor(key, done + 1) && !requestDone(s, key, done + 1)) return null;
   return done + 1;
 }
 
@@ -39,9 +41,53 @@ export function openBondEvent(s: CampaignState, key: string): number | null {
 export const eventRestingToday = (s: CampaignState, key: string) =>
   openBondEvent(s, key) !== null && s.lastBondEventLossDay[key] === s.day;
 export const playableEvent = (s: CampaignState, key: string) => (eventRestingToday(s, key) ? null : openBondEvent(s, key));
-/** O "!" no mapa: evento jogável hoje ou resposta de evento pendente. */
+/** O "!" no mapa: evento jogável hoje, resposta de evento pendente ou pedido novo ainda não visto. */
 export const needsAttention = (s: CampaignState, key: string) =>
-  playableEvent(s, key) !== null || pendingPick(s, key) !== null;
+  playableEvent(s, key) !== null || pendingPick(s, key) !== null || requestUnseen(s, key);
+
+// --- Pedidos (change tempo-e-passeios) ---
+
+/** O pedido que destrava o evento `n` do amigo, se houver. */
+export const requestFor = (key: string, n: number): FriendRequest | undefined =>
+  OUTINGS.friends[key]?.requests.find((r) => r.event === n);
+export const requestDone = (s: CampaignState, key: string, n: number) => !!s.requestsDone?.[key]?.includes(n);
+const requestSeen = (s: CampaignState, key: string, n: number) => !!s.requestsSeen?.[key]?.includes(n);
+
+/**
+ * O pedido em aberto: o do próximo evento, depois que o anterior foi vencido e respondido, enquanto não for cumprido.
+ * Campanha terminada: nenhum.
+ */
+export function activeRequest(s: CampaignState, key: string): FriendRequest | null {
+  if (s.concluded || !hasStory(find(key))) return null;
+  const n = eventsDone(s, key) + 1;
+  const r = requestFor(key, n);
+  if (!r || requestDone(s, key, n) || pendingPick(s, key) !== null) return null;
+  return r;
+}
+
+/** O pedido em aberto que o jogador ainda não viu (a cena dele toca no lugar da saudação). */
+export const requestUnseen = (s: CampaignState, key: string) => {
+  const r = activeRequest(s, key);
+  return !!r && !requestSeen(s, key, r.event);
+};
+
+const withEvent = (rec: Record<string, number[]> | undefined, key: string, n: number) =>
+  ({ ...rec, [key]: [...new Set([...(rec?.[key] ?? []), n])] });
+
+/** Marca o pedido em aberto como visto (depois da cena dele). */
+export function markRequestSeen(s0: CampaignState, key: string): CampaignState {
+  const r = activeRequest(s0, key);
+  if (!r || requestSeen(s0, key, r.event)) return s0;
+  const s = clone(s0);
+  s.requestsSeen = withEvent(s.requestsSeen, key, r.event);
+  return s;
+}
+
+/** Cumpre o pedido do evento `n` (muda `s`): fica visto também. */
+export function fulfillRequest(s: CampaignState, key: string, n: number) {
+  s.requestsDone = withEvent(s.requestsDone, key, n);
+  s.requestsSeen = withEvent(s.requestsSeen, key, n);
+}
 
 /** Soma afinidade com teto (fim do coração do próximo evento) e piso (começo do coração atual). Muda `s`. */
 export function addAffinity(s: CampaignState, key: string, points: number): { before: number; after: number } {
