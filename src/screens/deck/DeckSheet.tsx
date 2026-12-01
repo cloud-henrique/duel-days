@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import type { CampaignState } from '../../campaign/state';
 import type { Cards } from '../../data/cards';
-import { validateDeck } from '../../game/decks';
+import { MAX_DECKS, validateDeck } from '../../game/decks';
 import type { DeckList } from '../../engine/session';
 import { GameIcon } from '../../ui/icons';
 import { Modal } from '../../ui/Modal';
-/** Quantos decks o jogador pode ter. */
-export const MAX_DECKS = 5;
 const NAME_MAX = 20;
 
 /**

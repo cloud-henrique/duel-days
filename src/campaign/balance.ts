@@ -1,4 +1,5 @@
 import { FORMAT } from '../game/format';
+import type { Rarity } from './data/types';
 
 /** Os números da campanha: os do `CampaignBalance` do nativo (série Duel Monsters, Tier 1) e os dos tiers seguintes. */
 export const BALANCE = {
@@ -21,6 +22,8 @@ export const BALANCE = {
   slotOdds: [['rare', 70], ['super', 20], ['ultra', 10]] as const,
   packPrices: { lob: 150, mrd: 200, mrl: 200, psv: 225, lon: 250, lod: 250, pgd: 250, mfc: 300, dcr: 300, ioc: 300, ast: 350, sod: 350 } as Record<string, number>,
   characterPackPrice: 250,
+  /** A cópia além do limite (3, ou 1 nas limitadas) vira DP pela raridade (change pool-e-economia). */
+  duplicateDP: { common: 10, rare: 30, super: 60, ultra: 100 } as Record<Rarity, number>,
   characterPackWins: 5,
   signatureWins: 5,
   boxSize: 20,

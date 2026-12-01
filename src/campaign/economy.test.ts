@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIMITED } from './balance';
+import { BALANCE, LIMITED } from './balance';
 import { PACKS } from './data/types';
 import { present } from './map';
 import {
@@ -10,6 +10,8 @@ import {
   characterListing,
   collectionListing,
   draw,
+  dupeTotal,
+  keepOrDP,
   missingDP,
   openUnopened,
   packByKey,
@@ -164,7 +166,7 @@ describe('loja', () => {
     expect(count(r.state.collection) - count(s.collection)).toBe(5);
     const box = buyBox(s, 'lob');
     expect(box.openings).toHaveLength(20);
-    expect(box.state.dp).toBe(300);
+    expect(box.state.dp).toBe(300 + dupeTotal(box.openings));
   });
 
   it('abre os pacotes ganhos sem cobrar', () => {
@@ -181,5 +183,59 @@ describe('loja', () => {
     expect(n.rare / 100).toBeCloseTo(70, -1);
     expect(n.super / 100).toBeCloseTo(20, -1);
     expect(n.ultra / 100).toBeCloseTo(10, -1);
+  });
+});
+
+describe('repetidas viram DP (change pool-e-economia)', () => {
+  const lob = PACKS.find(p => p.key === 'lob')!;
+  const full = (n: number) => Object.fromEntries(lob.cards.map(c => [String(c.id), n]));
+
+  it('quarta cópia: não entra na coleção e vira o DP da raridade, também no total ganho', () => {
+    const s = base({ dp: 1000, collection: full(3) });
+    const r = buy(s, 'lob');
+    for (const p of r.opening.pulls) expect(p.dupeDP).toBe(BALANCE.duplicateDP[p.rarity]);
+    expect(r.state.collection).toEqual(s.collection);
+    const dp = dupeTotal([r.opening]);
+    expect(dp).toBeGreaterThanOrEqual(4 * 10 + 30);
+    expect(r.state.dp).toBe(1000 - 150 + dp);
+    expect(r.state.totalDPEarned).toBe(s.totalDPEarned + dp);
+  });
+
+  it('limitada repetida: a 2ª cópia vira DP', () => {
+    const mirrorForce = 44095762;
+    const s = base({ collection: { [mirrorForce]: 1 } });
+    expect(keepOrDP(s, mirrorForce, 'ultra')).toBe(100);
+    expect(s.collection[mirrorForce]).toBe(1);
+    expect(s.dp).toBe(100);
+  });
+
+  it('a 3ª e a 4ª cópia no mesmo pacote: a 3ª entra, a 4ª vira DP', () => {
+    for (let opened = 0; opened < 200; opened++) {
+      const s = base({ dp: 1000, collection: full(2), packsOpened: opened });
+      const r = buy(s, 'lob');
+      const ids = r.opening.pulls.map(p => p.id);
+      const twice = ids.find((id, i) => ids.indexOf(id) !== i);
+      if (twice === undefined) continue;
+      const same = r.opening.pulls.filter(p => p.id === twice);
+      expect(same[0].dupeDP).toBeUndefined();
+      expect(same[1].dupeDP).toBe(BALANCE.duplicateDP[same[1].rarity]);
+      expect(r.state.collection[twice]).toBe(3);
+      return;
+    }
+    throw new Error('nenhum pacote com a mesma carta duas vezes');
+  });
+
+  it('caixa: as cartas que passam do limite ao longo dos 20 pacotes viram DP, e nenhuma passa de 3', () => {
+    const s = base({ dp: 3000, collection: {} });
+    const r = buyBox(s, 'lob');
+    expect(dupeTotal(r.openings)).toBeGreaterThan(0);
+    expect(Math.max(...Object.values(r.state.collection))).toBeLessThanOrEqual(3);
+    expect(r.state.dp).toBe(3000 - boxPrice(lob)! + dupeTotal(r.openings));
+  });
+
+  it('quem já tinha mais de 3 cópias (save antigo) continua com elas', () => {
+    const s = base({ collection: { 89631139: 5 } });
+    expect(keepOrDP(s, 89631139, 'ultra')).toBe(100);
+    expect(s.collection[89631139]).toBe(5);
   });
 });

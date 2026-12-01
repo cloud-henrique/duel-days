@@ -45,3 +45,17 @@ function CharacterCover({ k, card, name, className }: { k: string; card: number;
     </div>
   );
 }
+
+/** A cor da capa de cada deck pronto, pelo tier (change pool-e-economia). */
+const STRUCTURE_COLOR: Record<number, string> = { 1: '#ff7a3d', 2: '#c9d3e0', 3: '#b46bff', 4: '#46d9a0' };
+
+/** A capa do deck pronto: desenhada como a do pacote de personagem, com a carta da capa no alto e sem o medalhão. */
+export function StructureCover({ card, tier, name, className = '' }: { card: number; tier: number; name: string; className?: string }) {
+  return (
+    <div className={`packcover charcover structcover ${className}`} style={{ '--c': STRUCTURE_COLOR[tier] ?? '#2ab8ff' } as React.CSSProperties}>
+      <div className="ccart" style={{ backgroundImage: `url(${art(card, 'full')})` }} />
+      <div className="ccstripe" />
+      <div className={`cctext${name.length > 16 ? ' long' : ''}`}><b>{name}</b><small>Deck pronto</small></div>
+    </div>
+  );
+}

@@ -35,7 +35,7 @@ Pipeline de dados (gera arquivos NÃO versionados; veja README): `npm run fetch-
 data OCG até 2004-09-30, caixas TCG, português; correções em `raw/overrides/text.pt.json`),
 `python3 scripts/export_data.py` (+ relatório `raw/import/report.md`), `.venv/bin/python scripts/fetch_card_art.py` (small/large/cropped + verso), `.venv/bin/python scripts/copy_card_icons.py` (ícones de atributo/tipo do app nativo e propriedades do `cardicons.png` do Tag Force 3 no PPSSPP → `public/card-icons/`), `python3 scripts/copy_sounds.py` (efeitos do duelo do app nativo, do Tag Force, convertidos com `afconvert` → `public/sounds/*.m4a`; macOS), `python3 scripts/copy_brand.py` (logo "Yu-Gi-Oh!" do título → `public/brand/`, fora do git), `.venv/bin/python scripts/copy_coin_sprite.py` (moeda do WCT 2004, folha baixada à mão em `raw/wct2004/coin.png` → strip de 17 quadros em `public/sprites/coin.png`, fora do git; sem ela, a moeda desenhada),
 `python3 scripts/copy_campaign_data.py` (Tier 1 do nativo + `tiers.json` + `decks.json` + `dialogue-tier*.json` →
-`src/campaign/data/`, versionados; troca arte alternativa pelo id original), decks dos duelistas (`python3 scripts/fetch_deck_recipes.py [--only=chave,…]`
+`src/campaign/data/`, versionados; troca arte alternativa pelo id original; as coleções saem do booster filtrado pelo `colecoes.json`, e para com erro em carta fora do booster ou coleção sem lista), `python3 scripts/curate_collections.py [--json]` (só propõe as listas curadas, pela nota de cada carta → `raw/import/colecoes-proposta.json`; a lista que vale é a do `colecoes.json`, ajustada à mão), decks dos duelistas (`python3 scripts/fetch_deck_recipes.py [--only=chave,…]`
 → `python3 scripts/build_decks.py --candidatas` → `npx tsx proto/deck-pick.ts 20` → `python3 scripts/build_decks.py`: receitas "Anime Decks" do YGOPRODeck, cortadas para 30
 (`cut`: proporção por tipo, a assinatura e o `KEEP` ficam), escolhidas por torneio contra o deck inicial com a CPU nova, perto da meta do tier; confira com `proto/difficulty.ts`), `.venv/bin/python scripts/copy_tfs_backgrounds.py` (fundos das cenas do zip "Events" do Tag Force Special, baixado à mão
 em `raw/tfs/events.zip` → `public/campaign/bg-*.jpg`, fora do git), `python3 scripts/copy_campaign_assets.py` (mapa, fundos dos lugares, capas dos pacotes e as 8
@@ -166,7 +166,7 @@ pelo `.hexbg` do `styles.css`.
     `story.ts` (change `cenas-e-mensagens`: a cena de grupo de cada tier, que o `MapEntry` do `App` toca uma vez ao abrir o
     mapa, com a fala do amigo mais próximo; as mensagens do celular, 0 a 2 por manhã do dia 2 em diante, de quem tem laço
     e 1 coração, respondidas com +10/+5 e que somem no dia seguinte),
-    `rewards.ts` (`applyDuel`: DP com bônus, carta, assinatura, chefe, laço e o período), `packs.ts` (loja e sorteio 4+1),
+    `rewards.ts` (`applyDuel`: DP com bônus, carta, assinatura, chefe, laço e o período), `packs.ts` (loja e sorteio 4+1; change `pool-e-economia`: a cópia além do limite do deck, 3 ou 1 nas limitadas, não entra e vira o DP da raridade, `BALANCE.duplicateDP`, pelo `keepOrDP`, com `dupeDP` na puxada; a carta de vitória e a do laço seguem como antes), `structure.ts` (decks prontos: um por tier no `decks-prontos.json`, à venda com o tier aberto, comprado uma vez (`structureBought`); `buyStructure` põe as cartas pelo `keepOrDP` e cria o deck `pronto-<chave>` se houver menos de `MAX_DECKS`, do `game/decks.ts`, sem trocar o ativo),
     `flow.ts` (conhecer, `pendingDuel`), `text.ts` (`{nome}` e `{m|f|n}`), `debug.ts` (`?campaign=last-evening|bond|boss|tier2|pegasus|tier3|kaiba|tier4|yamimarik|final|shop|passeio|rivais|mensagens`
     em dev ou com `?debug=1`).
 - `src/screens/campaign/`: `MapScreen` (só as cabeças nos pontos, como no Tag Force Special; barra Deck/Coleção/Laços/Loja e o
@@ -176,8 +176,8 @@ pelo `.hexbg` do `styles.css`.
   nativo: `TopBar` com lugar e subtítulo, placa de corações, fundo desfocado com o filtro do período e o circuito,
   personagem a 60% da altura abaixo da barra (do outro lado do jogador, quem falou por último: a cena de campeão tem vários), folha de baixo com placa do nome e brilho na cor de quem fala, "Pular"), `BondsScreen`, `StatusScreen`, `CampaignEnd`, `chars.ts`
   (chave do nativo → sprite; expressões), `assets.ts` (arte com degradê de reserva), `campaign.css`.
-- `src/screens/shop/` (change `loja-nativa`): a loja no visual do nativo. `ShopScreen` (balcão + vitrine em grade de capas,
-  pacotes ganhos abertos ali), `PackDetail` (tela `shop-pack` do `App`: raridades, "X de Y", grade com as que faltam
+- `src/screens/shop/` (change `loja-nativa`): a loja no visual do nativo. `ShopScreen` (balcão + vitrine em grade de capas, a seção "Decks prontos" com a capa desenhada `StructureCover`,
+  pacotes ganhos abertos ali), `StructureDetail` (tela `shop-structure`: a lista do deck pronto pelos grupos do `deckGroups`, "Comprar", o aviso dos 5 decks e o resumo, sem abertura encenada), `PackDetail` (tela `shop-pack` do `App`: raridades, "X de Y", grade com as que faltam
   apagadas, barra de compra e confirmação da caixa), `OpeningFlow` (abertura em tela cheia: rasgar, virar, "Revelar
   tudo", caixa pacote a pacote, "Abrir todos" e resumo), `opening.ts` (**estado puro** da abertura e os sons de cada
   passo), `PackCover` (capa da coleção pelo `pack-<chave>.jpg`; a do pacote de personagem é desenhada: carta-assinatura, rosto num medalhão na cor do duelista e o nome, em `cqw`), `ShopCounter` (o vovô pelo `Sprite`, saldo contando, balão), `useSpeech` + `src/campaign/shopkeeper.ts` (falas
@@ -276,7 +276,7 @@ pelo `.hexbg` do `styles.css`.
   (Ritual) não aceita carta sobrando.
 - **Cartas da campanha usam o id original**, não o da arte alternativa (sem script no ocgcore): o `copy_campaign_data.py`
   troca pelo `alias`, e o `import_dm.py` acrescenta ao pool os ids da campanha que faltam (o `export_data.py` também troca
-  ids de arte alternativa pelo original). Os pacotes LOB/MRD/MRL/PSV do `packs.json` vêm do `public/data/boosters.json`.
+  ids de arte alternativa pelo original). As coleções do `packs.json` vêm do `public/data/boosters.json` filtrado pelas **listas curadas** do `colecoes.json` (change `pool-e-economia`: 35 a 45 cartas, a raridade é a do booster; escrito à mão, o `name` é só para leitura; nunca edite o `packs.json`).
   Nas caixas (boosters) entram só as cartas da era (e o Monster Reborn, `BOOSTER_EXTRA`): as exceções da campanha e do
   `raw/import/incluir.json` ficam na base, nunca à venda.
 - **Deuses Egípcios** (change `tier4-finais`): Obelisco, Slifer e Rá entram pelo `raw/import/incluir.json` (data OCG depois

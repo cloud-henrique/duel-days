@@ -95,6 +95,9 @@
 .charcover .cctext small { display: block; margin-top: 1.5cqw; font: 700 5cqw var(--font-game); letter-spacing: .12em; text-transform: uppercase;
   color: color-mix(in srgb, var(--c) 60%, #fff); }
 @container (max-width: 60px) { .charcover .cctext, .charcover .ccbadge { display: none; } }
+/* Deck pronto (change pool-e-economia): a mesma capa, com a arte maior e sem medalhão. */
+.structcover .ccart { height: 76%; }
+.structcover .ccstripe { top: 73%; }
 
 /* Detalhe do pacote */
 .packdetail .packsummary { display: flex; gap: 14px; padding: 14px; }
@@ -165,6 +168,13 @@
 .opening .summarygrid .nova { top: 8%; }
 .opening .openingfoot { flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); }
 .opening .newsum { margin: 0; text-align: center; font-size: 17px; font-weight: 700; }
+/* Repetida que virou DP (change pool-e-economia): o selo dourado no lugar do NOVA e a soma no rodapé. */
+.opening .nova.dupe { background: var(--acc); color: #2a1b00; display: flex; align-items: center; }
+.opening .nova.dupe .dp { gap: 2px; display: inline-flex; align-items: center; font: inherit; }
+.opening .nova.dupe svg { width: 12px; height: 12px; }
+.opening .nova.dupe .dp .game-icon { color: currentColor; }
+.opening .dupesum { margin: -4px 0 0; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 15px; color: var(--dim); }
+.opening .dupesum .dp { color: var(--acc); font-weight: 700; }
 .opening .openingfoot .acts { display: flex; gap: 10px; }
 .opening .openingfoot .acts .hud-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
@@ -191,3 +201,13 @@
   .opening .openingfoot { padding-inline: max(12px, calc((100% - 720px) / 2)); }
   .opening .summarygrid { grid-template-columns: repeat(auto-fill, minmax(min(var(--card-w, 108px), 100%), 1fr)); padding-inline: max(12px, calc((100% - 1100px) / 2)); }
 }
+
+/* Detalhe do deck pronto (change pool-e-economia) */
+.structdetail .theme { margin: 0; font-size: 14px; color: var(--dim); line-height: 1.35; }
+.structdetail .structgroup { padding: 10px; }
+.structdetail .structgroup h5 { margin: 0 0 8px; font: 700 14px var(--font-game); color: var(--cyan-text); }
+.structdetail .structgroup h5 .num { color: var(--dim); font-weight: 600; }
+.structdetail .structgroup + .structgroup { margin-top: 10px; }
+.structdetail .packcards { padding: 0; }
+.buybar .warn { margin: 0; font-size: 13px; color: var(--dim); display: flex; gap: 6px; align-items: center; }
+.structdone p { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }

@@ -5,6 +5,7 @@ import { DuelScreen, type DuelSummary } from './screens/duel/DuelScreen';
 import type { OutroReward } from './screens/duel/anim/Outro';
 import { ShopScreen } from './screens/shop/ShopScreen';
 import { PackDetail } from './screens/shop/PackDetail';
+import { StructureDetail } from './screens/shop/StructureDetail';
 import { loadData, type GameData } from './data/cards';
 import { validateDeck } from './game/decks';
 import {
@@ -61,7 +62,7 @@ function syncMode(): true | 'param' | 'debug' {
 function trackFor(s: Screen): Track {
   switch (s.v) {
     case 'map': case 'decks': case 'collection': case 'bonds': case 'status': case 'end': return 'map';
-    case 'shop': case 'shop-pack': return 'shop';
+    case 'shop': case 'shop-pack': case 'shop-structure': return 'shop';
     case 'encounter': case 'scene': return 'encounter';
     case 'duel': { const d = duelistData(s.duelist); return d.isBoss || d.isFinal ? 'boss-duel' : 'duel'; }
     default: return 'title';
@@ -70,7 +71,7 @@ function trackFor(s: Screen): Track {
 
 type Screen =
   | { v: 'title' } | { v: 'profile' } | { v: 'settings' } | { v: 'nodeck' }
-  | { v: 'map' } | { v: 'shop' } | { v: 'shop-pack'; key: string } | { v: 'bonds' } | { v: 'status' } | { v: 'end' } | { v: 'resume' }
+  | { v: 'map' } | { v: 'shop' } | { v: 'shop-pack'; key: string } | { v: 'shop-structure'; key: string } | { v: 'bonds' } | { v: 'status' } | { v: 'end' } | { v: 'resume' }
   | { v: 'decks'; back: Screen }
   | { v: 'collection'; back: Screen }
   | { v: 'encounter'; duelist: string; after?: Scene; first?: boolean; champion?: string }
@@ -254,7 +255,10 @@ export function App() {
         return <CollectionScreen s={c} data={data} onBack={() => go(screen.back)} />;
       case 'shop':
         return <ShopScreen campaign={c} data={data} chars={chars} profile={profile} onChange={setCampaign} onBack={toMap}
-          onPack={(key) => go({ v: 'shop-pack', key })} />;
+          onPack={(key) => go({ v: 'shop-pack', key })} onStructure={(key) => go({ v: 'shop-structure', key })} />;
+      case 'shop-structure':
+        return <StructureDetail key={screen.key} deckKey={screen.key} campaign={c} data={data} chars={chars} profile={profile}
+          onChange={setCampaign} onBack={() => go({ v: 'shop' })} />;
       case 'shop-pack':
         return <PackDetail key={screen.key} packKey={screen.key} campaign={c} data={data} chars={chars} profile={profile}
           onChange={setCampaign} onBack={() => go({ v: 'shop' })} />;

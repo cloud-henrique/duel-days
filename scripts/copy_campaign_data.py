@@ -120,11 +120,19 @@ def main():
         sys.exit('falta public/data/boosters.json: rode scripts/import_dm.py e scripts/export_data.py')
     boosters = {b['key']: b for b in json.loads(boosters_file.read_text())}
     packs = []
+    # Coleções curadas (change pool-e-economia): a lista à mão do colecoes.json filtra o booster, na ordem dela.
+    curated = json.loads((OUT / 'colecoes.json').read_text())
     for key in collections:
         if key not in boosters:
             sys.exit(f'caixa {key} sem lista em boosters.json')
+        if key not in curated:
+            sys.exit(f'coleção {key} sem lista em src/campaign/data/colecoes.json')
+        rarity = {c['id']: c['rarity'] for c in boosters[key]['cards']}
+        outside = [f"{c['id']} ({c.get('name', '?')})" for c in curated[key] if not rarity.get(c['id'])]
+        if outside:
+            sys.exit(f'colecoes.json: {key} tem cartas fora do booster: {", ".join(outside)}')
         base = native_packs.get(key) or {'key': key, 'name': extra_data['packNames'].get(key, boosters[key]['name'])}
-        packs.append({**base, 'cards': swap([{'id': c['id'], 'rarity': c['rarity']} for c in boosters[key]['cards']])})
+        packs.append({**base, 'cards': swap([{'id': c['id'], 'rarity': rarity[c['id']]} for c in curated[key]])})
     for d in t1['duelists']:  # pacotes de personagem: só os do Tier 1, do nativo
         p = native_packs.get(d['key'])
         if p is None:

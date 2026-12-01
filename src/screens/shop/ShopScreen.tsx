@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { characterListing, collectionListing, missingDP, openUnopened, packByKey, price, type PackOpening, type ShopEntry, type Lock } from '../../campaign/packs';
 import type { CampaignState } from '../../campaign/state';
+import { structureListing, type StructureListing } from '../../campaign/structure';
 import type { GameData } from '../../data/cards';
 import type { Profile } from '../../story/profile';
 import { Dp } from '../../ui/Dp';
@@ -10,7 +11,7 @@ import { useReducedMotion } from '../duel/anim/useReducedMotion';
 import type { CharInfo } from '../campaign/chars';
 import { OpeningFlow } from './OpeningFlow';
 import { anyUltra } from './opening';
-import { PackCover } from './PackCover';
+import { PackCover, StructureCover } from './PackCover';
 import { PackRules } from './PackRules';
 import { SHOP_PACING } from './pacing';
 import { ShopCounter } from './ShopCounter';
@@ -29,9 +30,11 @@ const lockHint = (l: Lock) =>
  * dos pacotes de personagem. Tocar numa capa abre o detalhe do pacote (onde se compra); os ganhos abrem aqui mesmo.
  * Não gasta período.
  */
-export function ShopScreen({ campaign: s, data, chars, profile, onChange, onBack, onPack }: {
+export function ShopScreen({ campaign: s, data, chars, profile, onChange, onBack, onPack, onStructure }: {
   campaign: CampaignState; data: GameData; chars: Record<string, CharInfo>; profile: Profile;
   onChange: (s: CampaignState) => void; onBack: () => void; onPack: (key: string) => void;
+  /** Abre o detalhe de um deck pronto (change pool-e-economia). */
+  onStructure: (key: string) => void;
 }) {
   const reduced = useReducedMotion();
   const speech = useSpeech(s, profile, 'welcome');
@@ -78,7 +81,38 @@ export function ShopScreen({ campaign: s, data, chars, profile, onChange, onBack
     );
   };
 
+  // Deck pronto (change pool-e-economia): a capa desenhada, o preço, "Comprado" ou o tier que o libera.
+  const structCell = (e: StructureListing) => {
+    const short = Math.max(0, e.deck.price - s.dp);
+    const style = { '--d': `${order++ * SHOP_PACING.cascadeStepMs}ms` } as CSSProperties;
+    const k = `deck:${e.deck.key}`;
+    const hintText = e.lock ? `Chega com o Tier ${e.lock.tier}, depois de vencer ${e.lock.boss}` : '';
+    return (
+      <button key={k} type="button" style={style}
+        className={`shopcell${e.lock ? ' locked' : ''}${hint?.key === k ? ' shake' : ''}`}
+        onAnimationEnd={(ev) => { if (ev.animationName === 'shop-shake') ev.currentTarget.classList.remove('shake'); }}
+        data-sound={e.lock ? 'none' : undefined}
+        onClick={() => (e.lock ? setHint({ key: k, text: hintText, n: (hint?.n ?? 0) + 1 }) : onStructure(e.deck.key))}
+        aria-label={`${e.deck.name}${e.lock ? `, bloqueado: ${hintText}` : e.bought ? ', comprado' : ''}`}>
+        <span className="coverwrap">
+          <StructureCover card={e.deck.cover} tier={e.deck.tier} name={e.deck.name} />
+          {e.lock && <span className="lockveil"><GameIcon name="calendar" size={26} /></span>}
+        </span>
+        <span className="cellname">{e.deck.name}</span>
+        {e.lock ? <span className="celllock num">Tier {e.lock.tier}</span>
+          : e.bought ? <span className="celllock"><GameIcon name="check" size={14} /> Comprado</span>
+          : (
+            <span className={`cellprice${short ? ' short' : ''}`}>
+              <Dp value={e.deck.price} />
+              {short > 0 && <small>faltam {short} DP</small>}
+            </span>
+          )}
+      </button>
+    );
+  };
+
   const characters = characterListing(s);
+  const structures = structureListing(s);
   return (
     <div className={`app hexbg shopscreen${reduced ? ' reduced' : ''}`}>
       <TopBar title="Loja" onBack={onBack}
@@ -103,6 +137,14 @@ export function ShopScreen({ campaign: s, data, chars, profile, onChange, onBack
 
         <h4 className="shophead game-title">À venda</h4>
         <section className="hud shopgrid">{collectionListing(s).map(cell)}</section>
+
+        {structures.length > 0 && (
+          <>
+            <h4 className="shophead game-title">Decks prontos</h4>
+            <section className="hud shopgrid">{structures.map(structCell)}</section>
+            <p className="shopnote">Um deck de 30 cartas por tier, comprado uma vez. Ele vira um deck novo no Meu deck.</p>
+          </>
+        )}
 
         {characters.length > 0 && (
           <>

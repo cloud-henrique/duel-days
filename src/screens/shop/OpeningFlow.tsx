@@ -1,10 +1,11 @@
 import { useState, type CSSProperties } from 'react';
 import { sfx } from '../../audio/sfx';
-import { RARITY_NAME, type PackOpening, type Pull } from '../../campaign/packs';
+import { RARITY_NAME, dupeTotal, type PackOpening, type Pull } from '../../campaign/packs';
 import type { Rarity } from '../../campaign/data/types';
 import { CardBack, CardFace } from '../../components/CardFace';
 import { CardZoom } from '../../components/CardZoom';
 import type { Cards } from '../../data/cards';
+import { Dp } from '../../ui/Dp';
 import { GameIcon } from '../../ui/icons';
 import { TopBar } from '../../ui/TopBar';
 import { useWide } from '../../ui/wide';
@@ -49,6 +50,8 @@ export function OpeningFlow({ openings, packName, cards, reduced, onDone }: {
     '--deal-ms': `${SHOP_PACING.dealMs}ms`, ...(wide ? { '--card-w': `${CARD_SIZES[size]}px` } : {}),
   } as CSSProperties;
   const novas = newCount(openings);
+  // Repetidas (change pool-e-economia): no resumo da caixa, todas; com um pacote, as dele depois de virar tudo.
+  const dupes = dupeTotal(openings);
   const subtitle = many && st.phase !== 'summary' ? `Pacote ${st.index + 1} de ${openings.length}` : undefined;
 
   return (
@@ -86,6 +89,9 @@ export function OpeningFlow({ openings, packName, cards, reduced, onDone }: {
         {(st.phase === 'summary' || (!many && allFlipped(st))) && (
           <p className="newsum">{novas ? `${plural(novas, 'carta nova', 'cartas novas')} na coleção!` : 'Nenhuma carta nova desta vez.'}</p>
         )}
+        {(st.phase === 'summary' || (!many && allFlipped(st))) && dupes > 0 && (
+          <p className="dupesum">Repetidas: <Dp value={dupes} delta /></p>
+        )}
         <div className="acts">
           {many && st.phase !== 'summary' && (
             <button className="hud-btn secondary" onClick={() => apply(skipAll(st, openings))}><GameIcon name="skip" size={18} /> Abrir todos</button>
@@ -118,7 +124,7 @@ function RevealCard({ pull, i, flipped, cards, onTap }: { pull: Pull; i: number;
         aria-label={flipped ? `${cards[String(pull.id)]?.name ?? 'Carta'}, ${RARITY_NAME[pull.rarity]}` : `Virar a carta ${i + 1}`}>
         <span className="face back"><CardBack /></span>
         <span className="face front"><CardFace code={pull.id} card={cards[String(pull.id)]} /></span>
-        {flipped && pull.isNew && <em className="nova">NOVA</em>}
+        {flipped && <Badge pull={pull} />}
       </button>
       <span className="rlabel">{flipped ? RARITY_NAME[pull.rarity] : ' '}</span>
     </div>
@@ -132,9 +138,15 @@ function Summary({ pulls, cards, onOpen }: { pulls: Pull[]; cards: Cards; onOpen
       {pulls.map((p, i) => (
         <button key={i} className={`cell r-${RCLASS[p.rarity]}`} onClick={() => onOpen(p.id)} aria-label={cards[String(p.id)]?.name}>
           <CardFace code={p.id} card={cards[String(p.id)]} />
-          {p.isNew && <em className="nova">NOVA</em>}
+          <Badge pull={p} />
         </button>
       ))}
     </div>
   );
+}
+
+/** O selo da carta: "+N DP" na repetida que passou do limite (virou DP), "NOVA" na primeira cópia. */
+function Badge({ pull }: { pull: Pull }) {
+  if (pull.dupeDP) return <em className="nova dupe"><Dp value={pull.dupeDP} delta /></em>;
+  return pull.isNew ? <em className="nova">NOVA</em> : null;
 }

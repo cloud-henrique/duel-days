@@ -2,7 +2,8 @@
 import { BALANCE } from './balance';
 import { DUELISTS, PACKS, TIERS, type PackData, type Rarity, type TierData } from './data/types';
 import { PURPOSE, generator, randInt, type Rng } from './rng';
-import { addCards, clone, copies, type CampaignState } from './state';
+import { maxCopiesOf } from '../game/decks';
+import { addCards, clone, copies, earnDP, type CampaignState } from './state';
 import { bossOf, currentTier, hasContent, isTierOpen, nextTier, tierOpenDay } from './tiers';
 
 export const packByKey = (key: string): PackData | undefined => PACKS.find((p) => p.key === key);
@@ -92,7 +93,8 @@ export const canBuy = (s: CampaignState, key: string, box = false) => {
 };
 export const missingDP = (s: CampaignState, p: PackData, box = false) => Math.max(0, ((box ? boxPrice(p) : price(p)) ?? 0) - s.dp);
 
-export interface Pull { id: number; rarity: Rarity; isNew: boolean }
+/** `dupeDP`: a cópia passou do limite e virou este DP (a carta não entrou na coleção). */
+export interface Pull { id: number; rarity: Rarity; isNew: boolean; dupeDP?: number }
 export interface PackOpening { packKey: string; pulls: Pull[] }
 export const hasUltra = (o: PackOpening) => o.pulls.some((p) => p.rarity === 'ultra');
 
@@ -128,10 +130,28 @@ function open(s: CampaignState, pack: PackData, before?: Record<string, number>)
   const drawn = draw(pack, generator(PURPOSE.pack, s.seed, s.packsOpened));
   s.packsOpened += 1;
   const ref = before ?? s.collection;
-  const pulls = drawn.map((c) => ({ ...c, isNew: (ref[String(c.id)] ?? 0) === 0 }));
-  addCards(s, drawn.map((c) => c.id));
+  const pulls = drawn.map((c): Pull => {
+    const isNew = (ref[String(c.id)] ?? 0) === 0;
+    const dupeDP = keepOrDP(s, c.id, c.rarity);
+    return dupeDP ? { ...c, isNew, dupeDP } : { ...c, isNew };
+  });
   return { packKey: pack.key, pulls };
 }
+
+/**
+ * Põe uma cópia na coleção, ou, com a coleção já no limite (`maxCopiesOf`), soma o DP da raridade em `dp` e
+ * `totalDPEarned` e devolve quanto (muda `s`). Quem já tinha mais que o limite num save antigo continua com elas.
+ */
+export function keepOrDP(s: CampaignState, id: number, rarity: Rarity): number {
+  if (copies(s, id) < maxCopiesOf(id)) { addCards(s, [id]); return 0; }
+  const dp = BALANCE.duplicateDP[rarity];
+  earnDP(s, dp);
+  return dp;
+}
+
+/** O DP das repetidas de um ou mais pacotes. */
+export const dupeTotal = (openings: PackOpening[]) =>
+  openings.reduce((n, o) => n + o.pulls.reduce((m, p) => m + (p.dupeDP ?? 0), 0), 0);
 
 /** Compra e abre um pacote. */
 export function buy(s0: CampaignState, key: string): { state: CampaignState; opening: PackOpening } {
@@ -188,6 +208,7 @@ export function packRulesText(): string[] {
   return [
     `Cada pacote tem 5 cartas da coleção: ${BALANCE.commonsPerPack} comuns e 1 carta de raridade.`,
     `A carta de raridade sai ${odds}.`,
+    `A cópia além do limite do deck (3, ou 1 nas limitadas) vira DP: ${(['common', 'rare', 'super', 'ultra'] as const).map((r) => `${BALANCE.duplicateDP[r]} na ${RARITY_NAME[r]}`).join(', ')}.`,
     `A caixa traz ${BALANCE.boxSize} pacotes com ${BALANCE.boxDiscountPercent}% de desconto: as mesmas cartas de comprar os ${BALANCE.boxSize} um a um.`,
     `Os pacotes de personagem chegam à loja depois de ${BALANCE.characterPackWins} vitórias contra o dono.`,
   ];

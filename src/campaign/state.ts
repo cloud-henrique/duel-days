@@ -73,6 +73,8 @@ export interface CampaignState {
    * que tocou (a chave do amigo ou `generic`), para rever a mesma. Sem o campo: ainda não é campeão.
    */
   champion?: { day: number; scene: string };
+  /** Decks prontos já comprados (change pool-e-economia): as chaves do `decks-prontos.json`; cada um se compra uma vez. */
+  structureBought?: string[];
   /** Duelo começado e ainda sem resultado: o app fechou no meio dele (não gasta o período). */
   pendingDuel: { duelist: string; kind: DuelKind } | null;
 }

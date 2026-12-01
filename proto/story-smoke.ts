@@ -14,7 +14,9 @@ import type { Scene } from '../src/campaign/data/types';
 import { greetingScene, preDuelScene } from '../src/campaign/encounter';
 import { beginDuel, meet } from '../src/campaign/flow';
 import { present } from '../src/campaign/map';
-import { openUnopened, buy, canBuy, collectionPacks } from '../src/campaign/packs';
+import { openUnopened, buy, canBuy, collectionPacks, dupeTotal } from '../src/campaign/packs';
+import { maxCopiesOf } from '../src/game/decks';
+import { buyStructure, canBuyStructure, structureListing } from '../src/campaign/structure';
 import { applyDuel, type DuelOutcome } from '../src/campaign/rewards';
 import { generator, pick, randInt } from '../src/campaign/rng';
 import { newCampaign, type CampaignState } from '../src/campaign/state';
@@ -37,6 +39,8 @@ const LAST = LATER[LATER.length - 1]?.number ?? 1;
 const opened = Object.fromEntries(LATER.map((t) => [t.number, { naJanela: 0, depois: 0, nunca: 0 }]));
 const finalTier: Record<number, number> = {};
 const dpAtEnd: Record<number, number[]> = {};
+const dupeDP: number[] = [];
+const structures: Record<number, number> = {};
 const bossByTier: Record<number, number> = {};
 const metLater = new Set<string>();
 const champions: Record<string, number> = {};
@@ -59,7 +63,9 @@ for (let n = 0; n < N; n++) {
   // Quanto corre atrás do progresso (em vez de rever amigos) até o último tier: alterna entre as campanhas. No último
   // tier, mais tempo com os amigos (os últimos eventos de laço esperam por ele).
   const drive = [0.85, 0.6, 0.4][n % 3];
-  while (s.unopenedPacks.length) s = openUnopened(s).state;
+  // Repetidas em DP (change pool-e-economia): soma das aberturas e dos decks prontos da campanha.
+  let dupes = 0;
+  while (s.unopenedPacks.length) { const r = openUnopened(s); dupes += dupeTotal([r.opening]); s = r.state; }
   // Quanto passeia em vez de duelar (change tempo-e-passeios): alterna entre as campanhas.
   const outingRate = [0.1, 0.2, 0.3][n % 3];
   const requestSince: Record<string, number> = {};
@@ -170,9 +176,22 @@ for (let n = 0; n < N; n++) {
     }
     s = r.state;
     if (s.pendingDuel) fail('duelo pendente depois do resultado');
-    // Compra o que der.
-    for (const p of collectionPacks(s)) if (canBuy(s, p.key) && g() < 0.5) s = buy(s, p.key).state;
+    // Às vezes compra o deck pronto do tier (change pool-e-economia); depois, os pacotes que der. Nenhuma compra põe
+    // cópia além do limite (a carta de vitória e a do laço seguem a regra antiga).
+    const before = { ...s.collection };
+    for (const e of structureListing(s)) {
+      if (!canBuyStructure(s, e.deck.key) || g() >= 0.15) continue;
+      const decks = s.decks.length;
+      const r = buyStructure(s, e.deck.key);
+      if (r.purchase.deckId && r.state.decks.length !== decks + 1) fail('deck pronto sem deck novo');
+      if (r.state.activeDeck !== s.activeDeck) fail('deck pronto trocou o deck ativo');
+      dupes += r.purchase.dupeDP; s = r.state; structures[e.deck.tier] = (structures[e.deck.tier] ?? 0) + 1;
+    }
+    while (s.unopenedPacks.length && !s.concluded) { const r = openUnopened(s); dupes += dupeTotal([r.opening]); s = r.state; }
+    for (const p of collectionPacks(s)) if (canBuy(s, p.key) && g() < 0.5) { const r = buy(s, p.key); dupes += dupeTotal([r.opening]); s = r.state; }
+    { const over = Object.entries(s.collection).filter(([id, n]) => n > (before[id] ?? 0) && n > maxCopiesOf(Number(id))); if (over.length) fail(`compra passou do limite: ${JSON.stringify(over)}`); }
   }
+  dupeDP.push(dupes);
   if (s.day !== BALANCE.days || s.period !== 2) fail(`campanha ${n} terminou no dia ${s.day}`);
   ended++;
   for (const t of LATER) {
@@ -214,6 +233,7 @@ if (finalKey) {
   if (!total) { console.log('nenhuma campanha venceu o duelo final'); process.exitCode = 1; }
 }
 const avg = (xs: number[] = []) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : '-');
+console.log(`DP das repetidas por campanha: média ${avg(dupeDP)}, mínimo ${Math.min(...dupeDP)}, máximo ${Math.max(...dupeDP)} | decks prontos comprados por tier:`, structures);
 console.log('DP médio na noite do último dia de cada tier:', Object.fromEntries(TIERS.map((t) => [`T${t.number} (dia ${t.lastDay})`, avg(dpAtEnd[t.number])])));
 const absent = LATER.flatMap((t) => t.duelists.map((d) => d.key)).filter((k) => !metLater.has(k));
 if (absent.length) { console.log('dos tiers novos, nunca apareceram:', absent.join(', ')); process.exitCode = 1; }

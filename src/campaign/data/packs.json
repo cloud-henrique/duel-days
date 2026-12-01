@@ -5,156 +5,12 @@
   "shortName": "Legend of Blue Eyes",
   "cards": [
    {
-    "id": 85639257,
-    "rarity": "rare"
-   },
-   {
-    "id": 53153481,
-    "rarity": "common"
-   },
-   {
-    "id": 9076207,
-    "rarity": "rare"
-   },
-   {
-    "id": 17535588,
-    "rarity": "common"
-   },
-   {
-    "id": 89091579,
-    "rarity": "common"
-   },
-   {
-    "id": 46009906,
-    "rarity": "common"
-   },
-   {
-    "id": 32452818,
-    "rarity": "common"
-   },
-   {
     "id": 89631139,
     "rarity": "ultra"
    },
    {
-    "id": 91595718,
-    "rarity": "common"
-   },
-   {
-    "id": 91152256,
-    "rarity": "super"
-   },
-   {
-    "id": 37421579,
-    "rarity": "rare"
-   },
-   {
-    "id": 28279543,
-    "rarity": "super"
-   },
-   {
-    "id": 4614116,
-    "rarity": "common"
-   },
-   {
-    "id": 9159938,
-    "rarity": "common"
-   },
-   {
-    "id": 53129443,
-    "rarity": "super"
-   },
-   {
-    "id": 53375573,
-    "rarity": "common"
-   },
-   {
-    "id": 17881964,
-    "rarity": "rare"
-   },
-   {
-    "id": 43500484,
-    "rarity": "common"
-   },
-   {
-    "id": 40826495,
-    "rarity": "common"
-   },
-   {
-    "id": 50045299,
-    "rarity": "rare"
-   },
-   {
-    "id": 1435851,
-    "rarity": "common"
-   },
-   {
-    "id": 70681994,
-    "rarity": "rare"
-   },
-   {
-    "id": 16353197,
-    "rarity": "common"
-   },
-   {
-    "id": 37820550,
-    "rarity": "common"
-   },
-   {
-    "id": 75376965,
-    "rarity": "common"
-   },
-   {
     "id": 33396948,
     "rarity": "ultra"
-   },
-   {
-    "id": 2863439,
-    "rarity": "common"
-   },
-   {
-    "id": 53293545,
-    "rarity": "common"
-   },
-   {
-    "id": 71407486,
-    "rarity": "common"
-   },
-   {
-    "id": 66788016,
-    "rarity": "rare"
-   },
-   {
-    "id": 58528964,
-    "rarity": "rare"
-   },
-   {
-    "id": 34460851,
-    "rarity": "common"
-   },
-   {
-    "id": 45231177,
-    "rarity": "super"
-   },
-   {
-    "id": 95952802,
-    "rarity": "rare"
-   },
-   {
-    "id": 98252586,
-    "rarity": "common"
-   },
-   {
-    "id": 87430998,
-    "rarity": "common"
-   },
-   {
-    "id": 98818516,
-    "rarity": "common"
-   },
-   {
-    "id": 1641882,
-    "rarity": "rare"
    },
    {
     "id": 66889139,
@@ -165,7 +21,75 @@
     "rarity": "ultra"
    },
    {
-    "id": 13039848,
+    "id": 7902349,
+    "rarity": "ultra"
+   },
+   {
+    "id": 44519536,
+    "rarity": "ultra"
+   },
+   {
+    "id": 83764718,
+    "rarity": "ultra"
+   },
+   {
+    "id": 74677422,
+    "rarity": "ultra"
+   },
+   {
+    "id": 70903634,
+    "rarity": "ultra"
+   },
+   {
+    "id": 8124921,
+    "rarity": "ultra"
+   },
+   {
+    "id": 91152256,
+    "rarity": "super"
+   },
+   {
+    "id": 28279543,
+    "rarity": "super"
+   },
+   {
+    "id": 53129443,
+    "rarity": "super"
+   },
+   {
+    "id": 45231177,
+    "rarity": "super"
+   },
+   {
+    "id": 54652250,
+    "rarity": "super"
+   },
+   {
+    "id": 24094653,
+    "rarity": "super"
+   },
+   {
+    "id": 12580477,
+    "rarity": "super"
+   },
+   {
+    "id": 72302403,
+    "rarity": "super"
+   },
+   {
+    "id": 4206964,
+    "rarity": "super"
+   },
+   {
+    "id": 9076207,
+    "rarity": "rare"
+   },
+   {
+    "id": 50045299,
+    "rarity": "rare"
+   },
+   {
+    "id": 66788016,
     "rarity": "rare"
    },
    {
@@ -177,15 +101,35 @@
     "rarity": "rare"
    },
    {
-    "id": 22910685,
-    "rarity": "common"
-   },
-   {
-    "id": 7089711,
+    "id": 9293977,
     "rarity": "rare"
    },
    {
-    "id": 20060230,
+    "id": 55144522,
+    "rarity": "rare"
+   },
+   {
+    "id": 33066139,
+    "rarity": "rare"
+   },
+   {
+    "id": 63102017,
+    "rarity": "rare"
+   },
+   {
+    "id": 83887306,
+    "rarity": "rare"
+   },
+   {
+    "id": 91595718,
+    "rarity": "common"
+   },
+   {
+    "id": 4614116,
+    "rarity": "common"
+   },
+   {
+    "id": 87430998,
     "rarity": "common"
    },
    {
@@ -193,127 +137,15 @@
     "rarity": "common"
    },
    {
-    "id": 96851799,
-    "rarity": "common"
-   },
-   {
-    "id": 76184692,
-    "rarity": "common"
-   },
-   {
-    "id": 15401633,
-    "rarity": "common"
-   },
-   {
-    "id": 54541900,
-    "rarity": "rare"
-   },
-   {
-    "id": 84686841,
-    "rarity": "common"
-   },
-   {
-    "id": 56283725,
-    "rarity": "common"
-   },
-   {
-    "id": 85705804,
-    "rarity": "common"
-   },
-   {
-    "id": 94675535,
-    "rarity": "common"
-   },
-   {
-    "id": 77007920,
-    "rarity": "common"
-   },
-   {
-    "id": 7902349,
-    "rarity": "ultra"
-   },
-   {
-    "id": 44519536,
-    "rarity": "ultra"
-   },
-   {
-    "id": 61854111,
-    "rarity": "common"
-   },
-   {
-    "id": 55444629,
-    "rarity": "common"
-   },
-   {
-    "id": 56342351,
-    "rarity": "common"
-   },
-   {
-    "id": 92731455,
-    "rarity": "common"
-   },
-   {
     "id": 25769732,
     "rarity": "common"
-   },
-   {
-    "id": 40374923,
-    "rarity": "common"
-   },
-   {
-    "id": 93553943,
-    "rarity": "common"
-   },
-   {
-    "id": 54652250,
-    "rarity": "super"
    },
    {
     "id": 44287299,
     "rarity": "common"
    },
    {
-    "id": 76211194,
-    "rarity": "common"
-   },
-   {
-    "id": 9293977,
-    "rarity": "rare"
-   },
-   {
-    "id": 33178416,
-    "rarity": "common"
-   },
-   {
-    "id": 36121917,
-    "rarity": "common"
-   },
-   {
-    "id": 83764718,
-    "rarity": "ultra"
-   },
-   {
     "id": 50913601,
-    "rarity": "common"
-   },
-   {
-    "id": 15025844,
-    "rarity": "super"
-   },
-   {
-    "id": 36607978,
-    "rarity": "common"
-   },
-   {
-    "id": 83464209,
-    "rarity": "common"
-   },
-   {
-    "id": 90963488,
-    "rarity": "common"
-   },
-   {
-    "id": 33064647,
     "rarity": "common"
    },
    {
@@ -321,79 +153,7 @@
     "rarity": "common"
    },
    {
-    "id": 75356564,
-    "rarity": "common"
-   },
-   {
-    "id": 24094653,
-    "rarity": "super"
-   },
-   {
-    "id": 55144522,
-    "rarity": "rare"
-   },
-   {
     "id": 77027445,
-    "rarity": "common"
-   },
-   {
-    "id": 12580477,
-    "rarity": "super"
-   },
-   {
-    "id": 51267887,
-    "rarity": "common"
-   },
-   {
-    "id": 85309439,
-    "rarity": "common"
-   },
-   {
-    "id": 33066139,
-    "rarity": "rare"
-   },
-   {
-    "id": 38199696,
-    "rarity": "common"
-   },
-   {
-    "id": 74677422,
-    "rarity": "ultra"
-   },
-   {
-    "id": 51482758,
-    "rarity": "common"
-   },
-   {
-    "id": 70903634,
-    "rarity": "ultra"
-   },
-   {
-    "id": 8124921,
-    "rarity": "ultra"
-   },
-   {
-    "id": 39004808,
-    "rarity": "common"
-   },
-   {
-    "id": 73051941,
-    "rarity": "common"
-   },
-   {
-    "id": 1557499,
-    "rarity": "common"
-   },
-   {
-    "id": 90357090,
-    "rarity": "common"
-   },
-   {
-    "id": 10202894,
-    "rarity": "common"
-   },
-   {
-    "id": 32274490,
     "rarity": "common"
    },
    {
@@ -401,75 +161,11 @@
     "rarity": "common"
    },
    {
-    "id": 76103675,
-    "rarity": "common"
-   },
-   {
     "id": 85326399,
     "rarity": "common"
    },
    {
-    "id": 80770678,
-    "rarity": "rare"
-   },
-   {
-    "id": 29172562,
-    "rarity": "common"
-   },
-   {
-    "id": 63102017,
-    "rarity": "rare"
-   },
-   {
     "id": 55291359,
-    "rarity": "common"
-   },
-   {
-    "id": 72302403,
-    "rarity": "super"
-   },
-   {
-    "id": 63308047,
-    "rarity": "common"
-   },
-   {
-    "id": 32864,
-    "rarity": "common"
-   },
-   {
-    "id": 18710707,
-    "rarity": "common"
-   },
-   {
-    "id": 4206964,
-    "rarity": "super"
-   },
-   {
-    "id": 39111158,
-    "rarity": "ultra"
-   },
-   {
-    "id": 77827521,
-    "rarity": "common"
-   },
-   {
-    "id": 45042329,
-    "rarity": "common"
-   },
-   {
-    "id": 37313348,
-    "rarity": "common"
-   },
-   {
-    "id": 57305373,
-    "rarity": "common"
-   },
-   {
-    "id": 83887306,
-    "rarity": "rare"
-   },
-   {
-    "id": 72842870,
     "rarity": "common"
    },
    {
@@ -481,19 +177,7 @@
     "rarity": "common"
    },
    {
-    "id": 39774685,
-    "rarity": "common"
-   },
-   {
-    "id": 15052462,
-    "rarity": "common"
-   },
-   {
     "id": 23424603,
-    "rarity": "common"
-   },
-   {
-    "id": 36304921,
     "rarity": "common"
    },
    {
@@ -507,196 +191,44 @@
   "name": "Metal Raiders",
   "cards": [
    {
-    "id": 23771716,
-    "rarity": "common"
-   },
-   {
-    "id": 42431843,
-    "rarity": "common"
-   },
-   {
-    "id": 93221206,
-    "rarity": "common"
-   },
-   {
-    "id": 43230671,
-    "rarity": "common"
-   },
-   {
-    "id": 15480588,
-    "rarity": "common"
-   },
-   {
-    "id": 20277860,
-    "rarity": "common"
-   },
-   {
-    "id": 88819587,
-    "rarity": "common"
-   },
-   {
-    "id": 18246479,
-    "rarity": "common"
-   },
-   {
-    "id": 25655502,
-    "rarity": "common"
-   },
-   {
-    "id": 16768387,
-    "rarity": "common"
-   },
-   {
     "id": 11901678,
     "rarity": "ultra"
-   },
-   {
-    "id": 87564352,
-    "rarity": "common"
-   },
-   {
-    "id": 28470714,
-    "rarity": "rare"
-   },
-   {
-    "id": 70138455,
-    "rarity": "common"
-   },
-   {
-    "id": 25880422,
-    "rarity": "common"
-   },
-   {
-    "id": 41396436,
-    "rarity": "common"
-   },
-   {
-    "id": 81386177,
-    "rarity": "common"
-   },
-   {
-    "id": 11384280,
-    "rarity": "rare"
-   },
-   {
-    "id": 62121,
-    "rarity": "common"
-   },
-   {
-    "id": 95727991,
-    "rarity": "super"
    },
    {
     "id": 4031928,
     "rarity": "ultra"
    },
    {
-    "id": 40240595,
-    "rarity": "common"
-   },
-   {
-    "id": 93889755,
-    "rarity": "common"
-   },
-   {
-    "id": 67494157,
-    "rarity": "common"
-   },
-   {
-    "id": 89112729,
-    "rarity": "common"
-   },
-   {
-    "id": 21417692,
-    "rarity": "rare"
-   },
-   {
-    "id": 28593363,
-    "rarity": "common"
-   },
-   {
-    "id": 73481154,
-    "rarity": "common"
-   },
-   {
-    "id": 76446915,
-    "rarity": "common"
-   },
-   {
-    "id": 16972957,
-    "rarity": "common"
-   },
-   {
-    "id": 55763552,
-    "rarity": "common"
-   },
-   {
-    "id": 13215230,
-    "rarity": "common"
-   },
-   {
-    "id": 55875323,
-    "rarity": "common"
-   },
-   {
-    "id": 90219263,
-    "rarity": "rare"
-   },
-   {
-    "id": 15237615,
-    "rarity": "common"
-   },
-   {
-    "id": 3027001,
-    "rarity": "rare"
-   },
-   {
-    "id": 41392891,
-    "rarity": "common"
-   },
-   {
-    "id": 60862676,
-    "rarity": "common"
-   },
-   {
-    "id": 49888191,
-    "rarity": "super"
-   },
-   {
-    "id": 25833572,
+    "id": 77414722,
     "rarity": "ultra"
    },
    {
-    "id": 5818798,
-    "rarity": "common"
+    "id": 44095762,
+    "rarity": "ultra"
    },
    {
-    "id": 24668830,
-    "rarity": "common"
+    "id": 3819470,
+    "rarity": "ultra"
    },
    {
-    "id": 8471389,
-    "rarity": "common"
+    "id": 41420027,
+    "rarity": "ultra"
    },
    {
-    "id": 51828629,
-    "rarity": "common"
+    "id": 70781052,
+    "rarity": "ultra"
    },
    {
-    "id": 14141448,
-    "rarity": "rare"
+    "id": 41462083,
+    "rarity": "ultra"
    },
    {
-    "id": 58314394,
-    "rarity": "common"
+    "id": 71625222,
+    "rarity": "ultra"
    },
    {
-    "id": 89272878,
-    "rarity": "common"
-   },
-   {
-    "id": 76812113,
-    "rarity": "common"
+    "id": 95727991,
+    "rarity": "super"
    },
    {
     "id": 12206212,
@@ -707,344 +239,12 @@
     "rarity": "super"
    },
    {
-    "id": 64501875,
-    "rarity": "common"
-   },
-   {
-    "id": 98069388,
-    "rarity": "ultra"
-   },
-   {
-    "id": 67629977,
-    "rarity": "rare"
-   },
-   {
-    "id": 80141480,
-    "rarity": "common"
-   },
-   {
-    "id": 2118022,
-    "rarity": "common"
-   },
-   {
-    "id": 28546905,
-    "rarity": "common"
-   },
-   {
-    "id": 7019529,
-    "rarity": "common"
-   },
-   {
-    "id": 14851496,
-    "rarity": "common"
-   },
-   {
-    "id": 32809211,
-    "rarity": "common"
-   },
-   {
-    "id": 94773007,
-    "rarity": "common"
-   },
-   {
-    "id": 9653271,
-    "rarity": "common"
-   },
-   {
-    "id": 62340868,
-    "rarity": "super"
-   },
-   {
-    "id": 88979991,
-    "rarity": "common"
-   },
-   {
-    "id": 69455834,
-    "rarity": "common"
-   },
-   {
-    "id": 1184620,
-    "rarity": "common"
-   },
-   {
     "id": 40640057,
     "rarity": "super"
    },
    {
-    "id": 99551425,
-    "rarity": "common"
-   },
-   {
-    "id": 17358176,
-    "rarity": "common"
-   },
-   {
-    "id": 87756343,
-    "rarity": "common"
-   },
-   {
-    "id": 87322377,
-    "rarity": "common"
-   },
-   {
-    "id": 20394040,
-    "rarity": "common"
-   },
-   {
-    "id": 12472242,
-    "rarity": "common"
-   },
-   {
-    "id": 10538007,
-    "rarity": "common"
-   },
-   {
-    "id": 68658728,
-    "rarity": "rare"
-   },
-   {
-    "id": 77414722,
-    "rarity": "ultra"
-   },
-   {
-    "id": 31560081,
-    "rarity": "rare"
-   },
-   {
-    "id": 28933734,
-    "rarity": "rare"
-   },
-   {
-    "id": 10189126,
-    "rarity": "rare"
-   },
-   {
-    "id": 21817254,
-    "rarity": "common"
-   },
-   {
-    "id": 7489323,
-    "rarity": "rare"
-   },
-   {
-    "id": 44095762,
-    "rarity": "ultra"
-   },
-   {
-    "id": 55784832,
-    "rarity": "common"
-   },
-   {
-    "id": 46657337,
-    "rarity": "rare"
-   },
-   {
-    "id": 93900406,
-    "rarity": "common"
-   },
-   {
-    "id": 56907389,
-    "rarity": "common"
-   },
-   {
-    "id": 68516705,
-    "rarity": "common"
-   },
-   {
-    "id": 98049915,
-    "rarity": "common"
-   },
-   {
-    "id": 7805359,
-    "rarity": "common"
-   },
-   {
-    "id": 86088138,
-    "rarity": "common"
-   },
-   {
-    "id": 58861941,
-    "rarity": "common"
-   },
-   {
-    "id": 21263083,
-    "rarity": "common"
-   },
-   {
-    "id": 50152549,
-    "rarity": "common"
-   },
-   {
-    "id": 58192742,
-    "rarity": "common"
-   },
-   {
-    "id": 549481,
-    "rarity": "common"
-   },
-   {
-    "id": 51371017,
-    "rarity": "rare"
-   },
-   {
-    "id": 10071456,
-    "rarity": "common"
-   },
-   {
-    "id": 29155212,
-    "rarity": "common"
-   },
-   {
-    "id": 74703140,
-    "rarity": "common"
-   },
-   {
-    "id": 5901497,
-    "rarity": "common"
-   },
-   {
-    "id": 94905343,
-    "rarity": "common"
-   },
-   {
-    "id": 21347810,
-    "rarity": "common"
-   },
-   {
-    "id": 20436034,
-    "rarity": "common"
-   },
-   {
-    "id": 19066538,
-    "rarity": "common"
-   },
-   {
-    "id": 88279736,
-    "rarity": "rare"
-   },
-   {
-    "id": 68846917,
-    "rarity": "common"
-   },
-   {
-    "id": 24611934,
-    "rarity": "common"
-   },
-   {
-    "id": 66602787,
-    "rarity": "common"
-   },
-   {
     "id": 25955164,
     "rarity": "super"
-   },
-   {
-    "id": 26202165,
-    "rarity": "rare"
-   },
-   {
-    "id": 3819470,
-    "rarity": "ultra"
-   },
-   {
-    "id": 30778711,
-    "rarity": "rare"
-   },
-   {
-    "id": 56830749,
-    "rarity": "common"
-   },
-   {
-    "id": 52097679,
-    "rarity": "rare"
-   },
-   {
-    "id": 2504891,
-    "rarity": "common"
-   },
-   {
-    "id": 41420027,
-    "rarity": "ultra"
-   },
-   {
-    "id": 5758500,
-    "rarity": "common"
-   },
-   {
-    "id": 8201910,
-    "rarity": "rare"
-   },
-   {
-    "id": 13599884,
-    "rarity": "common"
-   },
-   {
-    "id": 83225447,
-    "rarity": "common"
-   },
-   {
-    "id": 98434877,
-    "rarity": "super"
-   },
-   {
-    "id": 70781052,
-    "rarity": "ultra"
-   },
-   {
-    "id": 40453765,
-    "rarity": "common"
-   },
-   {
-    "id": 98495314,
-    "rarity": "common"
-   },
-   {
-    "id": 28725004,
-    "rarity": "common"
-   },
-   {
-    "id": 71107816,
-    "rarity": "common"
-   },
-   {
-    "id": 41142615,
-    "rarity": "common"
-   },
-   {
-    "id": 84926738,
-    "rarity": "common"
-   },
-   {
-    "id": 25109950,
-    "rarity": "common"
-   },
-   {
-    "id": 51275027,
-    "rarity": "common"
-   },
-   {
-    "id": 41462083,
-    "rarity": "ultra"
-   },
-   {
-    "id": 31786629,
-    "rarity": "common"
-   },
-   {
-    "id": 71625222,
-    "rarity": "ultra"
-   },
-   {
-    "id": 69572024,
-    "rarity": "common"
-   },
-   {
-    "id": 46918794,
-    "rarity": "common"
-   },
-   {
-    "id": 78780140,
-    "rarity": "common"
    },
    {
     "id": 79759861,
@@ -1055,27 +255,119 @@
     "rarity": "super"
    },
    {
-    "id": 2483611,
-    "rarity": "common"
+    "id": 11384280,
+    "rarity": "rare"
+   },
+   {
+    "id": 21417692,
+    "rarity": "rare"
+   },
+   {
+    "id": 90219263,
+    "rarity": "rare"
+   },
+   {
+    "id": 14141448,
+    "rarity": "rare"
+   },
+   {
+    "id": 31560081,
+    "rarity": "rare"
+   },
+   {
+    "id": 28933734,
+    "rarity": "rare"
+   },
+   {
+    "id": 26202165,
+    "rarity": "rare"
+   },
+   {
+    "id": 30778711,
+    "rarity": "rare"
    },
    {
     "id": 15150365,
     "rarity": "rare"
    },
    {
-    "id": 87796900,
-    "rarity": "common"
-   },
-   {
     "id": 78010363,
     "rarity": "rare"
    },
    {
-    "id": 80741828,
-    "rarity": "rare"
+    "id": 23771716,
+    "rarity": "common"
    },
    {
-    "id": 29380133,
+    "id": 93221206,
+    "rarity": "common"
+   },
+   {
+    "id": 88819587,
+    "rarity": "common"
+   },
+   {
+    "id": 81386177,
+    "rarity": "common"
+   },
+   {
+    "id": 67494157,
+    "rarity": "common"
+   },
+   {
+    "id": 28593363,
+    "rarity": "common"
+   },
+   {
+    "id": 5818798,
+    "rarity": "common"
+   },
+   {
+    "id": 51828629,
+    "rarity": "common"
+   },
+   {
+    "id": 58314394,
+    "rarity": "common"
+   },
+   {
+    "id": 76812113,
+    "rarity": "common"
+   },
+   {
+    "id": 2118022,
+    "rarity": "common"
+   },
+   {
+    "id": 7019529,
+    "rarity": "common"
+   },
+   {
+    "id": 32809211,
+    "rarity": "common"
+   },
+   {
+    "id": 20394040,
+    "rarity": "common"
+   },
+   {
+    "id": 19066538,
+    "rarity": "common"
+   },
+   {
+    "id": 40453765,
+    "rarity": "common"
+   },
+   {
+    "id": 51275027,
+    "rarity": "common"
+   },
+   {
+    "id": 31786629,
+    "rarity": "common"
+   },
+   {
+    "id": 69572024,
     "rarity": "common"
    }
   ]
@@ -1085,63 +377,103 @@
   "name": "Spell Ruler",
   "cards": [
    {
-    "id": 95174353,
-    "rarity": "rare"
-   },
-   {
-    "id": 14015067,
-    "rarity": "common"
-   },
-   {
     "id": 40619825,
     "rarity": "ultra"
-   },
-   {
-    "id": 61528025,
-    "rarity": "super"
-   },
-   {
-    "id": 32452818,
-    "rarity": "common"
-   },
-   {
-    "id": 41426869,
-    "rarity": "super"
-   },
-   {
-    "id": 65169794,
-    "rarity": "super"
    },
    {
     "id": 53183600,
     "rarity": "ultra"
    },
    {
-    "id": 21340051,
-    "rarity": "common"
+    "id": 44763025,
+    "rarity": "ultra"
    },
    {
-    "id": 20228463,
-    "rarity": "common"
+    "id": 22046459,
+    "rarity": "ultra"
    },
    {
-    "id": 79323590,
-    "rarity": "common"
+    "id": 5318639,
+    "rarity": "ultra"
    },
    {
-    "id": 81380218,
-    "rarity": "common"
+    "id": 45986603,
+    "rarity": "ultra"
    },
    {
-    "id": 43417563,
-    "rarity": "common"
+    "id": 91842653,
+    "rarity": "ultra"
+   },
+   {
+    "id": 65169794,
+    "rarity": "super"
    },
    {
     "id": 17375316,
     "rarity": "super"
    },
    {
-    "id": 91782219,
+    "id": 42703248,
+    "rarity": "super"
+   },
+   {
+    "id": 3056267,
+    "rarity": "super"
+   },
+   {
+    "id": 93013676,
+    "rarity": "super"
+   },
+   {
+    "id": 44656491,
+    "rarity": "super"
+   },
+   {
+    "id": 15259703,
+    "rarity": "super"
+   },
+   {
+    "id": 34124316,
+    "rarity": "rare"
+   },
+   {
+    "id": 84834865,
+    "rarity": "rare"
+   },
+   {
+    "id": 97017120,
+    "rarity": "rare"
+   },
+   {
+    "id": 62397231,
+    "rarity": "rare"
+   },
+   {
+    "id": 38369349,
+    "rarity": "rare"
+   },
+   {
+    "id": 57839750,
+    "rarity": "rare"
+   },
+   {
+    "id": 55144522,
+    "rarity": "rare"
+   },
+   {
+    "id": 23401839,
+    "rarity": "rare"
+   },
+   {
+    "id": 95956346,
+    "rarity": "rare"
+   },
+   {
+    "id": 60806437,
+    "rarity": "rare"
+   },
+   {
+    "id": 21340051,
     "rarity": "common"
    },
    {
@@ -1149,51 +481,11 @@
     "rarity": "common"
    },
    {
-    "id": 34124316,
-    "rarity": "rare"
-   },
-   {
     "id": 35565537,
     "rarity": "common"
    },
    {
     "id": 59784896,
-    "rarity": "common"
-   },
-   {
-    "id": 80168720,
-    "rarity": "super"
-   },
-   {
-    "id": 44763025,
-    "rarity": "ultra"
-   },
-   {
-    "id": 70681994,
-    "rarity": "rare"
-   },
-   {
-    "id": 42578427,
-    "rarity": "common"
-   },
-   {
-    "id": 11324436,
-    "rarity": "common"
-   },
-   {
-    "id": 95051344,
-    "rarity": "super"
-   },
-   {
-    "id": 17653779,
-    "rarity": "common"
-   },
-   {
-    "id": 18591904,
-    "rarity": "common"
-   },
-   {
-    "id": 46534755,
     "rarity": "common"
    },
    {
@@ -1205,183 +497,7 @@
     "rarity": "common"
    },
    {
-    "id": 84834865,
-    "rarity": "rare"
-   },
-   {
-    "id": 98818516,
-    "rarity": "common"
-   },
-   {
-    "id": 1641882,
-    "rarity": "common"
-   },
-   {
-    "id": 56594520,
-    "rarity": "common"
-   },
-   {
-    "id": 95178994,
-    "rarity": "rare"
-   },
-   {
-    "id": 97017120,
-    "rarity": "rare"
-   },
-   {
-    "id": 42703248,
-    "rarity": "super"
-   },
-   {
-    "id": 96981563,
-    "rarity": "common"
-   },
-   {
-    "id": 16762927,
-    "rarity": "common"
-   },
-   {
-    "id": 95744531,
-    "rarity": "common"
-   },
-   {
-    "id": 47879985,
-    "rarity": "common"
-   },
-   {
-    "id": 80811661,
-    "rarity": "common"
-   },
-   {
-    "id": 7089711,
-    "rarity": "common"
-   },
-   {
-    "id": 54579801,
-    "rarity": "common"
-   },
-   {
-    "id": 46130346,
-    "rarity": "common"
-   },
-   {
-    "id": 81863068,
-    "rarity": "rare"
-   },
-   {
-    "id": 76184692,
-    "rarity": "common"
-   },
-   {
-    "id": 38552107,
-    "rarity": "common"
-   },
-   {
-    "id": 64047146,
-    "rarity": "rare"
-   },
-   {
-    "id": 15083728,
-    "rarity": "common"
-   },
-   {
-    "id": 30243636,
-    "rarity": "common"
-   },
-   {
-    "id": 62397231,
-    "rarity": "rare"
-   },
-   {
-    "id": 3056267,
-    "rarity": "super"
-   },
-   {
-    "id": 90020065,
-    "rarity": "common"
-   },
-   {
-    "id": 23289281,
-    "rarity": "rare"
-   },
-   {
-    "id": 54541900,
-    "rarity": "common"
-   },
-   {
-    "id": 19406822,
-    "rarity": "common"
-   },
-   {
-    "id": 85705804,
-    "rarity": "common"
-   },
-   {
-    "id": 67284908,
-    "rarity": "common"
-   },
-   {
-    "id": 94675535,
-    "rarity": "common"
-   },
-   {
-    "id": 93108297,
-    "rarity": "common"
-   },
-   {
-    "id": 81777047,
-    "rarity": "common"
-   },
-   {
-    "id": 56342351,
-    "rarity": "common"
-   },
-   {
-    "id": 92731455,
-    "rarity": "common"
-   },
-   {
-    "id": 64389297,
-    "rarity": "common"
-   },
-   {
-    "id": 93013676,
-    "rarity": "super"
-   },
-   {
-    "id": 99597615,
-    "rarity": "common"
-   },
-   {
-    "id": 40374923,
-    "rarity": "common"
-   },
-   {
-    "id": 13723605,
-    "rarity": "common"
-   },
-   {
-    "id": 38369349,
-    "rarity": "rare"
-   },
-   {
     "id": 44287299,
-    "rarity": "common"
-   },
-   {
-    "id": 34442949,
-    "rarity": "common"
-   },
-   {
-    "id": 22046459,
-    "rarity": "ultra"
-   },
-   {
-    "id": 44656491,
-    "rarity": "super"
-   },
-   {
-    "id": 55998462,
     "rarity": "common"
    },
    {
@@ -1389,43 +505,7 @@
     "rarity": "common"
    },
    {
-    "id": 19384334,
-    "rarity": "common"
-   },
-   {
-    "id": 57839750,
-    "rarity": "rare"
-   },
-   {
-    "id": 50913601,
-    "rarity": "common"
-   },
-   {
-    "id": 18161786,
-    "rarity": "common"
-   },
-   {
-    "id": 83464209,
-    "rarity": "common"
-   },
-   {
-    "id": 5318639,
-    "rarity": "ultra"
-   },
-   {
     "id": 50930991,
-    "rarity": "common"
-   },
-   {
-    "id": 22567609,
-    "rarity": "rare"
-   },
-   {
-    "id": 74637266,
-    "rarity": "common"
-   },
-   {
-    "id": 33064647,
     "rarity": "common"
    },
    {
@@ -1433,23 +513,7 @@
     "rarity": "common"
    },
    {
-    "id": 74191942,
-    "rarity": "super"
-   },
-   {
-    "id": 21263083,
-    "rarity": "common"
-   },
-   {
-    "id": 20624263,
-    "rarity": "common"
-   },
-   {
     "id": 36039163,
-    "rarity": "common"
-   },
-   {
-    "id": 4849037,
     "rarity": "common"
    },
    {
@@ -1457,131 +521,15 @@
     "rarity": "common"
    },
    {
-    "id": 55144522,
-    "rarity": "rare"
-   },
-   {
     "id": 77027445,
     "rarity": "common"
-   },
-   {
-    "id": 7892180,
-    "rarity": "common"
-   },
-   {
-    "id": 73081602,
-    "rarity": "common"
-   },
-   {
-    "id": 65570596,
-    "rarity": "common"
-   },
-   {
-    "id": 64631466,
-    "rarity": "ultra"
-   },
-   {
-    "id": 45778932,
-    "rarity": "common"
-   },
-   {
-    "id": 70046172,
-    "rarity": "rare"
    },
    {
     "id": 2964201,
     "rarity": "common"
    },
    {
-    "id": 73051941,
-    "rarity": "common"
-   },
-   {
-    "id": 23401839,
-    "rarity": "rare"
-   },
-   {
-    "id": 66516792,
-    "rarity": "ultra"
-   },
-   {
-    "id": 95956346,
-    "rarity": "rare"
-   },
-   {
-    "id": 3797883,
-    "rarity": "super"
-   },
-   {
-    "id": 596051,
-    "rarity": "common"
-   },
-   {
-    "id": 45986603,
-    "rarity": "ultra"
-   },
-   {
     "id": 57617178,
-    "rarity": "common"
-   },
-   {
-    "id": 58551308,
-    "rarity": "common"
-   },
-   {
-    "id": 15023985,
-    "rarity": "common"
-   },
-   {
-    "id": 43641473,
-    "rarity": "common"
-   },
-   {
-    "id": 42829885,
-    "rarity": "ultra"
-   },
-   {
-    "id": 16430187,
-    "rarity": "common"
-   },
-   {
-    "id": 82003859,
-    "rarity": "super"
-   },
-   {
-    "id": 65458948,
-    "rarity": "ultra"
-   },
-   {
-    "id": 91842653,
-    "rarity": "ultra"
-   },
-   {
-    "id": 15259703,
-    "rarity": "super"
-   },
-   {
-    "id": 77827521,
-    "rarity": "common"
-   },
-   {
-    "id": 76806714,
-    "rarity": "common"
-   },
-   {
-    "id": 29692206,
-    "rarity": "common"
-   },
-   {
-    "id": 56789759,
-    "rarity": "common"
-   },
-   {
-    "id": 60806437,
-    "rarity": "rare"
-   },
-   {
-    "id": 82999629,
     "rarity": "common"
    },
    {
@@ -1595,10 +543,6 @@
    {
     "id": 72053645,
     "rarity": "common"
-   },
-   {
-    "id": 91996584,
-    "rarity": "common"
    }
   ]
  },
@@ -1606,6 +550,106 @@
   "key": "psv",
   "name": "Pharaoh's Servant",
   "cards": [
+   {
+    "id": 78193831,
+    "rarity": "ultra"
+   },
+   {
+    "id": 97077563,
+    "rarity": "ultra"
+   },
+   {
+    "id": 78658564,
+    "rarity": "ultra"
+   },
+   {
+    "id": 61740673,
+    "rarity": "ultra"
+   },
+   {
+    "id": 77585513,
+    "rarity": "ultra"
+   },
+   {
+    "id": 70828912,
+    "rarity": "ultra"
+   },
+   {
+    "id": 66362965,
+    "rarity": "ultra"
+   },
+   {
+    "id": 3643300,
+    "rarity": "ultra"
+   },
+   {
+    "id": 60082869,
+    "rarity": "super"
+   },
+   {
+    "id": 423705,
+    "rarity": "super"
+   },
+   {
+    "id": 61705417,
+    "rarity": "super"
+   },
+   {
+    "id": 23171610,
+    "rarity": "super"
+   },
+   {
+    "id": 81210420,
+    "rarity": "super"
+   },
+   {
+    "id": 22359980,
+    "rarity": "super"
+   },
+   {
+    "id": 71044499,
+    "rarity": "super"
+   },
+   {
+    "id": 48539234,
+    "rarity": "rare"
+   },
+   {
+    "id": 22959079,
+    "rarity": "rare"
+   },
+   {
+    "id": 74923978,
+    "rarity": "rare"
+   },
+   {
+    "id": 85742772,
+    "rarity": "rare"
+   },
+   {
+    "id": 21015833,
+    "rarity": "rare"
+   },
+   {
+    "id": 79870141,
+    "rarity": "rare"
+   },
+   {
+    "id": 37580756,
+    "rarity": "rare"
+   },
+   {
+    "id": 79106360,
+    "rarity": "rare"
+   },
+   {
+    "id": 43434803,
+    "rarity": "rare"
+   },
+   {
+    "id": 56387350,
+    "rarity": "rare"
+   },
    {
     "id": 83994646,
     "rarity": "common"
@@ -1615,24 +659,12 @@
     "rarity": "common"
    },
    {
-    "id": 48539234,
-    "rarity": "rare"
-   },
-   {
     "id": 36868108,
     "rarity": "common"
    },
    {
     "id": 63689843,
     "rarity": "common"
-   },
-   {
-    "id": 36280194,
-    "rarity": "super"
-   },
-   {
-    "id": 11761845,
-    "rarity": "ultra"
    },
    {
     "id": 50122883,
@@ -1651,39 +683,7 @@
     "rarity": "common"
    },
    {
-    "id": 78193831,
-    "rarity": "ultra"
-   },
-   {
-    "id": 97077563,
-    "rarity": "ultra"
-   },
-   {
-    "id": 36468556,
-    "rarity": "ultra"
-   },
-   {
-    "id": 1248895,
-    "rarity": "ultra"
-   },
-   {
     "id": 60682203,
-    "rarity": "common"
-   },
-   {
-    "id": 30655537,
-    "rarity": "common"
-   },
-   {
-    "id": 67049542,
-    "rarity": "common"
-   },
-   {
-    "id": 5388481,
-    "rarity": "common"
-   },
-   {
-    "id": 78861134,
     "rarity": "common"
    },
    {
@@ -1691,15 +691,7 @@
     "rarity": "common"
    },
    {
-    "id": 22959079,
-    "rarity": "rare"
-   },
-   {
     "id": 74701381,
-    "rarity": "common"
-   },
-   {
-    "id": 30325729,
     "rarity": "common"
    },
    {
@@ -1707,47 +699,7 @@
     "rarity": "common"
    },
    {
-    "id": 473469,
-    "rarity": "common"
-   },
-   {
-    "id": 60082869,
-    "rarity": "super"
-   },
-   {
-    "id": 60866277,
-    "rarity": "common"
-   },
-   {
-    "id": 96355986,
-    "rarity": "common"
-   },
-   {
-    "id": 97687912,
-    "rarity": "super"
-   },
-   {
-    "id": 42599677,
-    "rarity": "common"
-   },
-   {
     "id": 3134241,
-    "rarity": "common"
-   },
-   {
-    "id": 74923978,
-    "rarity": "rare"
-   },
-   {
-    "id": 37313786,
-    "rarity": "common"
-   },
-   {
-    "id": 423705,
-    "rarity": "super"
-   },
-   {
-    "id": 98299011,
     "rarity": "common"
    },
    {
@@ -1755,64 +707,8 @@
     "rarity": "common"
    },
    {
-    "id": 78658564,
-    "rarity": "ultra"
-   },
-   {
-    "id": 10992251,
-    "rarity": "common"
-   },
-   {
-    "id": 61705417,
-    "rarity": "super"
-   },
-   {
-    "id": 85742772,
-    "rarity": "rare"
-   },
-   {
-    "id": 90502999,
-    "rarity": "common"
-   },
-   {
-    "id": 73079365,
-    "rarity": "common"
-   },
-   {
-    "id": 21015833,
-    "rarity": "rare"
-   },
-   {
-    "id": 61740673,
-    "rarity": "ultra"
-   },
-   {
-    "id": 54109233,
-    "rarity": "common"
-   },
-   {
-    "id": 23615409,
-    "rarity": "common"
-   },
-   {
-    "id": 96965364,
-    "rarity": "common"
-   },
-   {
-    "id": 16227556,
-    "rarity": "common"
-   },
-   {
     "id": 52675689,
     "rarity": "common"
-   },
-   {
-    "id": 4042268,
-    "rarity": "common"
-   },
-   {
-    "id": 77585513,
-    "rarity": "ultra"
    },
    {
     "id": 4266839,
@@ -1823,131 +719,7 @@
     "rarity": "common"
    },
    {
-    "id": 49587034,
-    "rarity": "rare"
-   },
-   {
-    "id": 23171610,
-    "rarity": "super"
-   },
-   {
-    "id": 79870141,
-    "rarity": "rare"
-   },
-   {
-    "id": 59344077,
-    "rarity": "rare"
-   },
-   {
-    "id": 81210420,
-    "rarity": "super"
-   },
-   {
-    "id": 9074847,
-    "rarity": "common"
-   },
-   {
-    "id": 75646520,
-    "rarity": "common"
-   },
-   {
-    "id": 37580756,
-    "rarity": "rare"
-   },
-   {
-    "id": 1918087,
-    "rarity": "common"
-   },
-   {
-    "id": 22359980,
-    "rarity": "super"
-   },
-   {
-    "id": 93108433,
-    "rarity": "rare"
-   },
-   {
-    "id": 79106360,
-    "rarity": "rare"
-   },
-   {
-    "id": 31477025,
-    "rarity": "common"
-   },
-   {
-    "id": 49251811,
-    "rarity": "common"
-   },
-   {
-    "id": 71044499,
-    "rarity": "super"
-   },
-   {
-    "id": 17449108,
-    "rarity": "rare"
-   },
-   {
-    "id": 2130625,
-    "rarity": "common"
-   },
-   {
-    "id": 66927994,
-    "rarity": "common"
-   },
-   {
-    "id": 2311603,
-    "rarity": "common"
-   },
-   {
-    "id": 27911549,
-    "rarity": "super"
-   },
-   {
-    "id": 70828912,
-    "rarity": "ultra"
-   },
-   {
-    "id": 43711255,
-    "rarity": "rare"
-   },
-   {
-    "id": 66719324,
-    "rarity": "common"
-   },
-   {
-    "id": 8951260,
-    "rarity": "common"
-   },
-   {
     "id": 67532912,
-    "rarity": "common"
-   },
-   {
-    "id": 58621589,
-    "rarity": "common"
-   },
-   {
-    "id": 59560625,
-    "rarity": "rare"
-   },
-   {
-    "id": 98139712,
-    "rarity": "rare"
-   },
-   {
-    "id": 5265750,
-    "rarity": "common"
-   },
-   {
-    "id": 30532390,
-    "rarity": "common"
-   },
-   {
-    "id": 35346968,
-    "rarity": "common"
-   },
-   {
-    "id": 23471572,
     "rarity": "common"
    },
    {
@@ -1955,75 +727,7 @@
     "rarity": "common"
    },
    {
-    "id": 87511987,
-    "rarity": "common"
-   },
-   {
-    "id": 90908427,
-    "rarity": "common"
-   },
-   {
     "id": 51345461,
-    "rarity": "common"
-   },
-   {
-    "id": 32269855,
-    "rarity": "common"
-   },
-   {
-    "id": 34694160,
-    "rarity": "common"
-   },
-   {
-    "id": 66362965,
-    "rarity": "ultra"
-   },
-   {
-    "id": 3643300,
-    "rarity": "ultra"
-   },
-   {
-    "id": 296499,
-    "rarity": "common"
-   },
-   {
-    "id": 43434803,
-    "rarity": "rare"
-   },
-   {
-    "id": 27125110,
-    "rarity": "common"
-   },
-   {
-    "id": 63519819,
-    "rarity": "ultra"
-   },
-   {
-    "id": 78423643,
-    "rarity": "common"
-   },
-   {
-    "id": 35316708,
-    "rarity": "common"
-   },
-   {
-    "id": 78984772,
-    "rarity": "common"
-   },
-   {
-    "id": 21237481,
-    "rarity": "common"
-   },
-   {
-    "id": 56387350,
-    "rarity": "rare"
-   },
-   {
-    "id": 31447217,
-    "rarity": "common"
-   },
-   {
-    "id": 12253117,
     "rarity": "common"
    }
   ]
@@ -2033,75 +737,59 @@
   "name": "Labyrinth of Nightmare",
   "cards": [
    {
-    "id": 91869203,
-    "rarity": "common"
+    "id": 31829185,
+    "rarity": "ultra"
    },
    {
-    "id": 67371383,
-    "rarity": "rare"
+    "id": 94212438,
+    "rarity": "ultra"
    },
    {
-    "id": 40916023,
-    "rarity": "common"
+    "id": 69140098,
+    "rarity": "ultra"
    },
    {
-    "id": 7165085,
-    "rarity": "common"
+    "id": 83746708,
+    "rarity": "ultra"
+   },
+   {
+    "id": 62279055,
+    "rarity": "ultra"
+   },
+   {
+    "id": 53582587,
+    "rarity": "ultra"
+   },
+   {
+    "id": 56747793,
+    "rarity": "ultra"
    },
    {
     "id": 40133511,
     "rarity": "super"
    },
    {
-    "id": 58696829,
-    "rarity": "common"
-   },
-   {
-    "id": 32015116,
-    "rarity": "common"
-   },
-   {
-    "id": 98456117,
-    "rarity": "common"
-   },
-   {
-    "id": 57953380,
-    "rarity": "ultra"
-   },
-   {
-    "id": 21888494,
-    "rarity": "common"
-   },
-   {
-    "id": 7565547,
-    "rarity": "common"
-   },
-   {
-    "id": 28358902,
-    "rarity": "common"
-   },
-   {
-    "id": 85802526,
-    "rarity": "common"
-   },
-   {
-    "id": 94377247,
-    "rarity": "common"
-   },
-   {
-    "id": 5494820,
-    "rarity": "common"
-   },
-   {
-    "id": 90925163,
-    "rarity": "common"
-   },
-   {
-    "id": 31829185,
-    "rarity": "ultra"
-   },
-   {
     "id": 93599951,
+    "rarity": "super"
+   },
+   {
+    "id": 95286165,
+    "rarity": "super"
+   },
+   {
+    "id": 64752646,
+    "rarity": "super"
+   },
+   {
+    "id": 83968380,
+    "rarity": "super"
+   },
+   {
+    "id": 88240808,
+    "rarity": "super"
+   },
+   {
+    "id": 31709826,
     "rarity": "super"
    },
    {
@@ -2109,27 +797,43 @@
     "rarity": "rare"
    },
    {
-    "id": 95286165,
-    "rarity": "super"
-   },
-   {
-    "id": 69122763,
-    "rarity": "common"
-   },
-   {
-    "id": 94212438,
-    "rarity": "ultra"
-   },
-   {
     "id": 5616412,
     "rarity": "rare"
    },
    {
-    "id": 32437102,
-    "rarity": "common"
+    "id": 45894482,
+    "rarity": "rare"
    },
    {
-    "id": 8687195,
+    "id": 94163677,
+    "rarity": "rare"
+   },
+   {
+    "id": 21770260,
+    "rarity": "rare"
+   },
+   {
+    "id": 41855169,
+    "rarity": "rare"
+   },
+   {
+    "id": 82432018,
+    "rarity": "rare"
+   },
+   {
+    "id": 12953226,
+    "rarity": "rare"
+   },
+   {
+    "id": 19827717,
+    "rarity": "rare"
+   },
+   {
+    "id": 71283180,
+    "rarity": "rare"
+   },
+   {
+    "id": 90925163,
     "rarity": "common"
    },
    {
@@ -2137,39 +841,11 @@
     "rarity": "common"
    },
    {
-    "id": 69954399,
-    "rarity": "common"
-   },
-   {
-    "id": 58818411,
-    "rarity": "common"
-   },
-   {
     "id": 21598948,
     "rarity": "common"
    },
    {
-    "id": 22419772,
-    "rarity": "common"
-   },
-   {
-    "id": 64752646,
-    "rarity": "super"
-   },
-   {
     "id": 27132350,
-    "rarity": "common"
-   },
-   {
-    "id": 12883044,
-    "rarity": "common"
-   },
-   {
-    "id": 31987274,
-    "rarity": "common"
-   },
-   {
-    "id": 33550694,
     "rarity": "common"
    },
    {
@@ -2177,31 +853,7 @@
     "rarity": "common"
    },
    {
-    "id": 12800777,
-    "rarity": "common"
-   },
-   {
-    "id": 69140098,
-    "rarity": "ultra"
-   },
-   {
-    "id": 45894482,
-    "rarity": "rare"
-   },
-   {
-    "id": 13676474,
-    "rarity": "common"
-   },
-   {
-    "id": 33737664,
-    "rarity": "common"
-   },
-   {
     "id": 5434080,
-    "rarity": "common"
-   },
-   {
-    "id": 46821314,
     "rarity": "common"
    },
    {
@@ -2213,35 +865,7 @@
     "rarity": "common"
    },
    {
-    "id": 94163677,
-    "rarity": "rare"
-   },
-   {
-    "id": 21770260,
-    "rarity": "rare"
-   },
-   {
     "id": 21558682,
-    "rarity": "common"
-   },
-   {
-    "id": 83968380,
-    "rarity": "super"
-   },
-   {
-    "id": 41855169,
-    "rarity": "rare"
-   },
-   {
-    "id": 88240808,
-    "rarity": "super"
-   },
-   {
-    "id": 90147755,
-    "rarity": "common"
-   },
-   {
-    "id": 38480590,
     "rarity": "common"
    },
    {
@@ -2249,79 +873,7 @@
     "rarity": "common"
    },
    {
-    "id": 27671321,
-    "rarity": "common"
-   },
-   {
-    "id": 83746708,
-    "rarity": "ultra"
-   },
-   {
-    "id": 62279055,
-    "rarity": "ultra"
-   },
-   {
     "id": 71466592,
-    "rarity": "common"
-   },
-   {
-    "id": 82432018,
-    "rarity": "rare"
-   },
-   {
-    "id": 20765952,
-    "rarity": "super"
-   },
-   {
-    "id": 29549364,
-    "rarity": "ultra"
-   },
-   {
-    "id": 56948373,
-    "rarity": "super"
-   },
-   {
-    "id": 57882509,
-    "rarity": "common"
-   },
-   {
-    "id": 86569121,
-    "rarity": "common"
-   },
-   {
-    "id": 6343408,
-    "rarity": "common"
-   },
-   {
-    "id": 12953226,
-    "rarity": "rare"
-   },
-   {
-    "id": 19827717,
-    "rarity": "rare"
-   },
-   {
-    "id": 31709826,
-    "rarity": "super"
-   },
-   {
-    "id": 70344351,
-    "rarity": "super"
-   },
-   {
-    "id": 33950246,
-    "rarity": "ultra"
-   },
-   {
-    "id": 10352095,
-    "rarity": "common"
-   },
-   {
-    "id": 87303357,
-    "rarity": "common"
-   },
-   {
-    "id": 6733059,
     "rarity": "common"
    },
    {
@@ -2329,55 +881,11 @@
     "rarity": "common"
    },
    {
-    "id": 52121290,
-    "rarity": "common"
-   },
-   {
-    "id": 69832741,
-    "rarity": "common"
-   },
-   {
-    "id": 94772232,
-    "rarity": "rare"
-   },
-   {
-    "id": 31893528,
-    "rarity": "rare"
-   },
-   {
-    "id": 30170981,
-    "rarity": "rare"
-   },
-   {
-    "id": 67287533,
-    "rarity": "rare"
-   },
-   {
     "id": 13522325,
     "rarity": "common"
    },
    {
-    "id": 53530069,
-    "rarity": "rare"
-   },
-   {
-    "id": 15866454,
-    "rarity": "rare"
-   },
-   {
     "id": 21175632,
-    "rarity": "common"
-   },
-   {
-    "id": 14644902,
-    "rarity": "common"
-   },
-   {
-    "id": 44072894,
-    "rarity": "common"
-   },
-   {
-    "id": 3573512,
     "rarity": "common"
    },
    {
@@ -2389,55 +897,15 @@
     "rarity": "common"
    },
    {
-    "id": 68400115,
-    "rarity": "common"
-   },
-   {
     "id": 68049471,
     "rarity": "common"
-   },
-   {
-    "id": 86099788,
-    "rarity": "ultra"
-   },
-   {
-    "id": 49064413,
-    "rarity": "ultra"
    },
    {
     "id": 32541773,
     "rarity": "common"
    },
    {
-    "id": 76305638,
-    "rarity": "common"
-   },
-   {
     "id": 65475294,
-    "rarity": "common"
-   },
-   {
-    "id": 71283180,
-    "rarity": "rare"
-   },
-   {
-    "id": 18605135,
-    "rarity": "common"
-   },
-   {
-    "id": 53582587,
-    "rarity": "ultra"
-   },
-   {
-    "id": 56747793,
-    "rarity": "ultra"
-   },
-   {
-    "id": 95220856,
-    "rarity": "common"
-   },
-   {
-    "id": 73216412,
     "rarity": "common"
    },
    {
@@ -2451,40 +919,76 @@
   "name": "Legacy of Darkness",
   "cards": [
    {
-    "id": 68170903,
-    "rarity": "common"
-   },
-   {
-    "id": 22702055,
-    "rarity": "common"
-   },
-   {
-    "id": 28596933,
-    "rarity": "common"
-   },
-   {
-    "id": 25345186,
-    "rarity": "rare"
-   },
-   {
     "id": 18036057,
     "rarity": "ultra"
    },
    {
-    "id": 69296555,
-    "rarity": "rare"
+    "id": 31036355,
+    "rarity": "ultra"
+   },
+   {
+    "id": 53982768,
+    "rarity": "ultra"
+   },
+   {
+    "id": 49681811,
+    "rarity": "ultra"
+   },
+   {
+    "id": 75745607,
+    "rarity": "ultra"
+   },
+   {
+    "id": 79575620,
+    "rarity": "ultra"
+   },
+   {
+    "id": 2460565,
+    "rarity": "ultra"
+   },
+   {
+    "id": 94568601,
+    "rarity": "ultra"
    },
    {
     "id": 2134346,
     "rarity": "super"
    },
    {
-    "id": 40633297,
-    "rarity": "common"
+    "id": 80071763,
+    "rarity": "super"
    },
    {
-    "id": 41925941,
-    "rarity": "common"
+    "id": 74131780,
+    "rarity": "super"
+   },
+   {
+    "id": 66235877,
+    "rarity": "super"
+   },
+   {
+    "id": 17658803,
+    "rarity": "super"
+   },
+   {
+    "id": 32807846,
+    "rarity": "super"
+   },
+   {
+    "id": 49868263,
+    "rarity": "super"
+   },
+   {
+    "id": 31553716,
+    "rarity": "super"
+   },
+   {
+    "id": 25345186,
+    "rarity": "rare"
+   },
+   {
+    "id": 69296555,
+    "rarity": "rare"
    },
    {
     "id": 98239899,
@@ -2495,11 +999,31 @@
     "rarity": "rare"
    },
    {
-    "id": 61622107,
-    "rarity": "common"
+    "id": 77910045,
+    "rarity": "rare"
    },
    {
-    "id": 80163754,
+    "id": 16475472,
+    "rarity": "rare"
+   },
+   {
+    "id": 14531242,
+    "rarity": "rare"
+   },
+   {
+    "id": 37620434,
+    "rarity": "rare"
+   },
+   {
+    "id": 40473581,
+    "rarity": "rare"
+   },
+   {
+    "id": 70797118,
+    "rarity": "rare"
+   },
+   {
+    "id": 22702055,
     "rarity": "common"
    },
    {
@@ -2507,91 +1031,11 @@
     "rarity": "common"
    },
    {
-    "id": 62966332,
-    "rarity": "common"
-   },
-   {
-    "id": 31036355,
-    "rarity": "ultra"
-   },
-   {
-    "id": 80071763,
-    "rarity": "super"
-   },
-   {
-    "id": 53982768,
-    "rarity": "ultra"
-   },
-   {
-    "id": 24623598,
-    "rarity": "common"
-   },
-   {
-    "id": 3682106,
-    "rarity": "common"
-   },
-   {
-    "id": 63018132,
-    "rarity": "common"
-   },
-   {
-    "id": 55991637,
-    "rarity": "common"
-   },
-   {
-    "id": 54178050,
-    "rarity": "common"
-   },
-   {
-    "id": 55773067,
-    "rarity": "super"
-   },
-   {
-    "id": 53046408,
-    "rarity": "common"
-   },
-   {
-    "id": 74131780,
-    "rarity": "super"
-   },
-   {
-    "id": 77910045,
-    "rarity": "rare"
-   },
-   {
-    "id": 37406863,
-    "rarity": "common"
-   },
-   {
-    "id": 78706415,
-    "rarity": "ultra"
-   },
-   {
-    "id": 81172176,
-    "rarity": "common"
-   },
-   {
-    "id": 66235877,
-    "rarity": "super"
-   },
-   {
-    "id": 49681811,
-    "rarity": "ultra"
-   },
-   {
     "id": 38742075,
     "rarity": "common"
    },
    {
     "id": 38538445,
-    "rarity": "common"
-   },
-   {
-    "id": 37684215,
-    "rarity": "rare"
-   },
-   {
-    "id": 14291024,
     "rarity": "common"
    },
    {
@@ -2603,68 +1047,8 @@
     "rarity": "common"
    },
    {
-    "id": 64801562,
-    "rarity": "common"
-   },
-   {
-    "id": 75745607,
-    "rarity": "ultra"
-   },
-   {
-    "id": 77084837,
-    "rarity": "common"
-   },
-   {
-    "id": 79575620,
-    "rarity": "ultra"
-   },
-   {
-    "id": 28566710,
-    "rarity": "ultra"
-   },
-   {
-    "id": 16475472,
-    "rarity": "rare"
-   },
-   {
-    "id": 14318794,
-    "rarity": "common"
-   },
-   {
-    "id": 20831168,
-    "rarity": "common"
-   },
-   {
-    "id": 17658803,
-    "rarity": "super"
-   },
-   {
-    "id": 61844784,
-    "rarity": "rare"
-   },
-   {
     "id": 40695128,
     "rarity": "common"
-   },
-   {
-    "id": 2460565,
-    "rarity": "ultra"
-   },
-   {
-    "id": 1347977,
-    "rarity": "common"
-   },
-   {
-    "id": 29389368,
-    "rarity": "common"
-   },
-   {
-    "id": 56995655,
-    "rarity": "common"
-   },
-   {
-    "id": 14531242,
-    "rarity": "rare"
    },
    {
     "id": 19153634,
@@ -2675,14 +1059,6 @@
     "rarity": "common"
    },
    {
-    "id": 31785398,
-    "rarity": "common"
-   },
-   {
-    "id": 32807846,
-    "rarity": "super"
-   },
-   {
     "id": 92421852,
     "rarity": "common"
    },
@@ -2691,71 +1067,15 @@
     "rarity": "common"
    },
    {
-    "id": 38916461,
-    "rarity": "common"
-   },
-   {
-    "id": 93016201,
-    "rarity": "rare"
-   },
-   {
-    "id": 49868263,
-    "rarity": "super"
-   },
-   {
-    "id": 42647539,
-    "rarity": "common"
-   },
-   {
-    "id": 36562627,
-    "rarity": "rare"
-   },
-   {
     "id": 71829750,
     "rarity": "common"
-   },
-   {
-    "id": 37620434,
-    "rarity": "rare"
    },
    {
     "id": 15653824,
     "rarity": "common"
    },
    {
-    "id": 63789924,
-    "rarity": "common"
-   },
-   {
-    "id": 76297408,
-    "rarity": "common"
-   },
-   {
-    "id": 31553716,
-    "rarity": "super"
-   },
-   {
     "id": 67957315,
-    "rarity": "common"
-   },
-   {
-    "id": 92394653,
-    "rarity": "common"
-   },
-   {
-    "id": 99173029,
-    "rarity": "common"
-   },
-   {
-    "id": 94425169,
-    "rarity": "common"
-   },
-   {
-    "id": 81385346,
-    "rarity": "common"
-   },
-   {
-    "id": 27770341,
     "rarity": "common"
    },
    {
@@ -2767,88 +1087,16 @@
     "rarity": "common"
    },
    {
-    "id": 40473581,
-    "rarity": "rare"
-   },
-   {
-    "id": 403847,
-    "rarity": "rare"
-   },
-   {
-    "id": 93346024,
-    "rarity": "common"
-   },
-   {
-    "id": 92408984,
-    "rarity": "rare"
-   },
-   {
     "id": 1525329,
     "rarity": "common"
-   },
-   {
-    "id": 83764996,
-    "rarity": "common"
-   },
-   {
-    "id": 40703393,
-    "rarity": "common"
-   },
-   {
-    "id": 99351431,
-    "rarity": "common"
-   },
-   {
-    "id": 95281259,
-    "rarity": "rare"
-   },
-   {
-    "id": 76075810,
-    "rarity": "common"
-   },
-   {
-    "id": 70797118,
-    "rarity": "rare"
-   },
-   {
-    "id": 55013285,
-    "rarity": "common"
-   },
-   {
-    "id": 43586926,
-    "rarity": "super"
    },
    {
     "id": 88132637,
     "rarity": "common"
    },
    {
-    "id": 94568601,
-    "rarity": "ultra"
-   },
-   {
     "id": 75953262,
     "rarity": "common"
-   },
-   {
-    "id": 89258225,
-    "rarity": "common"
-   },
-   {
-    "id": 56369281,
-    "rarity": "common"
-   },
-   {
-    "id": 6979239,
-    "rarity": "common"
-   },
-   {
-    "id": 76862289,
-    "rarity": "ultra"
-   },
-   {
-    "id": 3078576,
-    "rarity": "ultra"
    }
   ]
  },
@@ -2857,39 +1105,51 @@
   "name": "Pharaonic Guardian",
   "cards": [
    {
-    "id": 14261867,
-    "rarity": "common"
+    "id": 76922029,
+    "rarity": "ultra"
    },
    {
-    "id": 24140059,
-    "rarity": "common"
+    "id": 40659562,
+    "rarity": "ultra"
    },
    {
-    "id": 51351302,
-    "rarity": "common"
+    "id": 102380,
+    "rarity": "ultra"
    },
    {
-    "id": 23927567,
-    "rarity": "common"
+    "id": 98745000,
+    "rarity": "ultra"
    },
    {
-    "id": 42364374,
-    "rarity": "common"
-   },
-   {
-    "id": 10012614,
-    "rarity": "common"
+    "id": 83555666,
+    "rarity": "ultra"
    },
    {
     "id": 78783370,
     "rarity": "super"
    },
    {
-    "id": 45547649,
-    "rarity": "common"
+    "id": 2204140,
+    "rarity": "super"
    },
    {
-    "id": 2204140,
+    "id": 62473983,
+    "rarity": "super"
+   },
+   {
+    "id": 47355498,
+    "rarity": "super"
+   },
+   {
+    "id": 85684223,
+    "rarity": "super"
+   },
+   {
+    "id": 16222645,
+    "rarity": "super"
+   },
+   {
+    "id": 65810489,
     "rarity": "super"
    },
    {
@@ -2897,35 +1157,51 @@
     "rarity": "rare"
    },
    {
-    "id": 38699854,
+    "id": 65830223,
+    "rarity": "rare"
+   },
+   {
+    "id": 90980792,
+    "rarity": "rare"
+   },
+   {
+    "id": 83986578,
+    "rarity": "rare"
+   },
+   {
+    "id": 75285069,
+    "rarity": "rare"
+   },
+   {
+    "id": 4335645,
+    "rarity": "rare"
+   },
+   {
+    "id": 77044671,
+    "rarity": "rare"
+   },
+   {
+    "id": 23205979,
+    "rarity": "rare"
+   },
+   {
+    "id": 42994702,
+    "rarity": "rare"
+   },
+   {
+    "id": 87523462,
+    "rarity": "rare"
+   },
+   {
+    "id": 51351302,
     "rarity": "common"
    },
    {
-    "id": 76532077,
+    "id": 42364374,
     "rarity": "common"
    },
    {
-    "id": 84740193,
-    "rarity": "common"
-   },
-   {
-    "id": 17597059,
-    "rarity": "ultra"
-   },
-   {
-    "id": 4861205,
-    "rarity": "common"
-   },
-   {
-    "id": 12183332,
-    "rarity": "common"
-   },
-   {
-    "id": 50412166,
-    "rarity": "common"
-   },
-   {
-    "id": 86801871,
+    "id": 45547649,
     "rarity": "common"
    },
    {
@@ -2933,80 +1209,16 @@
     "rarity": "common"
    },
    {
-    "id": 65830223,
-    "rarity": "rare"
-   },
-   {
-    "id": 41398771,
-    "rarity": "common"
-   },
-   {
-    "id": 2926176,
-    "rarity": "rare"
-   },
-   {
-    "id": 2833249,
-    "rarity": "common"
-   },
-   {
-    "id": 1804528,
-    "rarity": "common"
-   },
-   {
-    "id": 78053598,
-    "rarity": "rare"
-   },
-   {
     "id": 89111398,
     "rarity": "common"
-   },
-   {
-    "id": 90980792,
-    "rarity": "rare"
-   },
-   {
-    "id": 85562745,
-    "rarity": "super"
    },
    {
     "id": 40933924,
     "rarity": "common"
    },
    {
-    "id": 47233801,
-    "rarity": "common"
-   },
-   {
-    "id": 2326738,
-    "rarity": "common"
-   },
-   {
-    "id": 3549275,
-    "rarity": "common"
-   },
-   {
-    "id": 11961740,
-    "rarity": "common"
-   },
-   {
-    "id": 77561728,
-    "rarity": "common"
-   },
-   {
-    "id": 76922029,
-    "rarity": "ultra"
-   },
-   {
-    "id": 39711336,
-    "rarity": "ultra"
-   },
-   {
     "id": 78266168,
     "rarity": "common"
-   },
-   {
-    "id": 80233946,
-    "rarity": "rare"
    },
    {
     "id": 25262697,
@@ -3015,10 +1227,6 @@
    {
     "id": 99877698,
     "rarity": "common"
-   },
-   {
-    "id": 62473983,
-    "rarity": "super"
    },
    {
     "id": 50712728,
@@ -3037,255 +1245,31 @@
     "rarity": "common"
    },
    {
-    "id": 99690140,
-    "rarity": "common"
-   },
-   {
-    "id": 26084285,
-    "rarity": "rare"
-   },
-   {
-    "id": 88989706,
-    "rarity": "ultra"
-   },
-   {
-    "id": 40659562,
-    "rarity": "ultra"
-   },
-   {
-    "id": 76052811,
-    "rarity": "ultra"
-   },
-   {
-    "id": 10248192,
-    "rarity": "common"
-   },
-   {
-    "id": 97923414,
-    "rarity": "common"
-   },
-   {
-    "id": 5257687,
-    "rarity": "rare"
-   },
-   {
-    "id": 51934376,
-    "rarity": "common"
-   },
-   {
-    "id": 83986578,
-    "rarity": "rare"
-   },
-   {
     "id": 82642348,
     "rarity": "common"
-   },
-   {
-    "id": 102380,
-    "rarity": "ultra"
-   },
-   {
-    "id": 17214465,
-    "rarity": "common"
-   },
-   {
-    "id": 24530661,
-    "rarity": "common"
-   },
-   {
-    "id": 46411259,
-    "rarity": "common"
-   },
-   {
-    "id": 41482598,
-    "rarity": "super"
-   },
-   {
-    "id": 75285069,
-    "rarity": "rare"
-   },
-   {
-    "id": 17192817,
-    "rarity": "common"
-   },
-   {
-    "id": 70307656,
-    "rarity": "common"
-   },
-   {
-    "id": 98745000,
-    "rarity": "ultra"
-   },
-   {
-    "id": 40172183,
-    "rarity": "common"
-   },
-   {
-    "id": 47355498,
-    "rarity": "super"
-   },
-   {
-    "id": 38411870,
-    "rarity": "common"
-   },
-   {
-    "id": 38299233,
-    "rarity": "common"
-   },
-   {
-    "id": 4335645,
-    "rarity": "rare"
    },
    {
     "id": 59290628,
     "rarity": "common"
    },
    {
-    "id": 54704216,
-    "rarity": "ultra"
-   },
-   {
-    "id": 76848240,
-    "rarity": "common"
-   },
-   {
-    "id": 39537362,
-    "rarity": "common"
-   },
-   {
-    "id": 63571750,
-    "rarity": "rare"
-   },
-   {
     "id": 43716289,
     "rarity": "common"
-   },
-   {
-    "id": 76754619,
-    "rarity": "common"
-   },
-   {
-    "id": 77044671,
-    "rarity": "rare"
-   },
-   {
-    "id": 1082946,
-    "rarity": "common"
-   },
-   {
-    "id": 38723936,
-    "rarity": "ultra"
    },
    {
     "id": 4178474,
     "rarity": "common"
    },
    {
-    "id": 85684223,
-    "rarity": "super"
-   },
-   {
-    "id": 58577036,
-    "rarity": "common"
-   },
-   {
-    "id": 37576645,
-    "rarity": "rare"
-   },
-   {
-    "id": 5990062,
-    "rarity": "common"
-   },
-   {
-    "id": 83555666,
-    "rarity": "ultra"
-   },
-   {
-    "id": 30450531,
-    "rarity": "common"
-   },
-   {
-    "id": 93382620,
-    "rarity": "ultra"
-   },
-   {
     "id": 16509093,
     "rarity": "common"
-   },
-   {
-    "id": 72405967,
-    "rarity": "common"
-   },
-   {
-    "id": 16222645,
-    "rarity": "super"
-   },
-   {
-    "id": 77876207,
-    "rarity": "common"
-   },
-   {
-    "id": 2792265,
-    "rarity": "common"
-   },
-   {
-    "id": 4035199,
-    "rarity": "common"
-   },
-   {
-    "id": 31242786,
-    "rarity": "common"
-   },
-   {
-    "id": 23205979,
-    "rarity": "rare"
-   },
-   {
-    "id": 65810489,
-    "rarity": "super"
    },
    {
     "id": 41872150,
     "rarity": "common"
    },
    {
-    "id": 15383415,
-    "rarity": "common"
-   },
-   {
-    "id": 73628505,
-    "rarity": "common"
-   },
-   {
     "id": 44913552,
-    "rarity": "common"
-   },
-   {
-    "id": 40350910,
-    "rarity": "common"
-   },
-   {
-    "id": 64697231,
-    "rarity": "common"
-   },
-   {
-    "id": 3055837,
-    "rarity": "super"
-   },
-   {
-    "id": 3149764,
-    "rarity": "common"
-   },
-   {
-    "id": 42994702,
-    "rarity": "rare"
-   },
-   {
-    "id": 87523462,
-    "rarity": "rare"
-   },
-   {
-    "id": 51534754,
     "rarity": "common"
    }
   ]
@@ -3295,104 +1279,12 @@
   "name": "Magician's Force",
   "cards": [
    {
-    "id": 62325062,
-    "rarity": "common"
-   },
-   {
-    "id": 48202661,
-    "rarity": "common"
-   },
-   {
-    "id": 67987611,
-    "rarity": "super"
-   },
-   {
-    "id": 73574678,
-    "rarity": "common"
-   },
-   {
-    "id": 55821894,
-    "rarity": "common"
-   },
-   {
-    "id": 47480070,
-    "rarity": "common"
-   },
-   {
-    "id": 81325903,
-    "rarity": "common"
-   },
-   {
     "id": 94004268,
     "rarity": "ultra"
    },
    {
-    "id": 10979723,
-    "rarity": "rare"
-   },
-   {
-    "id": 34236961,
-    "rarity": "rare"
-   },
-   {
-    "id": 53112492,
-    "rarity": "common"
-   },
-   {
-    "id": 9156135,
-    "rarity": "rare"
-   },
-   {
-    "id": 7180418,
-    "rarity": "rare"
-   },
-   {
-    "id": 71453557,
-    "rarity": "common"
-   },
-   {
-    "id": 61127349,
-    "rarity": "rare"
-   },
-   {
     "id": 71413901,
     "rarity": "ultra"
-   },
-   {
-    "id": 59364406,
-    "rarity": "common"
-   },
-   {
-    "id": 95841282,
-    "rarity": "rare"
-   },
-   {
-    "id": 72630549,
-    "rarity": "ultra"
-   },
-   {
-    "id": 8964854,
-    "rarity": "rare"
-   },
-   {
-    "id": 68057622,
-    "rarity": "rare"
-   },
-   {
-    "id": 48148828,
-    "rarity": "rare"
-   },
-   {
-    "id": 11321183,
-    "rarity": "rare"
-   },
-   {
-    "id": 8634636,
-    "rarity": "common"
-   },
-   {
-    "id": 70231910,
-    "rarity": "rare"
    },
    {
     "id": 38033121,
@@ -3403,228 +1295,20 @@
     "rarity": "ultra"
    },
    {
-    "id": 6967870,
-    "rarity": "common"
-   },
-   {
-    "id": 10209545,
-    "rarity": "common"
-   },
-   {
-    "id": 72575145,
-    "rarity": "common"
-   },
-   {
-    "id": 12965761,
-    "rarity": "common"
-   },
-   {
-    "id": 69579761,
-    "rarity": "rare"
-   },
-   {
-    "id": 87880531,
-    "rarity": "ultra"
-   },
-   {
-    "id": 73414375,
-    "rarity": "common"
-   },
-   {
-    "id": 20727787,
-    "rarity": "common"
-   },
-   {
-    "id": 24096228,
-    "rarity": "ultra"
-   },
-   {
-    "id": 80193355,
-    "rarity": "rare"
-   },
-   {
-    "id": 6390406,
-    "rarity": "common"
-   },
-   {
-    "id": 95451366,
-    "rarity": "common"
-   },
-   {
-    "id": 26931058,
-    "rarity": "common"
-   },
-   {
-    "id": 85359414,
-    "rarity": "common"
-   },
-   {
-    "id": 46181000,
-    "rarity": "common"
-   },
-   {
-    "id": 7512044,
-    "rarity": "common"
-   },
-   {
-    "id": 73698349,
-    "rarity": "common"
-   },
-   {
-    "id": 11813953,
-    "rarity": "common"
-   },
-   {
-    "id": 10809984,
-    "rarity": "rare"
-   },
-   {
-    "id": 47025270,
-    "rarity": "rare"
-   },
-   {
-    "id": 21840375,
-    "rarity": "common"
-   },
-   {
-    "id": 65396880,
-    "rarity": "common"
-   },
-   {
-    "id": 33784505,
-    "rarity": "common"
-   },
-   {
-    "id": 35059553,
-    "rarity": "common"
-   },
-   {
-    "id": 84814897,
-    "rarity": "common"
-   },
-   {
-    "id": 60519422,
-    "rarity": "common"
-   },
-   {
-    "id": 69456283,
-    "rarity": "common"
-   },
-   {
     "id": 11091375,
     "rarity": "ultra"
    },
    {
-    "id": 8034697,
-    "rarity": "common"
-   },
-   {
-    "id": 32362575,
-    "rarity": "common"
-   },
-   {
-    "id": 7802006,
-    "rarity": "common"
-   },
-   {
-    "id": 34206604,
-    "rarity": "common"
-   },
-   {
-    "id": 34906152,
-    "rarity": "common"
-   },
-   {
-    "id": 32062913,
-    "rarity": "rare"
-   },
-   {
-    "id": 33114323,
-    "rarity": "common"
-   },
-   {
-    "id": 64274292,
-    "rarity": "common"
-   },
-   {
-    "id": 68334074,
-    "rarity": "common"
-   },
-   {
-    "id": 69279219,
-    "rarity": "common"
-   },
-   {
-    "id": 11021521,
-    "rarity": "common"
-   },
-   {
-    "id": 45141844,
-    "rarity": "common"
-   },
-   {
-    "id": 58538870,
-    "rarity": "common"
-   },
-   {
-    "id": 73398797,
+    "id": 2111707,
     "rarity": "ultra"
    },
    {
-    "id": 12143771,
-    "rarity": "common"
+    "id": 91998119,
+    "rarity": "ultra"
    },
    {
-    "id": 63442604,
-    "rarity": "common"
-   },
-   {
-    "id": 90669991,
-    "rarity": "common"
-   },
-   {
-    "id": 34029630,
-    "rarity": "common"
-   },
-   {
-    "id": 47415292,
-    "rarity": "common"
-   },
-   {
-    "id": 35429292,
-    "rarity": "common"
-   },
-   {
-    "id": 8842266,
-    "rarity": "common"
-   },
-   {
-    "id": 7625614,
-    "rarity": "common"
-   },
-   {
-    "id": 94739788,
-    "rarity": "common"
-   },
-   {
-    "id": 46303688,
-    "rarity": "common"
-   },
-   {
-    "id": 70791313,
-    "rarity": "common"
-   },
-   {
-    "id": 19086954,
-    "rarity": "common"
-   },
-   {
-    "id": 27053506,
+    "id": 67987611,
     "rarity": "super"
-   },
-   {
-    "id": 60391791,
-    "rarity": "common"
    },
    {
     "id": 73752131,
@@ -3635,72 +1319,8 @@
     "rarity": "super"
    },
    {
-    "id": 84696266,
-    "rarity": "common"
-   },
-   {
-    "id": 84636823,
-    "rarity": "ultra"
-   },
-   {
-    "id": 38275183,
-    "rarity": "super"
-   },
-   {
-    "id": 96677818,
-    "rarity": "common"
-   },
-   {
-    "id": 99517131,
-    "rarity": "common"
-   },
-   {
-    "id": 91781589,
-    "rarity": "common"
-   },
-   {
-    "id": 33184167,
-    "rarity": "super"
-   },
-   {
-    "id": 2903036,
-    "rarity": "rare"
-   },
-   {
-    "id": 32240937,
-    "rarity": "common"
-   },
-   {
-    "id": 11743119,
-    "rarity": "common"
-   },
-   {
-    "id": 85936485,
-    "rarity": "common"
-   },
-   {
-    "id": 46571052,
-    "rarity": "common"
-   },
-   {
-    "id": 38992735,
-    "rarity": "common"
-   },
-   {
-    "id": 9786492,
-    "rarity": "common"
-   },
-   {
     "id": 62651957,
     "rarity": "super"
-   },
-   {
-    "id": 2111707,
-    "rarity": "ultra"
-   },
-   {
-    "id": 91998119,
-    "rarity": "ultra"
    },
    {
     "id": 99724761,
@@ -3719,6 +1339,122 @@
     "rarity": "super"
    },
    {
+    "id": 10979723,
+    "rarity": "rare"
+   },
+   {
+    "id": 34236961,
+    "rarity": "rare"
+   },
+   {
+    "id": 9156135,
+    "rarity": "rare"
+   },
+   {
+    "id": 7180418,
+    "rarity": "rare"
+   },
+   {
+    "id": 61127349,
+    "rarity": "rare"
+   },
+   {
+    "id": 95841282,
+    "rarity": "rare"
+   },
+   {
+    "id": 48148828,
+    "rarity": "rare"
+   },
+   {
+    "id": 69579761,
+    "rarity": "rare"
+   },
+   {
+    "id": 10809984,
+    "rarity": "rare"
+   },
+   {
+    "id": 47025270,
+    "rarity": "rare"
+   },
+   {
+    "id": 55821894,
+    "rarity": "common"
+   },
+   {
+    "id": 47480070,
+    "rarity": "common"
+   },
+   {
+    "id": 81325903,
+    "rarity": "common"
+   },
+   {
+    "id": 59364406,
+    "rarity": "common"
+   },
+   {
+    "id": 6967870,
+    "rarity": "common"
+   },
+   {
+    "id": 10209545,
+    "rarity": "common"
+   },
+   {
+    "id": 85359414,
+    "rarity": "common"
+   },
+   {
+    "id": 73698349,
+    "rarity": "common"
+   },
+   {
+    "id": 84814897,
+    "rarity": "common"
+   },
+   {
+    "id": 8034697,
+    "rarity": "common"
+   },
+   {
+    "id": 45141844,
+    "rarity": "common"
+   },
+   {
+    "id": 34029630,
+    "rarity": "common"
+   },
+   {
+    "id": 47415292,
+    "rarity": "common"
+   },
+   {
+    "id": 35429292,
+    "rarity": "common"
+   },
+   {
+    "id": 46303688,
+    "rarity": "common"
+   },
+   {
+    "id": 70791313,
+    "rarity": "common"
+   },
+   {
+    "id": 32240937,
+    "rarity": "common"
+   },
+   {
+    "id": 11743119,
+    "rarity": "common"
+   },
+   {
+    "id": 46571052,
+    "rarity": "common"
+   },
+   {
     "id": 47693640,
     "rarity": "common"
    }
@@ -3729,96 +1465,36 @@
   "name": "Dark Crisis",
   "cards": [
    {
-    "id": 6850209,
-    "rarity": "common"
-   },
-   {
-    "id": 47372349,
-    "rarity": "common"
-   },
-   {
-    "id": 16135253,
-    "rarity": "common"
-   },
-   {
-    "id": 21070956,
-    "rarity": "common"
-   },
-   {
-    "id": 49881766,
-    "rarity": "rare"
-   },
-   {
-    "id": 22796548,
-    "rarity": "common"
-   },
-   {
-    "id": 56246017,
-    "rarity": "common"
-   },
-   {
-    "id": 55348096,
-    "rarity": "common"
-   },
-   {
-    "id": 85489096,
-    "rarity": "common"
-   },
-   {
-    "id": 48094997,
-    "rarity": "common"
-   },
-   {
-    "id": 94463200,
-    "rarity": "common"
-   },
-   {
-    "id": 85605684,
-    "rarity": "super"
-   },
-   {
-    "id": 89041555,
-    "rarity": "ultra"
-   },
-   {
-    "id": 35215622,
-    "rarity": "common"
-   },
-   {
-    "id": 69243953,
-    "rarity": "super"
-   },
-   {
-    "id": 28106077,
-    "rarity": "common"
-   },
-   {
-    "id": 69313735,
-    "rarity": "common"
-   },
-   {
-    "id": 33244944,
-    "rarity": "common"
-   },
-   {
-    "id": 69035382,
-    "rarity": "rare"
-   },
-   {
-    "id": 96420087,
-    "rarity": "common"
-   },
-   {
     "id": 23265313,
     "rarity": "ultra"
    },
    {
-    "id": 39978267,
-    "rarity": "common"
+    "id": 55256016,
+    "rarity": "ultra"
    },
    {
-    "id": 86498013,
-    "rarity": "common"
+    "id": 52824910,
+    "rarity": "ultra"
+   },
+   {
+    "id": 2851070,
+    "rarity": "ultra"
+   },
+   {
+    "id": 86327225,
+    "rarity": "ultra"
+   },
+   {
+    "id": 61370518,
+    "rarity": "ultra"
+   },
+   {
+    "id": 53839837,
+    "rarity": "ultra"
+   },
+   {
+    "id": 85605684,
+    "rarity": "super"
    },
    {
     "id": 7572887,
@@ -3833,23 +1509,23 @@
     "rarity": "super"
    },
    {
-    "id": 61587183,
-    "rarity": "common"
+    "id": 50939127,
+    "rarity": "super"
    },
    {
-    "id": 48768179,
-    "rarity": "common"
+    "id": 49217579,
+    "rarity": "super"
    },
    {
-    "id": 74153887,
-    "rarity": "common"
+    "id": 82108372,
+    "rarity": "super"
    },
    {
-    "id": 20858318,
-    "rarity": "rare"
+    "id": 35975813,
+    "rarity": "super"
    },
    {
-    "id": 35798491,
+    "id": 49881766,
     "rarity": "rare"
    },
    {
@@ -3857,71 +1533,7 @@
     "rarity": "rare"
    },
    {
-    "id": 71200730,
-    "rarity": "common"
-   },
-   {
-    "id": 72192100,
-    "rarity": "common"
-   },
-   {
-    "id": 83241722,
-    "rarity": "common"
-   },
-   {
-    "id": 50939127,
-    "rarity": "super"
-   },
-   {
-    "id": 56460688,
-    "rarity": "rare"
-   },
-   {
-    "id": 16435215,
-    "rarity": "common"
-   },
-   {
-    "id": 12600382,
-    "rarity": "ultra"
-   },
-   {
-    "id": 20188127,
-    "rarity": "common"
-   },
-   {
-    "id": 32919136,
-    "rarity": "common"
-   },
-   {
     "id": 34193084,
-    "rarity": "rare"
-   },
-   {
-    "id": 52503575,
-    "rarity": "common"
-   },
-   {
-    "id": 95308449,
-    "rarity": "common"
-   },
-   {
-    "id": 57069605,
-    "rarity": "common"
-   },
-   {
-    "id": 49003308,
-    "rarity": "common"
-   },
-   {
-    "id": 425934,
-    "rarity": "common"
-   },
-   {
-    "id": 32022366,
-    "rarity": "common"
-   },
-   {
-    "id": 47942531,
     "rarity": "rare"
    },
    {
@@ -3929,72 +1541,16 @@
     "rarity": "rare"
    },
    {
-    "id": 10755153,
-    "rarity": "ultra"
-   },
-   {
-    "id": 74367458,
-    "rarity": "common"
-   },
-   {
-    "id": 47150851,
-    "rarity": "ultra"
-   },
-   {
-    "id": 9633505,
-    "rarity": "common"
-   },
-   {
     "id": 46037213,
     "rarity": "rare"
-   },
-   {
-    "id": 9817927,
-    "rarity": "common"
-   },
-   {
-    "id": 33031674,
-    "rarity": "common"
    },
    {
     "id": 8581705,
     "rarity": "rare"
    },
    {
-    "id": 36261276,
-    "rarity": "ultra"
-   },
-   {
-    "id": 73431236,
-    "rarity": "common"
-   },
-   {
-    "id": 55256016,
-    "rarity": "ultra"
-   },
-   {
-    "id": 52824910,
-    "rarity": "ultra"
-   },
-   {
-    "id": 54878498,
-    "rarity": "common"
-   },
-   {
-    "id": 80441106,
-    "rarity": "common"
-   },
-   {
     "id": 60258960,
     "rarity": "rare"
-   },
-   {
-    "id": 90790253,
-    "rarity": "common"
-   },
-   {
-    "id": 8794435,
-    "rarity": "common"
    },
    {
     "id": 46820049,
@@ -4005,43 +1561,63 @@
     "rarity": "rare"
    },
    {
-    "id": 49217579,
-    "rarity": "super"
+    "id": 34853266,
+    "rarity": "rare"
    },
    {
-    "id": 93671934,
+    "id": 47372349,
     "rarity": "common"
    },
    {
-    "id": 82108372,
-    "rarity": "super"
-   },
-   {
-    "id": 68191243,
+    "id": 16135253,
     "rarity": "common"
    },
    {
-    "id": 11987744,
+    "id": 85489096,
     "rarity": "common"
    },
    {
-    "id": 20065549,
+    "id": 35215622,
     "rarity": "common"
    },
    {
-    "id": 12482652,
+    "id": 28106077,
     "rarity": "common"
    },
    {
-    "id": 29843091,
+    "id": 39978267,
     "rarity": "common"
    },
    {
-    "id": 11548522,
+    "id": 48768179,
     "rarity": "common"
    },
    {
-    "id": 94585852,
+    "id": 71200730,
+    "rarity": "common"
+   },
+   {
+    "id": 16435215,
+    "rarity": "common"
+   },
+   {
+    "id": 49003308,
+    "rarity": "common"
+   },
+   {
+    "id": 74367458,
+    "rarity": "common"
+   },
+   {
+    "id": 54878498,
+    "rarity": "common"
+   },
+   {
+    "id": 80441106,
+    "rarity": "common"
+   },
+   {
+    "id": 90790253,
     "rarity": "common"
    },
    {
@@ -4049,35 +1625,7 @@
     "rarity": "common"
    },
    {
-    "id": 68304813,
-    "rarity": "common"
-   },
-   {
-    "id": 82529174,
-    "rarity": "common"
-   },
-   {
-    "id": 28121403,
-    "rarity": "common"
-   },
-   {
-    "id": 2851070,
-    "rarity": "ultra"
-   },
-   {
-    "id": 95515060,
-    "rarity": "common"
-   },
-   {
-    "id": 94793422,
-    "rarity": "common"
-   },
-   {
     "id": 56120475,
-    "rarity": "common"
-   },
-   {
-    "id": 11760174,
     "rarity": "common"
    },
    {
@@ -4085,68 +1633,12 @@
     "rarity": "common"
    },
    {
-    "id": 86327225,
-    "rarity": "ultra"
-   },
-   {
-    "id": 60365591,
-    "rarity": "common"
-   },
-   {
-    "id": 95638658,
-    "rarity": "common"
-   },
-   {
-    "id": 82732705,
-    "rarity": "rare"
-   },
-   {
-    "id": 61370518,
-    "rarity": "ultra"
-   },
-   {
     "id": 29228529,
     "rarity": "common"
    },
    {
-    "id": 29735721,
-    "rarity": "super"
-   },
-   {
-    "id": 92854392,
-    "rarity": "common"
-   },
-   {
-    "id": 35975813,
-    "rarity": "super"
-   },
-   {
-    "id": 33977496,
-    "rarity": "common"
-   },
-   {
-    "id": 57182235,
-    "rarity": "common"
-   },
-   {
-    "id": 34853266,
-    "rarity": "rare"
-   },
-   {
-    "id": 21900719,
-    "rarity": "common"
-   },
-   {
-    "id": 53839837,
-    "rarity": "ultra"
-   },
-   {
     "id": 73219648,
     "rarity": "common"
-   },
-   {
-    "id": 68427465,
-    "rarity": "rare"
    },
    {
     "id": 16268841,
@@ -4159,34 +1651,6 @@
   "name": "Invasion of Chaos",
   "cards": [
    {
-    "id": 21597117,
-    "rarity": "common"
-   },
-   {
-    "id": 64342551,
-    "rarity": "common"
-   },
-   {
-    "id": 65064143,
-    "rarity": "common"
-   },
-   {
-    "id": 20374520,
-    "rarity": "common"
-   },
-   {
-    "id": 39168895,
-    "rarity": "rare"
-   },
-   {
-    "id": 95472621,
-    "rarity": "super"
-   },
-   {
-    "id": 42129512,
-    "rarity": "common"
-   },
-   {
     "id": 72989439,
     "rarity": "ultra"
    },
@@ -4195,76 +1659,32 @@
     "rarity": "ultra"
    },
    {
-    "id": 21466326,
-    "rarity": "common"
-   },
-   {
-    "id": 5464695,
-    "rarity": "common"
-   },
-   {
-    "id": 52090844,
-    "rarity": "common"
-   },
-   {
-    "id": 95614612,
-    "rarity": "common"
-   },
-   {
-    "id": 57139487,
-    "rarity": "rare"
-   },
-   {
     "id": 82301904,
     "rarity": "ultra"
    },
    {
-    "id": 61044390,
-    "rarity": "common"
+    "id": 40737112,
+    "rarity": "ultra"
    },
    {
-    "id": 97439308,
-    "rarity": "common"
+    "id": 37957847,
+    "rarity": "ultra"
    },
    {
-    "id": 1434352,
-    "rarity": "common"
+    "id": 56647086,
+    "rarity": "ultra"
    },
    {
-    "id": 9596126,
-    "rarity": "common"
+    "id": 37721209,
+    "rarity": "ultra"
+   },
+   {
+    "id": 95472621,
+    "rarity": "super"
    },
    {
     "id": 47829960,
     "rarity": "super"
-   },
-   {
-    "id": 40884383,
-    "rarity": "common"
-   },
-   {
-    "id": 42541548,
-    "rarity": "common"
-   },
-   {
-    "id": 94192409,
-    "rarity": "rare"
-   },
-   {
-    "id": 14618326,
-    "rarity": "common"
-   },
-   {
-    "id": 84970821,
-    "rarity": "rare"
-   },
-   {
-    "id": 58851034,
-    "rarity": "common"
-   },
-   {
-    "id": 60912752,
-    "rarity": "common"
    },
    {
     "id": 33423043,
@@ -4275,87 +1695,87 @@
     "rarity": "super"
    },
    {
-    "id": 65287621,
-    "rarity": "rare"
-   },
-   {
-    "id": 40737112,
-    "rarity": "ultra"
-   },
-   {
-    "id": 20522190,
-    "rarity": "ultra"
-   },
-   {
-    "id": 69542930,
+    "id": 16556849,
     "rarity": "super"
    },
    {
-    "id": 78613627,
-    "rarity": "common"
+    "id": 63120904,
+    "rarity": "super"
    },
    {
-    "id": 21219755,
+    "id": 22589918,
+    "rarity": "super"
+   },
+   {
+    "id": 39168895,
     "rarity": "rare"
    },
    {
-    "id": 95194279,
-    "rarity": "common"
+    "id": 57139487,
+    "rarity": "rare"
    },
    {
-    "id": 23557835,
-    "rarity": "ultra"
+    "id": 94192409,
+    "rarity": "rare"
    },
    {
-    "id": 56769674,
-    "rarity": "common"
-   },
-   {
-    "id": 3493978,
-    "rarity": "common"
+    "id": 65287621,
+    "rarity": "rare"
    },
    {
     "id": 99050989,
     "rarity": "rare"
    },
    {
-    "id": 59820352,
-    "rarity": "common"
-   },
-   {
-    "id": 56916805,
-    "rarity": "common"
-   },
-   {
     "id": 76909279,
     "rarity": "rare"
-   },
-   {
-    "id": 218704,
-    "rarity": "common"
-   },
-   {
-    "id": 58607704,
-    "rarity": "common"
-   },
-   {
-    "id": 16556849,
-    "rarity": "super"
-   },
-   {
-    "id": 9373534,
-    "rarity": "rare"
-   },
-   {
-    "id": 77491079,
-    "rarity": "common"
    },
    {
     "id": 21887179,
     "rarity": "rare"
    },
    {
-    "id": 43793530,
+    "id": 62543393,
+    "rarity": "rare"
+   },
+   {
+    "id": 22609617,
+    "rarity": "rare"
+   },
+   {
+    "id": 77379481,
+    "rarity": "rare"
+   },
+   {
+    "id": 64342551,
+    "rarity": "common"
+   },
+   {
+    "id": 52090844,
+    "rarity": "common"
+   },
+   {
+    "id": 9596126,
+    "rarity": "common"
+   },
+   {
+    "id": 40884383,
+    "rarity": "common"
+   },
+   {
+    "id": 42541548,
+    "rarity": "common"
+   },
+   {
+    "id": 78613627,
+    "rarity": "common"
+   },
+   {
+    "id": 218704,
+    "rarity": "common"
+   },
+   {
+    "id": 77491079,
     "rarity": "common"
    },
    {
@@ -4371,120 +1791,24 @@
     "rarity": "common"
    },
    {
-    "id": 36584821,
-    "rarity": "common"
-   },
-   {
-    "id": 34370473,
-    "rarity": "common"
-   },
-   {
-    "id": 68007326,
-    "rarity": "ultra"
-   },
-   {
-    "id": 35762283,
-    "rarity": "common"
-   },
-   {
     "id": 2671330,
     "rarity": "common"
-   },
-   {
-    "id": 74823665,
-    "rarity": "common"
-   },
-   {
-    "id": 37957847,
-    "rarity": "ultra"
-   },
-   {
-    "id": 56647086,
-    "rarity": "ultra"
-   },
-   {
-    "id": 95214051,
-    "rarity": "common"
-   },
-   {
-    "id": 62543393,
-    "rarity": "rare"
-   },
-   {
-    "id": 37721209,
-    "rarity": "ultra"
    },
    {
     "id": 40320754,
     "rarity": "common"
    },
    {
-    "id": 79182538,
-    "rarity": "rare"
-   },
-   {
     "id": 95492061,
     "rarity": "common"
-   },
-   {
-    "id": 77121851,
-    "rarity": "ultra"
-   },
-   {
-    "id": 22609617,
-    "rarity": "rare"
    },
    {
     "id": 4732017,
     "rarity": "common"
    },
    {
-    "id": 22493811,
-    "rarity": "common"
-   },
-   {
-    "id": 16587243,
-    "rarity": "common"
-   },
-   {
-    "id": 79335209,
-    "rarity": "common"
-   },
-   {
-    "id": 8251996,
-    "rarity": "common"
-   },
-   {
-    "id": 42941100,
-    "rarity": "common"
-   },
-   {
-    "id": 63120904,
-    "rarity": "super"
-   },
-   {
     "id": 26185991,
     "rarity": "common"
-   },
-   {
-    "id": 91559748,
-    "rarity": "common"
-   },
-   {
-    "id": 23701465,
-    "rarity": "common"
-   },
-   {
-    "id": 96316857,
-    "rarity": "common"
-   },
-   {
-    "id": 22589918,
-    "rarity": "super"
-   },
-   {
-    "id": 83258273,
-    "rarity": "rare"
    },
    {
     "id": 57281778,
@@ -4495,107 +1819,11 @@
     "rarity": "common"
    },
    {
-    "id": 96947648,
-    "rarity": "common"
-   },
-   {
-    "id": 77379481,
-    "rarity": "rare"
-   },
-   {
-    "id": 42071342,
-    "rarity": "common"
-   },
-   {
-    "id": 57585212,
-    "rarity": "common"
-   },
-   {
     "id": 73001017,
     "rarity": "common"
    },
    {
-    "id": 64306248,
-    "rarity": "common"
-   },
-   {
     "id": 97169186,
-    "rarity": "common"
-   },
-   {
-    "id": 68073522,
-    "rarity": "common"
-   },
-   {
-    "id": 15734813,
-    "rarity": "common"
-   },
-   {
-    "id": 20644748,
-    "rarity": "common"
-   },
-   {
-    "id": 4896788,
-    "rarity": "common"
-   },
-   {
-    "id": 3510565,
-    "rarity": "common"
-   },
-   {
-    "id": 60764581,
-    "rarity": "rare"
-   },
-   {
-    "id": 41006930,
-    "rarity": "ultra"
-   },
-   {
-    "id": 34646691,
-    "rarity": "common"
-   },
-   {
-    "id": 78060096,
-    "rarity": "common"
-   },
-   {
-    "id": 78243409,
-    "rarity": "common"
-   },
-   {
-    "id": 69196160,
-    "rarity": "common"
-   },
-   {
-    "id": 90337190,
-    "rarity": "common"
-   },
-   {
-    "id": 94256039,
-    "rarity": "common"
-   },
-   {
-    "id": 19252988,
-    "rarity": "super"
-   },
-   {
-    "id": 22431243,
-    "rarity": "rare"
-   },
-   {
-    "id": 61166988,
-    "rarity": "super"
-   },
-   {
-    "id": 75946257,
-    "rarity": "common"
-   },
-   {
-    "id": 4542651,
-    "rarity": "common"
-   },
-   {
-    "id": 83133491,
     "rarity": "common"
    }
   ]
@@ -4605,51 +1833,7 @@
   "name": "Ancient Sanctuary",
   "cards": [
    {
-    "id": 86988864,
-    "rarity": "common"
-   },
-   {
-    "id": 67048711,
-    "rarity": "common"
-   },
-   {
-    "id": 49771608,
-    "rarity": "common"
-   },
-   {
-    "id": 303660,
-    "rarity": "super"
-   },
-   {
     "id": 18378582,
-    "rarity": "ultra"
-   },
-   {
-    "id": 88236094,
-    "rarity": "common"
-   },
-   {
-    "id": 87340664,
-    "rarity": "common"
-   },
-   {
-    "id": 99284890,
-    "rarity": "rare"
-   },
-   {
-    "id": 82705573,
-    "rarity": "common"
-   },
-   {
-    "id": 16255442,
-    "rarity": "common"
-   },
-   {
-    "id": 30653113,
-    "rarity": "common"
-   },
-   {
-    "id": 25551951,
     "rarity": "ultra"
    },
    {
@@ -4657,23 +1841,99 @@
     "rarity": "ultra"
    },
    {
-    "id": 66742250,
-    "rarity": "ultra"
-   },
-   {
     "id": 2314238,
     "rarity": "ultra"
    },
    {
-    "id": 39719977,
-    "rarity": "common"
+    "id": 98045062,
+    "rarity": "ultra"
    },
    {
-    "id": 39131963,
+    "id": 30190809,
+    "rarity": "ultra"
+   },
+   {
+    "id": 25343280,
+    "rarity": "ultra"
+   },
+   {
+    "id": 91345518,
+    "rarity": "ultra"
+   },
+   {
+    "id": 303660,
     "rarity": "super"
    },
    {
-    "id": 93747864,
+    "id": 75043725,
+    "rarity": "super"
+   },
+   {
+    "id": 87010442,
+    "rarity": "super"
+   },
+   {
+    "id": 98162242,
+    "rarity": "super"
+   },
+   {
+    "id": 31812496,
+    "rarity": "super"
+   },
+   {
+    "id": 91123920,
+    "rarity": "super"
+   },
+   {
+    "id": 56433456,
+    "rarity": "super"
+   },
+   {
+    "id": 51945556,
+    "rarity": "super"
+   },
+   {
+    "id": 99284890,
+    "rarity": "rare"
+   },
+   {
+    "id": 44436472,
+    "rarity": "rare"
+   },
+   {
+    "id": 43250041,
+    "rarity": "rare"
+   },
+   {
+    "id": 11448373,
+    "rarity": "rare"
+   },
+   {
+    "id": 79109599,
+    "rarity": "rare"
+   },
+   {
+    "id": 92924317,
+    "rarity": "rare"
+   },
+   {
+    "id": 63012333,
+    "rarity": "rare"
+   },
+   {
+    "id": 42598242,
+    "rarity": "rare"
+   },
+   {
+    "id": 64734921,
+    "rarity": "rare"
+   },
+   {
+    "id": 51838385,
+    "rarity": "rare"
+   },
+   {
+    "id": 49771608,
     "rarity": "common"
    },
    {
@@ -4685,26 +1945,6 @@
     "rarity": "common"
    },
    {
-    "id": 67464807,
-    "rarity": "common"
-   },
-   {
-    "id": 44436472,
-    "rarity": "rare"
-   },
-   {
-    "id": 43250041,
-    "rarity": "rare"
-   },
-   {
-    "id": 31476755,
-    "rarity": "common"
-   },
-   {
-    "id": 82828051,
-    "rarity": "common"
-   },
-   {
     "id": 85166216,
     "rarity": "common"
    },
@@ -4713,71 +1953,7 @@
     "rarity": "common"
    },
    {
-    "id": 75043725,
-    "rarity": "super"
-   },
-   {
-    "id": 6103294,
-    "rarity": "common"
-   },
-   {
-    "id": 30531525,
-    "rarity": "common"
-   },
-   {
-    "id": 98045062,
-    "rarity": "ultra"
-   },
-   {
-    "id": 26566878,
-    "rarity": "common"
-   },
-   {
-    "id": 30190809,
-    "rarity": "ultra"
-   },
-   {
-    "id": 13386503,
-    "rarity": "ultra"
-   },
-   {
-    "id": 53776525,
-    "rarity": "common"
-   },
-   {
-    "id": 18590133,
-    "rarity": "common"
-   },
-   {
-    "id": 45311864,
-    "rarity": "common"
-   },
-   {
-    "id": 11448373,
-    "rarity": "rare"
-   },
-   {
-    "id": 30353551,
-    "rarity": "common"
-   },
-   {
-    "id": 4869446,
-    "rarity": "common"
-   },
-   {
     "id": 52768103,
-    "rarity": "common"
-   },
-   {
-    "id": 79109599,
-    "rarity": "rare"
-   },
-   {
-    "id": 99171160,
-    "rarity": "common"
-   },
-   {
-    "id": 66526672,
     "rarity": "common"
    },
    {
@@ -4785,19 +1961,7 @@
     "rarity": "common"
    },
    {
-    "id": 87010442,
-    "rarity": "super"
-   },
-   {
     "id": 25773409,
-    "rarity": "common"
-   },
-   {
-    "id": 3136426,
-    "rarity": "common"
-   },
-   {
-    "id": 44595286,
     "rarity": "common"
    },
    {
@@ -4805,71 +1969,7 @@
     "rarity": "common"
    },
    {
-    "id": 6133894,
-    "rarity": "ultra"
-   },
-   {
     "id": 24435369,
-    "rarity": "common"
-   },
-   {
-    "id": 65957473,
-    "rarity": "common"
-   },
-   {
-    "id": 18190572,
-    "rarity": "common"
-   },
-   {
-    "id": 27288416,
-    "rarity": "super"
-   },
-   {
-    "id": 43040603,
-    "rarity": "common"
-   },
-   {
-    "id": 39552864,
-    "rarity": "common"
-   },
-   {
-    "id": 80161395,
-    "rarity": "common"
-   },
-   {
-    "id": 98162242,
-    "rarity": "super"
-   },
-   {
-    "id": 16226786,
-    "rarity": "common"
-   },
-   {
-    "id": 70861343,
-    "rarity": "common"
-   },
-   {
-    "id": 51616747,
-    "rarity": "common"
-   },
-   {
-    "id": 44762290,
-    "rarity": "common"
-   },
-   {
-    "id": 78986941,
-    "rarity": "common"
-   },
-   {
-    "id": 39019325,
-    "rarity": "common"
-   },
-   {
-    "id": 52550973,
-    "rarity": "common"
-   },
-   {
-    "id": 89959682,
     "rarity": "common"
    },
    {
@@ -4889,128 +1989,16 @@
     "rarity": "common"
    },
    {
-    "id": 50593156,
-    "rarity": "common"
-   },
-   {
-    "id": 2468169,
-    "rarity": "rare"
-   },
-   {
     "id": 45985838,
     "rarity": "common"
-   },
-   {
-    "id": 44472639,
-    "rarity": "common"
-   },
-   {
-    "id": 84550200,
-    "rarity": "common"
-   },
-   {
-    "id": 92924317,
-    "rarity": "rare"
-   },
-   {
-    "id": 78864369,
-    "rarity": "common"
-   },
-   {
-    "id": 63012333,
-    "rarity": "rare"
-   },
-   {
-    "id": 42598242,
-    "rarity": "rare"
-   },
-   {
-    "id": 4259068,
-    "rarity": "rare"
    },
    {
     "id": 48659020,
     "rarity": "common"
    },
    {
-    "id": 25343280,
-    "rarity": "ultra"
-   },
-   {
-    "id": 31812496,
-    "rarity": "super"
-   },
-   {
-    "id": 5371656,
-    "rarity": "common"
-   },
-   {
-    "id": 71983925,
-    "rarity": "rare"
-   },
-   {
-    "id": 19312169,
-    "rarity": "rare"
-   },
-   {
-    "id": 64734921,
-    "rarity": "rare"
-   },
-   {
-    "id": 91123920,
-    "rarity": "super"
-   },
-   {
-    "id": 91345518,
-    "rarity": "ultra"
-   },
-   {
-    "id": 38730226,
-    "rarity": "rare"
-   },
-   {
-    "id": 65403020,
-    "rarity": "ultra"
-   },
-   {
-    "id": 31076103,
-    "rarity": "super"
-   },
-   {
     "id": 90407382,
     "rarity": "common"
-   },
-   {
-    "id": 66926224,
-    "rarity": "common"
-   },
-   {
-    "id": 56433456,
-    "rarity": "super"
-   },
-   {
-    "id": 4081094,
-    "rarity": "common"
-   },
-   {
-    "id": 78697395,
-    "rarity": "common"
-   },
-   {
-    "id": 27618634,
-    "rarity": "common"
-   },
-   {
-    "id": 51838385,
-    "rarity": "rare"
-   },
-   {
-    "id": 5703682,
-    "rarity": "rare"
-   },
-   {
-    "id": 32298781,
-    "rarity": "rare"
    },
    {
     "id": 83228073,
@@ -5021,24 +2009,8 @@
     "rarity": "common"
    },
    {
-    "id": 17078030,
-    "rarity": "common"
-   },
-   {
-    "id": 66073051,
-    "rarity": "common"
-   },
-   {
-    "id": 10035717,
-    "rarity": "common"
-   },
-   {
     "id": 81383947,
     "rarity": "common"
-   },
-   {
-    "id": 51945556,
-    "rarity": "super"
    }
   ]
  },
@@ -5046,6 +2018,94 @@
   "key": "sod",
   "name": "Soul of the Duelist",
   "cards": [
+   {
+    "id": 73879377,
+    "rarity": "ultra"
+   },
+   {
+    "id": 48229808,
+    "rarity": "ultra"
+   },
+   {
+    "id": 52684508,
+    "rarity": "ultra"
+   },
+   {
+    "id": 74591968,
+    "rarity": "ultra"
+   },
+   {
+    "id": 97342942,
+    "rarity": "super"
+   },
+   {
+    "id": 89405199,
+    "rarity": "super"
+   },
+   {
+    "id": 88789641,
+    "rarity": "super"
+   },
+   {
+    "id": 11224103,
+    "rarity": "super"
+   },
+   {
+    "id": 4929256,
+    "rarity": "super"
+   },
+   {
+    "id": 80863132,
+    "rarity": "super"
+   },
+   {
+    "id": 64751286,
+    "rarity": "super"
+   },
+   {
+    "id": 46384672,
+    "rarity": "rare"
+   },
+   {
+    "id": 1102515,
+    "rarity": "rare"
+   },
+   {
+    "id": 26022485,
+    "rarity": "rare"
+   },
+   {
+    "id": 26412047,
+    "rarity": "rare"
+   },
+   {
+    "id": 75830094,
+    "rarity": "rare"
+   },
+   {
+    "id": 27134689,
+    "rarity": "rare"
+   },
+   {
+    "id": 66690411,
+    "rarity": "rare"
+   },
+   {
+    "id": 47507260,
+    "rarity": "rare"
+   },
+   {
+    "id": 4041838,
+    "rarity": "rare"
+   },
+   {
+    "id": 31440542,
+    "rarity": "rare"
+   },
+   {
+    "id": 49441499,
+    "rarity": "rare"
+   },
    {
     "id": 27744077,
     "rarity": "common"
@@ -5059,14 +2119,6 @@
     "rarity": "common"
    },
    {
-    "id": 46384672,
-    "rarity": "rare"
-   },
-   {
-    "id": 73879377,
-    "rarity": "ultra"
-   },
-   {
     "id": 51562916,
     "rarity": "common"
    },
@@ -5075,28 +2127,8 @@
     "rarity": "common"
    },
    {
-    "id": 51394546,
-    "rarity": "common"
-   },
-   {
-    "id": 13179332,
-    "rarity": "rare"
-   },
-   {
-    "id": 90928333,
-    "rarity": "common"
-   },
-   {
     "id": 74713516,
     "rarity": "common"
-   },
-   {
-    "id": 1102515,
-    "rarity": "rare"
-   },
-   {
-    "id": 97342942,
-    "rarity": "super"
    },
    {
     "id": 30314994,
@@ -5107,10 +2139,6 @@
     "rarity": "common"
    },
    {
-    "id": 26022485,
-    "rarity": "rare"
-   },
-   {
     "id": 91862578,
     "rarity": "common"
    },
@@ -5119,44 +2147,8 @@
     "rarity": "common"
    },
    {
-    "id": 12057781,
-    "rarity": "common"
-   },
-   {
-    "id": 52648457,
-    "rarity": "common"
-   },
-   {
-    "id": 89405199,
-    "rarity": "super"
-   },
-   {
     "id": 28357177,
     "rarity": "common"
-   },
-   {
-    "id": 88789641,
-    "rarity": "super"
-   },
-   {
-    "id": 26412047,
-    "rarity": "rare"
-   },
-   {
-    "id": 52417194,
-    "rarity": "common"
-   },
-   {
-    "id": 75830094,
-    "rarity": "rare"
-   },
-   {
-    "id": 11224103,
-    "rarity": "super"
-   },
-   {
-    "id": 48229808,
-    "rarity": "ultra"
    },
    {
     "id": 9264485,
@@ -5164,14 +2156,6 @@
    },
    {
     "id": 93107608,
-    "rarity": "common"
-   },
-   {
-    "id": 52684508,
-    "rarity": "ultra"
-   },
-   {
-    "id": 25290459,
     "rarity": "common"
    },
    {
@@ -5183,67 +2167,7 @@
     "rarity": "common"
    },
    {
-    "id": 27134689,
-    "rarity": "rare"
-   },
-   {
-    "id": 15800838,
-    "rarity": "common"
-   },
-   {
-    "id": 66690411,
-    "rarity": "rare"
-   },
-   {
-    "id": 52817046,
-    "rarity": "common"
-   },
-   {
-    "id": 4929256,
-    "rarity": "super"
-   },
-   {
-    "id": 80863132,
-    "rarity": "super"
-   },
-   {
-    "id": 47507260,
-    "rarity": "rare"
-   },
-   {
-    "id": 74591968,
-    "rarity": "ultra"
-   },
-   {
-    "id": 49563947,
-    "rarity": "common"
-   },
-   {
-    "id": 4041838,
-    "rarity": "rare"
-   },
-   {
-    "id": 89628781,
-    "rarity": "common"
-   },
-   {
     "id": 65878864,
-    "rarity": "common"
-   },
-   {
-    "id": 90140980,
-    "rarity": "rare"
-   },
-   {
-    "id": 64751286,
-    "rarity": "super"
-   },
-   {
-    "id": 31440542,
-    "rarity": "rare"
-   },
-   {
-    "id": 54351224,
     "rarity": "common"
    },
    {
@@ -5251,36 +2175,12 @@
     "rarity": "common"
    },
    {
-    "id": 86652646,
-    "rarity": "common"
-   },
-   {
-    "id": 53239672,
-    "rarity": "rare"
-   },
-   {
-    "id": 90740329,
-    "rarity": "common"
-   },
-   {
-    "id": 88089103,
-    "rarity": "common"
-   },
-   {
     "id": 38479725,
-    "rarity": "common"
-   },
-   {
-    "id": 25578802,
     "rarity": "common"
    },
    {
     "id": 67934141,
     "rarity": "common"
-   },
-   {
-    "id": 49441499,
-    "rarity": "rare"
    },
    {
     "id": 92084010,

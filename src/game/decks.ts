@@ -19,6 +19,8 @@ export const LIMITED: ReadonlySet<number> = new Set([
   10000010, // The Winged Dragon of Ra
   10000020, // Slifer the Sky Dragon
 ]);
+/** Quantos decks o jogador pode ter (o editor e os decks prontos da loja). */
+export const MAX_DECKS = 5;
 export const maxCopiesOf = (code: number) => (LIMITED.has(code) ? 1 : MAX_COPIES);
 export interface Deck extends DeckList {
   id: string;

@@ -7,6 +7,9 @@ import { CAMPAIGN, PACKS } from '../../campaign/data/types';
 import { newCampaign, type CampaignState } from '../../campaign/state';
 import { ShopScreen } from '../shop/ShopScreen';
 import { PackDetail } from '../shop/PackDetail';
+import { OpeningFlow } from '../shop/OpeningFlow';
+import { StructureDetail } from '../shop/StructureDetail';
+import { STRUCTURES } from '../../campaign/structure';
 import { packByKey, packStats } from '../../campaign/packs';
 import { CollectionScreen } from './CollectionScreen';
 import { expressionFor } from './chars';
@@ -29,6 +32,7 @@ function fakeData(): GameData {
   const ids = new Set<number>();
   CAMPAIGN.starterDeck.main.forEach(e => ids.add(e.id));
   PACKS.forEach(p => p.cards.forEach(c => ids.add(c.id)));
+  STRUCTURES.forEach(d => [...d.main, ...d.extra].forEach(e => ids.add(e.id)));
   const cards: Record<string, CardRecord> = {};
   for (const id of ids)
     cards[id] = {
@@ -66,7 +70,7 @@ describe('expressões', () => {
 describe('ShopScreen', () => {
   const base = (extra: Partial<CampaignState> = {}): CampaignState => ({ ...newCampaign(5), ...extra });
   const profile = { name: 'Ana', avatar: 'x', address: 'she' as const };
-  const shop = (s: CampaignState, extra: { onChange?: () => void; onPack?: (k: string) => void } = {}) =>
+  const shop = (s: CampaignState, extra: { onChange?: () => void; onPack?: (k: string) => void; onStructure?: (k: string) => void } = {}) =>
     render(
       <ShopScreen
         campaign={s}
@@ -76,6 +80,7 @@ describe('ShopScreen', () => {
         onChange={extra.onChange ?? vi.fn()}
         onBack={vi.fn()}
         onPack={extra.onPack ?? vi.fn()}
+        onStructure={extra.onStructure ?? vi.fn()}
       />,
     );
   const cell = (name: string) => screen.getByRole('button', { name: new RegExp(`^${name}`) });
@@ -691,5 +696,90 @@ describe('duelo final e campeão (change tier4-finais)', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: /Rever cena de campeão/ }));
     expect(onChampion).toHaveBeenCalled();
+  });
+});
+
+describe('OpeningFlow: repetidas em DP (change pool-e-economia)', () => {
+  const pulls = [
+    { id: 1, rarity: 'common' as const, isNew: true },
+    { id: 2, rarity: 'common' as const, isNew: false, dupeDP: 10 },
+    { id: 3, rarity: 'common' as const, isNew: false },
+    { id: 4, rarity: 'common' as const, isNew: false },
+    { id: 5, rarity: 'super' as const, isNew: false, dupeDP: 60 },
+  ];
+  const cards = fakeData().cards;
+
+  it('um pacote: a repetida mostra "+N DP" no lugar do NOVA e o rodapé soma as repetidas', async () => {
+    render(<OpeningFlow openings={[{ packKey: 'lob', pulls }]} packName='LOB' cards={cards} reduced onDone={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir o pacote' }));
+    await waitFor(() => screen.getByRole('button', { name: /Revelar tudo/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Revelar tudo/ }));
+    const badges = [...document.querySelectorAll('.revealcard .nova')].map(e => e.textContent);
+    expect(badges).toEqual(['NOVA', '+10DP', '+60DP']);
+    expect(document.querySelector('.dupesum')?.textContent).toBe('Repetidas: +70DP');
+  });
+
+  it('caixa: o resumo soma as repetidas de todos os pacotes', () => {
+    const openings = Array.from({ length: 2 }, () => ({ packKey: 'lob', pulls }));
+    render(<OpeningFlow openings={openings} packName='LOB' cards={cards} reduced onDone={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: /Abrir todos/ }));
+    expect(screen.getByText('Resumo da caixa')).toBeTruthy();
+    expect(document.querySelectorAll('.summarygrid .nova.dupe')).toHaveLength(4);
+    expect(screen.getByLabelText('+140 DP')).toBeTruthy();
+  });
+
+  it('sem repetidas, sem a linha', () => {
+    render(<OpeningFlow openings={[{ packKey: 'lob', pulls: pulls.map(p => ({ ...p, dupeDP: undefined })) }]} packName='LOB' cards={cards} reduced onDone={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: /Revelar tudo|Abrir o pacote/ }));
+    expect(document.querySelector('.dupesum')).toBeNull();
+  });
+});
+
+describe('decks prontos na loja (change pool-e-economia)', () => {
+  const profile = { name: 'Ana', avatar: 'x', address: 'she' as const };
+  const base = (extra: Partial<CampaignState> = {}): CampaignState => ({ ...newCampaign(5), unopenedPacks: [], ...extra });
+  const t1 = STRUCTURES[0];
+
+  it('vitrine: o do Tier 1 com o preço, o do Tier 2 bloqueado; tocar abre o detalhe', () => {
+    const onStructure = vi.fn();
+    render(<ShopScreen campaign={base({ dp: 900 })} data={fakeData()} chars={{}} profile={profile} onChange={vi.fn()} onBack={vi.fn()}
+      onPack={vi.fn()} onStructure={onStructure} />);
+    expect(screen.getByText('Decks prontos')).toBeTruthy();
+    const cell = screen.getByRole('button', { name: new RegExp(`^${t1.name}`) });
+    expect(cell.textContent).toContain('800');
+    expect(screen.getByRole('button', { name: new RegExp(`^${STRUCTURES[1].name}, bloqueado`) }).textContent).toContain('Tier 2');
+    fireEvent.click(cell);
+    expect(onStructure).toHaveBeenCalledWith(t1.key);
+  });
+
+  const detail = (s: CampaignState, onChange = vi.fn(), onBack = vi.fn()) =>
+    render(<StructureDetail deckKey={t1.key} campaign={s} data={fakeData()} chars={{}} profile={profile} onChange={onChange} onBack={onBack} />);
+
+  it('detalhe: a lista agrupada e comprar cria o deck, com o resumo', () => {
+    const onChange = vi.fn(), onBack = vi.fn();
+    detail(base({ dp: 1000 }), onChange, onBack);
+    expect(screen.getByText('Cartas do deck')).toBeTruthy();
+    expect(document.querySelectorAll('.structgroup .cell')).toHaveLength(30);
+    fireEvent.click(screen.getByRole('button', { name: /Comprar o deck/ }));
+    const saved: CampaignState = onChange.mock.calls[0][0];
+    expect(saved.decks.map(d => d.id)).toContain(`pronto-${t1.key}`);
+    expect(saved.dp).toBeLessThanOrEqual(1000 - 800 + 300);
+    expect(screen.getByText('Deck pronto comprado!')).toBeTruthy();
+    expect(screen.getByText(/já está no Meu deck/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Voltar à loja/ }));
+    expect(onBack).toHaveBeenCalled();
+  });
+
+  it('com 5 decks, o aviso de que só as cartas entram', () => {
+    const s = base({ dp: 1000 });
+    for (let i = 2; i <= 5; i++) s.decks.push({ id: `d${i}`, name: `D${i}`, main: [], extra: [] });
+    detail(s);
+    expect(screen.getByText(/Só as cartas entram: você já tem 5 decks/)).toBeTruthy();
+  });
+
+  it('comprado: sem botão de compra', () => {
+    detail(base({ dp: 1000, structureBought: [t1.key] }));
+    expect(screen.queryByRole('button', { name: /Comprar o deck/ })).toBeNull();
+    expect(screen.getByText('Você já comprou este deck.')).toBeTruthy();
   });
 });
