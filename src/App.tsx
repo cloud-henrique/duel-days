@@ -26,8 +26,9 @@ import { music, type Track } from './audio/music';
 import { sfx } from './audio/sfx';
 import { BALANCE } from './campaign/balance';
 import { championLines, epilogue, eventReview } from './campaign/bond';
+import { closestFriend, deliverMessages, markTierSceneSeen, pendingTierScene, tierSceneLines } from './campaign/story';
 import { debugPreset } from './campaign/debug';
-import { DUELISTS, type Scene } from './campaign/data/types';
+import { STORY, DUELISTS, type Scene } from './campaign/data/types';
 import { cpuFor, duelist as duelistData, duelistDeck } from './campaign/decks';
 import { abandonDuel, beginDuel, meet } from './campaign/flow';
 import { packByKey } from './campaign/packs';
@@ -75,7 +76,8 @@ type Screen =
   | { v: 'encounter'; duelist: string; after?: Scene; first?: boolean; champion?: string }
   | { v: 'duel'; duelist: string; kind: DuelKind }
   /** Uma cena avulsa (rever evento, epílogo) no lugar do duelista; depois, `then`. */
-  | { v: 'scene'; duelist: string; scene: Scene; then: Screen };
+  /** `bg`/`place`: o fundo e o nome do lugar quando não são os do duelista (as cenas de grupo, change cenas-e-mensagens). */
+  | { v: 'scene'; duelist: string; scene: Scene; then: Screen; bg?: string; place?: string };
 
 /** A recompensa do modelo no formato do encerramento do duelo. */
 export function outroReward(r: DuelReward, duelistName: string): OutroReward {
@@ -91,7 +93,7 @@ export function outroReward(r: DuelReward, duelistName: string): OutroReward {
     baseDP: r.baseDP, totalDP: r.totalDP,
     bonuses: r.bonuses.map((x) => ({ label: BONUS_NAMES[x.kind], dp: x.dp })),
     cards: r.cards.map((c) => ({ id: c.id, isNew: c.isNew, label: labels[c.kind] })),
-    bond: b ? { before: b.before, after: b.after, perHeart: BALANCE.pointsPerHeart, note } : null,
+    bond: b ? { before: b.before, after: b.after, perHeart: BALANCE.pointsPerHeart, count: b.count, note } : null,
     notes,
   };
 }
@@ -239,6 +241,11 @@ export function App() {
       return final ? { v: 'scene', duelist: final.key, scene: championLines(c.champion!.scene), then } : null;
     };
     const afterEncounter = (champion?: string) => go((champion && championScreen(next())) || next());
+    /** A cena de grupo de um tier (change cenas-e-mensagens), no fundo da fase, com a variante do amigo mais próximo. */
+    const tierSceneScreen = (tier: number, closest: string | null, then: Screen): Screen => {
+      const sc = STORY.tierScenes[tier];
+      return { v: 'scene', duelist: 'yugi', scene: tierSceneLines(tier, closest, c.met), then, bg: sc?.bg, place: sc?.place };
+    };
 
     switch (screen.v) {
       case 'decks':
@@ -254,14 +261,15 @@ export function App() {
       case 'bonds':
         return <BondsScreen s={c} onBack={toMap} onReview={(k, n) => go({ v: 'scene', duelist: k, scene: eventReview(c, k, n) ?? [], then: { v: 'bonds' } })} />;
       case 'status':
-        return <StatusScreen s={c} onBack={toMap} onRestart={restart} onChampion={() => { const sc = championScreen({ v: 'status' }); if (sc) go(sc); }} />;
+        return <StatusScreen s={c} onBack={toMap} onRestart={restart} onChampion={() => { const sc = championScreen({ v: 'status' }); if (sc) go(sc); }}
+          onTierScene={(tier) => go(tierSceneScreen(tier, c.tierScenesSeen?.find((t) => t.tier === tier)?.closest ?? null, { v: 'status' }))} />;
       case 'scene': {
         const { duelist, scene, then } = screen;
         return (
           <StageMemory key={`${duelist}:${scene.length}`}>
             <Dialogue scene={scene} chars={chars} profile={profile} onDone={() => go(then)}
-              top={{ title: duelistData(duelist).scene.place, subtitle: duelistData(duelist).name }}
-              stage={{ bg: sceneBg(duelistData(duelist).scene.bg), period: PERIOD_KEYS[c.period], duelist }} />
+              top={{ title: screen.place ?? duelistData(duelist).scene.place, subtitle: screen.place ? undefined : duelistData(duelist).name }}
+              stage={{ bg: sceneBg(screen.bg ?? duelistData(duelist).scene.bg), period: PERIOD_KEYS[c.period], duelist }} />
           </StageMemory>
         );
       }
@@ -336,11 +344,33 @@ export function App() {
 
     function mapView() {
       return (
-        <MapScreen s={c!} onTitle={toTitle} onShop={() => go({ v: 'shop' })} onDecks={() => go({ v: 'decks', back: { v: 'map' } })}
+        <MapEntry s={c!} onChange={setCampaign} onScene={(tier, closest) => go(tierSceneScreen(tier, closest, { v: 'map' }))}>
+        <MapScreen s={c!} profile={profile} onChange={setCampaign} onTitle={toTitle} onShop={() => go({ v: 'shop' })} onDecks={() => go({ v: 'decks', back: { v: 'map' } })}
           onCollection={() => go({ v: 'collection', back: { v: 'map' } })}
           onBonds={() => go({ v: 'bonds' })} onStatus={() => go({ v: 'status' })}
           onMeet={(k) => { setCampaign(meet(c!, k)); go({ v: 'encounter', duelist: k, first: !c!.met.includes(k) }); }} />
+        </MapEntry>
       );
     }
   }
+}
+
+/**
+ * A entrada do mapa (change cenas-e-mensagens): monta a caixa de mensagens do dia e, se a cena de grupo de um tier
+ * aberto ainda não tocou, marca como vista (ao começar a tocar: fechar o app no meio não a repete) e vai para ela.
+ */
+export function MapEntry({ s, onChange, onScene, children }: {
+  s: CampaignState; onChange: (s: CampaignState) => void; onScene: (tier: number, closest: string | null) => void; children: ReactElement;
+}) {
+  const tier = pendingTierScene(s);
+  useEffect(() => {
+    let next = deliverMessages(s);
+    if (tier !== null) {
+      const closest = closestFriend(next);
+      next = markTierSceneSeen(next, tier);
+      onChange(next);
+      onScene(tier, closest);
+    } else if (next !== s) onChange(next);
+  }, [s.day, tier]); // eslint-disable-line react-hooks/exhaustive-deps
+  return tier !== null ? null : children;
 }

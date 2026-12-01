@@ -26,14 +26,14 @@ const allBosses = (day: number, period: Period = 0, seed = 42) => at(day, period
 }, seed);
 
 describe('elenco do Tier 3', () => {
-  it('4 comuns e o Kaiba de chefe, sem laço, com cena, falas e assinatura', () => {
+  it('4 comuns e o Kaiba de chefe, sem laço (fora o Kaiba), com cena, falas e assinatura', () => {
     const t3 = TIERS[2];
     expect(t3).toMatchObject({ number: 3, name: 'Batalha da Cidade', firstDay: 15, lastDay: 22 });
     expect(t3.duelists.filter((d) => !d.isBoss).map((d) => d.key)).toEqual(T3);
     expect(t3.duelists.find((d) => d.isBoss)?.key).toBe('kaiba');
     expect(t3.packs.map((p) => [p.key, p.offset])).toEqual([['mfc', 0], ['dcr', 2], ['ioc', 4]]);
     for (const d of t3.duelists) {
-      expect(d.bond, d.key).toBe(false);
+      expect(d.bond, d.key).toBe(d.key === 'kaiba');
       expect(d.scene.bg && d.scene.place, d.key).toBeTruthy();
       expect(DIALOGUE.duelists[d.key]?.greeting.length, d.key).toBeGreaterThan(0);
       expect(d.deck.main.some((e) => e.id === d.signatureCard.id), `${d.key}: assinatura no deck`).toBe(true);

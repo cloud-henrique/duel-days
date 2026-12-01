@@ -137,8 +137,8 @@ pelo `.hexbg` do `styles.css`.
 - `src/campaign/` (changes `campanha-dm` e `campanha-tiers`): a campanha Duel Monsters por tiers, **modelo puro** (funções
   que recebem um `CampaignState` e devolvem outro, testadas):
   - `data/` (`campaign.json`, `dialogue.json`, `packs.json` gerados pelo `copy_campaign_data.py`; escritos à mão:
-    `tiers.json` (Tier 2+, cenas, pontos do mapa, dias das coleções), `outings.json` (passeios, presentes e pedidos; importado
-    direto pelo `types.ts`, fora do `copy_campaign_data.py`) e `dialogue-tier*.json` (um por tier, juntados momento a momento: o `dialogue-tier1.json` só corrige cenas do nativo;
+    `tiers.json` (Tier 2+, cenas, pontos do mapa, dias das coleções), `outings.json` (passeios, presentes e pedidos) e `story.json` (cenas de grupo e mensagens), importados
+    direto pelo `types.ts`, fora do `copy_campaign_data.py`, e `dialogue-tier*.json` (um por tier, juntados momento a momento: o `dialogue-tier1.json` só corrige cenas do nativo;
     nenhuma fala de vitória entrega carta, a assinatura só chega na 5ª vitória: `data.test.ts`; o `dialogue-tier4.json` traz
     também o `champion`, as cenas de campeão); `decks.json` gerado; `types.ts` com `TIERS`, `DUELISTS`, `duelistByKey`);
   - Tier 4 (change `tier4-finais`), o último: 4 comuns, o chefe Yami Marik e o **duelo final** (`isFinal`: o Yami Yugi,
@@ -149,9 +149,11 @@ pelo `.hexbg` do `styles.css`.
     duelista do anterior vencido, chefe incluso (`tierCleared`), e só se tiver duelistas; **o dia nunca abre tier**, a
     janela só decide o pacote-prêmio; `bossDefeatedOn` opcional no save; nos testes, `openTo` em `__testing__/tiers.ts`);
   - `state.ts` (o save), `rng.ts` (**todo sorteio sai da semente**: `generator(PURPOSE.x, seed, dia, …)`), `balance.ts`;
-  - `calendar.ts` (30 dias × manhã/tarde/noite; **só o duelo e o passeio gastam período**), laços (changes `lacos-ate-o-fim` e
-    `lacos-so-amizade`): **só amizade, sem romance**; 6 eventos por duelista do Tier 1, cada amigo com um problema que o
-    jogador ajuda a resolver (Tristan, a moto; Téa, o emprego; Joey, a casa; Bakura, o RPG; Yugi, a loja do vovô); o 5º
+  - `calendar.ts` (30 dias × manhã/tarde/noite; **só o duelo e o passeio gastam período**), laços (changes `lacos-ate-o-fim`,
+    `lacos-so-amizade` e `lacos-dos-rivais`): **só amizade, sem romance**; 6 eventos por duelista do Tier 1, cada amigo com um problema que o
+    jogador ajuda a resolver (Tristan, a moto; Téa, o emprego; Joey, a casa; Bakura, o RPG; Yugi, a loja do vovô); a Mai
+    e o Kaiba também têm laço, de 3 eventos com a carta no 3º (`bondEvents`/`bondGiftEvent` do duelista no `tiers.json`;
+    `eventCount`/`giftEvent` no `bond.ts`; a cena de campeão continua só dos amigos); o 5º
     espera o Tier 2 e o 6º o Tier 3 (`BALANCE.bondEventTier`), resposta no fim de todo evento (`pick`, gravada em
     `bondPicks`; `remember` toca no epílogo), a saudação de amigo depois do 3º e a carta do laço no 4º. O `bondRoutes` do
     save é legado (gravado `{}`, nunca lido) e o `withFriendsOnly` do `progress.ts` (marca `bondVersion: 2`) grava −1 na
@@ -161,11 +163,14 @@ pelo `.hexbg` do `styles.css`.
     `outings.ts` (change `tempo-e-passeios`: o "Sair com…" em 8 lugares com períodos, que gasta o período e pode terminar a
     campanha; presentes com DP, um por amigo por dia; gostos fixos (adora/tanto faz/não curte) e o caderninho dos Laços; 2
     pedidos por amigo, de passeio ou de item, travam um evento cada até serem cumpridos; pontos no `BALANCE`),
+    `story.ts` (change `cenas-e-mensagens`: a cena de grupo de cada tier, que o `MapEntry` do `App` toca uma vez ao abrir o
+    mapa, com a fala do amigo mais próximo; as mensagens do celular, 0 a 2 por manhã do dia 2 em diante, de quem tem laço
+    e 1 coração, respondidas com +10/+5 e que somem no dia seguinte),
     `rewards.ts` (`applyDuel`: DP com bônus, carta, assinatura, chefe, laço e o período), `packs.ts` (loja e sorteio 4+1),
-    `flow.ts` (conhecer, `pendingDuel`), `text.ts` (`{nome}` e `{m|f|n}`), `debug.ts` (`?campaign=last-evening|bond|boss|tier2|pegasus|tier3|kaiba|tier4|yamimarik|final|shop|passeio`
+    `flow.ts` (conhecer, `pendingDuel`), `text.ts` (`{nome}` e `{m|f|n}`), `debug.ts` (`?campaign=last-evening|bond|boss|tier2|pegasus|tier3|kaiba|tier4|yamimarik|final|shop|passeio|rivais|mensagens`
     em dev ou com `?debug=1`).
 - `src/screens/campaign/`: `MapScreen` (só as cabeças nos pontos, como no Tag Force Special; barra Deck/Coleção/Laços/Loja e o
-  menu do cabeçalho abre as Opções com o Status; + `CampaignHeader`, `Hearts`), `CollectionScreen` (totais e a grade da maleta),
+  menu do cabeçalho abre as Opções com o Status; o celular no cabeçalho abre o `PhoneSheet`; + `CampaignHeader`, `Hearts`), `CollectionScreen` (totais e a grade da maleta),
   `EncounterScreen` (cena do duelista: fundo e lugar; sem corações nem Conversar para quem não tem laço; com laço, a fileira
   Conversar / Sair com… / Dar presente, desfeita na tela larga; o passeio troca o fundo pelo do lugar e chama `onSpent`), `Dialogue` (o palco do
   nativo: `TopBar` com lugar e subtítulo, placa de corações, fundo desfocado com o filtro do período e o circuito,

@@ -8,15 +8,19 @@ import { Dp } from '../../ui/Dp';
 import { BondHearts } from '../../ui/BondHearts';
 import { GameIcon } from '../../ui/icons';
 import { Modal } from '../../ui/Modal';
+import { inbox } from '../../campaign/story';
+import type { Profile } from '../../story/profile';
+import { PhoneSheet } from './PhoneSheet';
 import { faceOf, mapImage, mapSettled, preloadMap } from './assets';
 import { SyncBadge } from '../sync/SyncBadge';
 import './campaign.css';
 
 /** Corações de um duelista (0 a 4, o atual pela fração), no desenho do nativo. */
-export const Hearts = ({ value, size = 14 }: { value: number; size?: number }) => <BondHearts value={value} size={size} />;
+export const Hearts = ({ value, size = 14, count }: { value: number; size?: number; count?: number }) => <BondHearts value={value} size={size} count={count} />;
 
 /** Cabeçalho da campanha: dia, período, DP, barra dos dias e o progresso do tier. */
-export function CampaignHeader({ s, onMenu, sync = false }: { s: CampaignState; onMenu?: () => void; sync?: boolean }) {
+export function CampaignHeader({ s, onMenu, onPhone, sync = false }: { s: CampaignState; onMenu?: () => void; onPhone?: () => void; sync?: boolean }) {
+  const unread = inbox(s).length;
   const tp = tierProgress(s);
   return (
     <div className="camphead hud">
@@ -36,6 +40,12 @@ export function CampaignHeader({ s, onMenu, sync = false }: { s: CampaignState; 
           {awaitsNextUpdate(s) && ' · o próximo tier chega numa atualização'}
         </small>
       </div>
+      {onPhone && (
+        // O celular (change cenas-e-mensagens): o número de mensagens do dia ainda sem resposta.
+        <button className="hud-btn iconbtn phonebtn" onClick={onPhone} aria-label={unread ? `Celular: ${unread} mensage${unread > 1 ? 'ns' : 'm'}` : 'Celular'}>
+          <GameIcon name="phone" size={22} />{unread > 0 && <span className="badge num">{unread}</span>}
+        </button>
+      )}
     </div>
   );
 }
@@ -46,12 +56,13 @@ export function CampaignHeader({ s, onMenu, sync = false }: { s: CampaignState; 
  * dourada do chefe). Tocar numa cabeça vai direto ao encontro. Embaixo, os atalhos (Deck, Coleção, Laços, Loja); o menu do
  * cabeçalho abre as Opções (Status da campanha, Voltar ao título).
  */
-export function MapScreen({ s, onMeet, onShop, onDecks, onCollection, onBonds, onStatus, onTitle }: {
-  s: CampaignState;
+export function MapScreen({ s, profile, onChange, onMeet, onShop, onDecks, onCollection, onBonds, onStatus, onTitle }: {
+  s: CampaignState; profile: Profile; onChange: (s: CampaignState) => void;
   onMeet: (duelist: string) => void; onShop: () => void; onDecks: () => void; onCollection: () => void; onBonds: () => void;
   onStatus: () => void; onTitle: () => void;
 }) {
   const [options, setOptions] = useState(false);
+  const [phone, setPhone] = useState(false);
   const period = PERIOD_KEYS[s.period];
   const people = placements(s);
   const [imgOk, setImgOk] = useState(mapSettled(period) !== false);
@@ -82,7 +93,7 @@ export function MapScreen({ s, onMeet, onShop, onDecks, onCollection, onBonds, o
 
   return (
     <div className={`app campmap p-${period}`}>
-      <CampaignHeader s={s} onMenu={() => setOptions(true)} sync />
+      <CampaignHeader s={s} onMenu={() => setOptions(true)} onPhone={() => setPhone(true)} sync />
       <div className="mapscroll" ref={scroller}>
         <div className={`mapcanvas${imgOk ? '' : ' noimg'}${shown === period ? '' : ' loading'}${instant ? ' instant' : ''}`}>
           {imgOk && <img className="mapimg" src={mapImage(period)} alt="" draggable={false} onError={() => setImgOk(false)} />}
@@ -103,6 +114,7 @@ export function MapScreen({ s, onMeet, onShop, onDecks, onCollection, onBonds, o
         <button className="hud-btn" onClick={onBonds}><GameIcon name="heart" size={20} /> Laços</button>
         <button className="hud-btn" onClick={onShop}><GameIcon name="shop" size={20} /> Loja</button>
       </nav>
+      {phone && <PhoneSheet s={s} profile={profile} onChange={onChange} onClose={() => setPhone(false)} />}
       {options && (
         <Modal title="Opções" onClose={() => setOptions(false)} className="mapoptions">
           <button className="hud-btn" onClick={() => { setOptions(false); onStatus(); }}><GameIcon name="status" size={20} /> Status da campanha</button>

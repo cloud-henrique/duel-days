@@ -44,7 +44,8 @@
     { "key": "keith", "name": "Bandit Keith", "isBoss": false, "scene": { "bg": "caverna-ilha", "place": "Caverna da ilha" },
       "signatureCard": { "id": 81480460, "comment": "Barrel Dragon" } },
     { "key": "mai", "name": "Mai Valentine", "isBoss": false, "scene": { "bg": "conves-navio", "place": "Convés do navio" },
-      "signatureCard": { "id": 12206212, "comment": "Harpie Lady Sisters" } },
+      "signatureCard": { "id": 12206212, "comment": "Harpie Lady Sisters" },
+      "bond": true, "bondGift": { "id": 90219263, "comment": "Elegant Egotist" }, "bondEvents": 3, "bondGiftEvent": 3 },
     { "key": "pegasus", "name": "Pegasus", "isBoss": true, "scene": { "bg": "castelo-pegasus", "place": "Castelo do Pegasus" },
       "signatureCard": { "id": 15259703, "comment": "Toon World" } }
    ]
@@ -62,7 +63,8 @@
     { "key": "strings", "name": "Strings", "isBoss": false, "scene": { "bg": "rua-neblina", "place": "Rua com neblina" },
       "signatureCard": { "id": 31709826, "comment": "Revival Jam" } },
     { "key": "kaiba", "name": "Kaiba", "isBoss": true, "scene": { "bg": "museu", "place": "Museu de Domino" },
-      "signatureCard": { "id": 89631139, "comment": "Blue-Eyes White Dragon" } }
+      "signatureCard": { "id": 89631139, "comment": "Blue-Eyes White Dragon" },
+      "bond": true, "bondGift": { "id": 98045062, "comment": "Enemy Controller" }, "bondEvents": 3, "bondGiftEvent": 3 }
    ]
   },
   {

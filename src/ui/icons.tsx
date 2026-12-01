@@ -14,7 +14,7 @@ import {
   ChatCircleDots, Check, CheckFat, Cloud, CloudArrowUp, CloudCheck, CloudSlash, CloudWarning, ClockCounterClockwise, Coins, Crown, DotsThreeCircle, Eye, Flag, GameController,
   GearSix, Gift, GraduationCap, Hamburger, Heart, IdentificationCard, List, Lock, MagnifyingGlass, MapPin, MapTrifold,
   Minus, MusicNotes, Package, Plus, Question, ShoppingCart, SpeakerHigh, SpeakerSlash, Spade, Sparkle, Stack, Storefront,
-  SkipForward, Sword, Trash, Footprints, Tree, Trophy, User, Warning, X, CaretDown, Shield, MagicWand, Mountains, Spiral, SquaresFour, Broom, ArrowUUpLeft, type IconProps,
+  SkipForward, Sword, Trash, Footprints, DeviceMobile, Tree, Trophy, User, Warning, X, CaretDown, Shield, MagicWand, Mountains, Spiral, SquaresFour, Broom, ArrowUUpLeft, type IconProps,
 } from '@phosphor-icons/react';
 import './icons.css';
 
@@ -35,7 +35,7 @@ export const GAME_ICONS = {
   campaign: MapTrifold, history: ClockCounterClockwise, calendar: CalendarBlank,
   boss: Crown, trophy: Trophy, lock: Lock, status: IdentificationCard, profile: User,
   settings: GearSix, soundOn: SpeakerHigh, soundOff: SpeakerSlash, music: MusicNotes, logo: Spade,
-  heart: Heart, talk: ChatCircleDots, outing: Footprints,
+  heart: Heart, talk: ChatCircleDots, outing: Footprints, phone: DeviceMobile,
   // Lugares do campo (zonas vazias e pilhas do duelo)
   monsterZone: Shield, spellZone: MagicWand, fieldZone: Mountains, banished: Spiral,
   // Lugares

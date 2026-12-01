@@ -82,6 +82,8 @@ export interface Stage {
 /** O alto da cena: a barra com o lugar e quem está nele, e os corações do laço numa placa embaixo. */
 export interface SceneTop {
   title: string; subtitle?: ReactNode; hearts?: number; onBack?: () => void;
+  /** Quantos corações o laço tem (6 nos amigos, 3 nos rivais). */
+  heartsCount?: number;
   /** A mudança de afinidade de agora (a conversa): um "+20" que salta ao lado dos corações e some, como o LP no duelo. */
   heartsDelta?: number;
 }
@@ -132,7 +134,7 @@ export function Dialogue({ scene, stage, chars, profile, top, onDone, children }
       {top?.hearts !== undefined && (
         // O "+20" fica fora da placa: a `.hud` corta (clip-path dos cantos) o que sai dela.
         <div className="scene-hearts-wrap">
-          <div className="scene-hearts hud"><BondHearts value={top.hearts} size={22} /></div>
+          <div className="scene-hearts hud"><BondHearts value={top.hearts} count={top.heartsCount} size={22} /></div>
           {!!top.heartsDelta && (
             <span className={`heartsdelta num ${top.heartsDelta > 0 ? 'up' : 'down'}`} aria-live="polite">
               {top.heartsDelta > 0 ? `+${top.heartsDelta}` : top.heartsDelta}

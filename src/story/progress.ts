@@ -1,5 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie';
 import { CAMPAIGN_VERSION, type CampaignState } from '../campaign/state';
+import { TIER_SCENE_TIERS } from '../campaign/story';
+import { isTierOpen } from '../campaign/tiers';
 
 /** Preferências do jogador (ajustes do título e do menu do duelo). */
 export interface Settings {
@@ -58,6 +60,15 @@ function withPicks(c: CampaignState): CampaignState {
   return { ...c, bondPicks: {}, bondPicksFrom: { ...c.bondEventsDone } };
 }
 
+/**
+ * Campanha de antes das cenas de grupo (change cenas-e-mensagens, sem `tierScenesSeen`): as cenas dos tiers que já
+ * abriram contam como vistas (sem a variante do amigo); a do próximo tier toca normalmente.
+ */
+export function withTierScenes(c: CampaignState): CampaignState {
+  if (c.tierScenesSeen) return c;
+  return { ...c, tierScenesSeen: TIER_SCENE_TIERS.filter((n) => isTierOpen(c, n)).map((tier) => ({ tier, closest: null })) };
+}
+
 /** O evento que tinha a escolha de rota e passou a ter resposta (change lacos-so-amizade). */
 const ROUTE_EVENT = 3;
 
@@ -83,7 +94,7 @@ export function withFriendsOnly(c: CampaignState): CampaignState {
 function campaignOf(raw: unknown): CampaignState | null {
   const c = raw as CampaignState | null | undefined;
   if (!c || typeof c.version !== 'number') return null;
-  if (c.version === CAMPAIGN_VERSION) return withFriendsOnly(withPicks(c));
+  if (c.version === CAMPAIGN_VERSION) return withTierScenes(withFriendsOnly(withPicks(c)));
   return c.version > CAMPAIGN_VERSION ? c : null;
 }
 

@@ -80,9 +80,12 @@ def main():
     tiers = [tier1]
     for t in extra_data['tiers']:
         for d in t['duelists']:
-            d['bond'] = False
+            # Laço fora do Tier 1 só para quem o tiers.json marca (change lacos-dos-rivais: a Mai e o Kaiba).
+            d['bond'] = d.get('bond', False)
             d['deck'] = deck_of(d['key'], decks, None)
             d['signatureCard']['id'] = canon(d['signatureCard']['id'])
+            if d.get('bondGift'):
+                d['bondGift']['id'] = canon(d['bondGift']['id'])
         tiers.append(t)
     camp['starterDeck']['main'] = swap(camp['starterDeck']['main'])
     # Speed Duel: o deck ativo inicial é o do nativo sem as cartas do starterCut (a coleção fica com as 40).

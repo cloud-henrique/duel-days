@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  activeRequest, canTalk, bondEvent, choosePick, conversationScene, eventTitle, hearts, markRequestSeen, pendingPick, pickOf, pickScene, playableEvent, talk, talkedToday, TOPIC_NAMES, TOPICS, type ConversationResult, type Topic,
+  activeRequest, canTalk, eventCount, bondEvent, choosePick, conversationScene, eventTitle, hearts, markRequestSeen, pendingPick, pickOf, pickScene, playableEvent, talk, talkedToday, TOPIC_NAMES, TOPICS, type ConversationResult, type Topic,
 } from '../../campaign/bond';
 import type { Scene } from '../../campaign/data/types';
 import { greetingScene, preDuelScene } from '../../campaign/encounter';
@@ -51,8 +51,10 @@ export function EncounterScreen({ s, duelist, chars, profile, afterDuel, firstMe
 }) {
   const [phase, setPhase] = useState<Phase>(afterDuel ? { k: 'after', scene: afterDuel } : { k: 'greet' });
   const [greeting] = useState(() => greetingScene(s, duelist, firstMeeting));
-  // A saudação foi a cena de um pedido novo: no fim dela, o pedido fica visto (some o "!").
+  // A saudação é a cena de um pedido novo: o pedido fica visto (some o "!") assim que ela começa. No fim da saudação o
+  // `Dialogue` mostra o menu sem chamar o `onDone`, então marcar no fim nunca acontecia.
   const [askedRequest] = useState(() => !afterDuel && greeting === activeRequest(s, duelist)?.ask);
+  useEffect(() => { if (askedRequest) onChange(markRequestSeen(s, duelist)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const data = duelistData(duelist);
   const name = data.name;
   const stage = { bg: sceneBg(data.scene.bg), period: PERIOD_KEYS[s.period], duelist };
@@ -64,6 +66,7 @@ export function EncounterScreen({ s, duelist, chars, profile, afterDuel, firstMe
     subtitle: `${name} · ${wins === 0 ? 'nenhuma vitória' : `${wins} vitória${wins > 1 ? 's' : ''}`}`,
     // Corações e conversa só para quem tem laço (os do Tier 1).
     hearts: data.bond ? hearts(s, duelist) : undefined,
+    heartsCount: eventCount(duelist),
     onBack: canLeave ? onLeave : undefined,
   };
 
@@ -131,10 +134,7 @@ export function EncounterScreen({ s, duelist, chars, profile, afterDuel, firstMe
   const common = { stage, chars, profile, top };
   switch (phase.k) {
     case 'greet':
-      return <Dialogue {...common} scene={greeting} onDone={() => {
-        if (askedRequest) onChange(markRequestSeen(s, duelist));
-        setPhase({ k: 'menu' });
-      }}>{menu}</Dialogue>;
+      return <Dialogue {...common} scene={greeting} onDone={() => setPhase({ k: 'menu' })}>{menu}</Dialogue>;
     case 'places':
       return (
         <Dialogue {...common} scene={NONE} onDone={() => {}}>

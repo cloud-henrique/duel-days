@@ -146,8 +146,8 @@ describe('pedidos (change tempo-e-passeios)', () => {
     expect(canGive(state, 'tristan')).toBe(true);
   });
 
-  it('todo amigo tem 2 pedidos, e o Yugi destrava o 3º e o 4º', () => {
-    for (const [k, f] of Object.entries(OUTINGS.friends)) expect(f.requests.length, k).toBe(2);
+  it('todo amigo tem 2 pedidos, os rivais 1, e o Yugi destrava o 3º e o 4º', () => {
+    for (const [k, f] of Object.entries(OUTINGS.friends)) expect(f.requests.length, k).toBe(['mai', 'kaiba'].includes(k) ? 1 : 2);
     expect(OUTINGS.friends.yugi.requests.map(r => r.event)).toEqual([3, 4]);
   });
 });

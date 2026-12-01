@@ -1,5 +1,5 @@
 import { BALANCE } from '../../campaign/balance';
-import { activeRequest, eventsDone, eventTitle, hearts, needsAttention, storyDuelists } from '../../campaign/bond';
+import { activeRequest, eventCount, eventsDone, eventTitle, hearts, needsAttention, storyDuelists } from '../../campaign/bond';
 import { notebook, TASTE_NAMES, type NotebookEntry } from '../../campaign/outings';
 import type { CampaignState } from '../../campaign/state';
 import { GameIcon } from '../../ui/icons';
@@ -16,7 +16,7 @@ export function BondsScreen({ s, onReview, onBack }: { s: CampaignState; onRevie
   return (
     <div className="app deckb hexbg bonds">
       <TopBar title="Laços" onBack={onBack}
-        subtitle={met.length ? `${met.length} de ${storyDuelists().length} amigos conhecidos` : 'Amizades'} />
+        subtitle={met.length ? `${met.length} de ${storyDuelists().length} laços conhecidos` : 'Amizades'} />
       {met.length === 0 && <p className="stats empty">Encontre os duelistas pela cidade para começar um laço.</p>}
       <div className="bondlist">
         {met.map((d) => {
@@ -27,11 +27,11 @@ export function BondsScreen({ s, onReview, onBack }: { s: CampaignState; onRevie
             <section key={d.key} className="bondcard hud">
               <header>
                 <img src={faceOf(d.key)} alt="" />
-                <span><b>{d.name}</b><Hearts value={hearts(s, d.key)} size={16} /></span>
+                <span><b>{d.name}</b><Hearts value={hearts(s, d.key)} count={eventCount(d.key)} size={16} /></span>
                 {needsAttention(s, d.key) && <b className="bondalert">!</b>}
               </header>
               <ol>
-                {Array.from({ length: BALANCE.bondEvents }, (_, i) => i + 1).map((n) => (
+                {Array.from({ length: eventCount(d.key) }, (_, i) => i + 1).map((n) => (
                   <li key={n} className={n <= done ? 'done' : ''}>
                     <span>{n <= done ? eventTitle(d.key, n) : '???'}</span>
                     {n <= done && <button className="hud-btn" onClick={() => onReview(d.key, n)}>Rever</button>}

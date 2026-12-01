@@ -11,9 +11,7 @@ export const TOPICS: readonly Topic[] = ['duels', 'school', 'hobbies', 'rumors']
 export const TOPIC_NAMES: Record<Topic, string> = { duels: 'Duelos', school: 'Escola', hobbies: 'Hobbies', rumors: 'Boatos' };
 const RISKY: readonly Topic[] = ['duels', 'school', 'hobbies'];
 
-const MAX = BALANCE.pointsPerHeart * BALANCE.bondEvents;
-
-/** Duelista com história: os com laço e carta do laço (os 5 do Tier 1). Os dos tiers seguintes não têm. */
+/** Duelista com história: os com laço e carta do laço (os 5 do Tier 1, a Mai e o Kaiba: change lacos-dos-rivais). */
 export const hasStory = (d: DuelistData | undefined) => !!d?.bond && !!d.bondGift;
 export const storyDuelists = () => DUELISTS.filter(hasStory);
 const find = duelistByKey;
@@ -21,15 +19,20 @@ const find = duelistByKey;
 export const affinityOf = (s: CampaignState, key: string) => s.affinity[key] ?? 0;
 export const eventsDone = (s: CampaignState, key: string) => s.bondEventsDone[key] ?? 0;
 export const hearts = (s: CampaignState, key: string) => affinityOf(s, key) / BALANCE.pointsPerHeart;
+/** Quantos eventos tem o laço do duelista (os amigos 6, os rivais 3) e em qual sai a carta do laço. */
+export const eventCount = (key: string) => find(key)?.bondEvents ?? BALANCE.bondEvents;
+export const giftEvent = (key: string) => find(key)?.bondGiftEvent ?? BALANCE.bondGiftEvent;
+/** Os amigos do Tier 1 (o laço de 6 eventos): os únicos com cena de campeão e na ordem do conteúdo primeiro. */
+export const isFriend = (d: DuelistData | undefined) => hasStory(d) && (d!.bondEvents ?? BALANCE.bondEvents) === BALANCE.bondEvents;
 
-/** O número (1–6) do evento aberto, ou null. */
+/** O número do evento aberto, ou null. */
 export function openBondEvent(s: CampaignState, key: string): number | null {
   if (!hasStory(find(key))) return null;
   const done = eventsDone(s, key);
-  if (done >= BALANCE.bondEvents) return null;
+  if (done >= eventCount(key)) return null;
   if (affinityOf(s, key) < (done + 1) * BALANCE.pointsPerHeart) return null;
-  // O 5º e o 6º seguem a história do Reino dos Duelistas e da Batalha da Cidade: esperam o tier abrir.
-  const tier = BALANCE.bondEventTier[done + 1];
+  // O 5º e o 6º dos amigos seguem a história do Reino dos Duelistas e da Batalha da Cidade: esperam o tier abrir.
+  const tier = eventCount(key) === BALANCE.bondEvents ? BALANCE.bondEventTier[done + 1] : undefined;
   if (tier && !isTierOpen(s, tier)) return null;
   if (done === 0 && (s.victories[key] ?? 0) === 0) return null;
   // Evento com pedido (change tempo-e-passeios): só abre com o pedido cumprido.
@@ -92,7 +95,7 @@ export function fulfillRequest(s: CampaignState, key: string, n: number) {
 /** Soma afinidade com teto (fim do coração do próximo evento) e piso (começo do coração atual). Muda `s`. */
 export function addAffinity(s: CampaignState, key: string, points: number): { before: number; after: number } {
   const before = affinityOf(s, key);
-  const cap = Math.min((eventsDone(s, key) + 1) * BALANCE.pointsPerHeart, MAX);
+  const cap = Math.min((eventsDone(s, key) + 1) * BALANCE.pointsPerHeart, BALANCE.pointsPerHeart * eventCount(key));
   const floor = Math.min(Math.floor(before / BALANCE.pointsPerHeart) * BALANCE.pointsPerHeart, cap);
   const after = Math.max(floor, Math.min(cap, before + points));
   s.affinity[key] = after;
@@ -183,15 +186,21 @@ export function eventReview(s: CampaignState, key: string, n: number): Scene | n
 
 // --- Epílogo ---
 
-/** A cena de campeão (change tier4-finais): a do amigo do epílogo (mesmo critério) ou a genérica, sem nenhum evento vencido. */
-export const championScene = (s: CampaignState): string => epilogueDuelist(s)?.key ?? 'generic';
+/**
+ * A cena de campeão (change tier4-finais): a do amigo do Tier 1 de laço mais forte (o critério do epílogo, só entre os
+ * amigos: os rivais não têm cena de campeão, change lacos-dos-rivais) ou a genérica, sem nenhum evento vencido.
+ */
+export const championScene = (s: CampaignState): string => epilogueDuelist(s, true)?.key ?? 'generic';
 /** As falas da cena de campeão gravada (a genérica, se faltar a do amigo). */
 export const championLines = (scene: string): Scene => DIALOGUE.champion?.[scene] ?? DIALOGUE.champion?.generic ?? [];
 
-/** Quem tem mais eventos vencidos; no empate, mais afinidade; depois, a ordem do conteúdo. Ninguém com 0 eventos. */
-export function epilogueDuelist(s: CampaignState): DuelistData | null {
+/**
+ * Quem tem mais eventos vencidos; no empate, mais afinidade; depois, a ordem do conteúdo (os amigos antes dos rivais).
+ * Ninguém com 0 eventos. `friendsOnly`: só os amigos do Tier 1.
+ */
+export function epilogueDuelist(s: CampaignState, friendsOnly = false): DuelistData | null {
   let best: { d: DuelistData; ev: number; af: number } | null = null;
-  for (const d of storyDuelists()) {
+  for (const d of storyDuelists().filter((d) => !friendsOnly || isFriend(d))) {
     const ev = eventsDone(s, d.key), af = affinityOf(s, d.key);
     if (ev <= 0) continue;
     if (!best || ev > best.ev || (ev === best.ev && af > best.af)) best = { d, ev, af };

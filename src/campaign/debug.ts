@@ -22,6 +22,10 @@
  * - `passeio` (change tempo-e-passeios): dia 8, Tier 2 aberto (os amigos do Tier 1 ficam no mapa em todo período),
  *   2000 DP; o Tristan com o 1º evento respondido (o pedido do manual valendo, ainda não visto) e a Téa com o 3º
  *   respondido (o pedido do vovô valendo, já visto).
+ * - `rivais` (change lacos-dos-rivais): dia 23, Tier 4 aberto; a Mai com o 1º evento aberto e o Kaiba com o 1º
+ *   respondido (o pedido do Mokuba valendo, ainda não visto).
+ * - `mensagens` (change cenas-e-mensagens): dia 9 de manhã, Tier 2 aberto e a cena dele ainda não vista; 2 corações
+ *   com o Joey e 1 com a Téa, e as duas mensagens deles na caixa do dia.
  * - `legacy-v1`: grava a campanha como versão 1 (a de antes do Speed Duel) e o app recarrega: o `migrate` a descarta.
  */
 import { TIERS } from './data/types';
@@ -37,6 +41,9 @@ export function debugPreset(name: string, s0: CampaignState | null, poolIds: rea
       if (!s.defeatedBosses.includes(t.number)) s.defeatedBosses.push(t.number);
       s.bossDefeatedOn = { ...s.bossDefeatedOn, [t.number]: s.bossDefeatedOn?.[t.number] ?? s.day };
     }
+    // As cenas de grupo dos tiers abertos pelo atalho contam como vistas (change cenas-e-mensagens): o mapa abre direto.
+    const seen = new Set((s.tierScenesSeen ?? []).map((x) => x.tier));
+    for (let tier = 2; tier <= n; tier++) if (!seen.has(tier)) s.tierScenesSeen = [...(s.tierScenesSeen ?? []), { tier, closest: null }];
   };
   switch (name) {
     case 'last-evening':
@@ -135,6 +142,27 @@ export function debugPreset(name: string, s0: CampaignState | null, poolIds: rea
       s.bondPicksFrom = { ...s.bondPicksFrom, tristan: 0, tea: 0 };
       s.requestsDone = { ...s.requestsDone, tea: [2] };
       s.requestsSeen = { ...s.requestsSeen, tea: [2, 4] };
+      return s;
+    case 'rivais':
+      Object.assign(s, { day: 23, period: 0, dp: 2000, concluded: false });
+      openThrough(4);
+      s.met = [...new Set([...s.met, 'tristan', 'tea', 'joey', 'bakura', 'yugi', 'mai', 'kaiba'])];
+      Object.assign(s.affinity, { mai: 100, kaiba: 200 });
+      Object.assign(s.bondEventsDone, { kaiba: 1 });
+      s.bondPicks = { ...s.bondPicks, kaiba: { 1: 0 } };
+      s.bondPicksFrom = { ...s.bondPicksFrom, mai: 0, kaiba: 0 };
+      return s;
+    case 'mensagens':
+      Object.assign(s, { day: 9, period: 0, dp: 1500, concluded: false });
+      openThrough(2);
+      s.met = [...new Set([...s.met, 'tristan', 'tea', 'joey', 'bakura', 'yugi'])];
+      Object.assign(s.affinity, { joey: 200, tea: 100 });
+      Object.assign(s.bondEventsDone, { joey: 1 });
+      s.bondPicks = { ...s.bondPicks, joey: { 1: 0 } };
+      s.bondPicksFrom = { ...s.bondPicksFrom, joey: 0, tea: 0 };
+      s.tierScenesSeen = (s.tierScenesSeen ?? []).filter((t) => t.tier !== 2);
+      s.messagesRead = (s.messagesRead ?? []).filter((id) => id !== 'joey-1' && id !== 'tea-1');
+      s.inbox = { day: 9, ids: ['joey-1', 'tea-1'] };
       return s;
     case 'legacy-v1':
       return { ...s, version: 1 } as unknown as CampaignState;

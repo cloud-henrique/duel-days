@@ -8,7 +8,7 @@
 // Uso: npx tsx proto/story-smoke.ts [campanhas=200]
 import { BALANCE } from '../src/campaign/balance';
 import {
-  canTalk, championLines, championScene, choosePick, conversationScene, epilogue, eventsDone, hasStory, pendingPick, pickScene, playableEvent, talk, TOPICS,
+  canTalk, championLines, championScene, choosePick, conversationScene, epilogue, eventCount, eventsDone, hasStory, pendingPick, storyDuelists, pickScene, playableEvent, talk, TOPICS,
 } from '../src/campaign/bond';
 import type { Scene } from '../src/campaign/data/types';
 import { greetingScene, preDuelScene } from '../src/campaign/encounter';
@@ -22,6 +22,8 @@ import { DIALOGUE, OUTINGS, TIERS } from '../src/campaign/data/types';
 import { currentTier, tierCleared, tierOf, tierOpenDay } from '../src/campaign/tiers';
 import { activeRequest, markRequestSeen, requestUnseen } from '../src/campaign/bond';
 import { canGive, canGoOut, giftOptions, giveGift, goOut, openPlaces, outingRequestAt } from '../src/campaign/outings';
+import { answerMessage, closestFriend, deliverMessages, inbox, markTierSceneSeen, pendingTierScene, tierSceneLines, TIER_SCENE_TIERS } from '../src/campaign/story';
+import { isTierOpen } from '../src/campaign/tiers';
 import { fillText } from '../src/campaign/text';
 
 const N = Number(process.argv[2] ?? 200);
@@ -38,6 +40,10 @@ const dpAtEnd: Record<number, number[]> = {};
 const bossByTier: Record<number, number> = {};
 const metLater = new Set<string>();
 const champions: Record<string, number> = {};
+const arcDone: Record<string, number> = {};
+/** Cenas de grupo tocadas por tier e mensagens respondidas (change cenas-e-mensagens). */
+const tierScenes: Record<number, number> = {};
+let answered = 0;
 const fail = (msg: string) => { throw new Error(msg); };
 const check = (scene: Scene, where: string) => {
   if (!scene.length) fail(`cena vazia: ${where}`);
@@ -60,6 +66,21 @@ for (let n = 0; n < N; n++) {
   let guard = 0;
   while (!s.concluded) {
     if (++guard > 200) fail(`campanha ${n} não terminou`);
+    // Abrir o mapa (change cenas-e-mensagens): a caixa do dia e a cena de grupo de um tier que acabou de abrir.
+    s = deliverMessages(s);
+    for (let t = pendingTierScene(s); t !== null; t = pendingTierScene(s)) {
+      check(tierSceneLines(t, closestFriend(s), s.met), `cena do tier ${t}`);
+      s = markTierSceneSeen(s, t);
+      tierScenes[t] = (tierScenes[t] ?? 0) + 1;
+    }
+    for (const m of inbox(s)) {
+      if (s.messagesRead?.includes(m.message.id)) fail(`mensagem repetida: ${m.message.id}`);
+      if (g() < 0.7) {
+        const r = answerMessage(s, m.message.id, g() < 0.6 ? 0 : 1);
+        if (!r.then) fail(`mensagem sem volta: ${m.message.id}`);
+        s = r.state; answered++;
+      }
+    }
     const here = present(s);
     for (const d of here) metLater.add(d.key);
     // Nenhum tier abre sem o anterior vencido inteiro (comuns e chefe), e ninguém de tier fechado aparece no mapa.
@@ -127,7 +148,7 @@ for (let n = 0; n < N; n++) {
     const withEvent = here.find((d) => playableEvent(s, d.key) !== null);
     const missingHere = here.filter((d) => tierOf(d.key) === cur && !(s.victories[d.key] ?? 0));
     const focus = cur.number >= LAST ? 0.3 : drive;
-    const friends = here.filter((d) => hasStory(d) && eventsDone(s, d.key) < BALANCE.bondEvents);
+    const friends = here.filter((d) => hasStory(d) && eventsDone(s, d.key) < eventCount(d.key));
     const foe = withEvent ?? (missingHere.length && g() < focus ? missingHere[0]
       : friends.length && g() < 0.5 ? friends[randInt(g, friends.length)] : here[randInt(g, here.length)]);
     const kind = withEvent ? 'bondEvent' : 'regular';
@@ -159,15 +180,23 @@ for (let n = 0; n < N; n++) {
     if (day === null) o.nunca++; else if (day <= TIERS[t.number - 2].lastDay) o.naJanela++; else o.depois++;
   }
   finalTier[currentTier(s).number] = (finalTier[currentTier(s).number] ?? 0) + 1;
+  for (const t of TIER_SCENE_TIERS) {
+    const times = (s.tierScenesSeen ?? []).filter((x) => x.tier === t).length;
+    // O tier que abre no último duelo (noite do dia 30) não tem mapa depois: a cena não toca.
+    const expected = isTierOpen(s, t) && tierOpenDay(s, t) !== BALANCE.days ? 1 : 0;
+    if (times > 1 || (times !== expected && !(times === 1 && isTierOpen(s, t)))) fail(`campanha ${n}: cena do tier ${t} tocou ${times} vez(es)`);
+  }
+  for (const d of storyDuelists()) if (eventsDone(s, d.key) >= eventCount(d.key)) arcDone[d.key] = (arcDone[d.key] ?? 0) + 1;
   const ep = epilogue(s);
   if (ep) { check(ep.scene, `epílogo ${ep.duelist.key}`); epilogues++; seen.add(`${ep.duelist.key}:epilogo`); if (ep.scene.length > (DIALOGUE.duelists[ep.duelist.key].epilogue?.length ?? 0)) withMemories++; }
 }
 
-const keys = ['tristan', 'tea', 'joey', 'bakura', 'yugi'];
+// Todo duelista com laço (change lacos-dos-rivais: a Mai e o Kaiba também), cada um com o seu número de eventos.
+const keys = storyDuelists().map((d) => d.key);
 const missing: string[] = [];
 for (const k of keys) {
-  for (let e = 1; e <= BALANCE.bondEvents; e++) if (!seen.has(`${k}:evento:${e}`)) missing.push(`${k} evento ${e}`);
-  for (let e = 1; e <= BALANCE.bondEvents; e++) if (!seen.has(`${k}:resposta:${e}`)) missing.push(`${k} resposta ${e}`);
+  for (let e = 1; e <= eventCount(k); e++) if (!seen.has(`${k}:evento:${e}`)) missing.push(`${k} evento ${e}`);
+  for (let e = 1; e <= eventCount(k); e++) if (!seen.has(`${k}:resposta:${e}`)) missing.push(`${k} resposta ${e}`);
   for (const r of OUTINGS.friends[k].requests) if (!seen.has(`${k}:pedido:${r.event}`)) missing.push(`${k} pedido ${r.event}`);
 }
 console.log(`${ended}/${N} campanhas até o dia 30 | ${scenes} cenas | chefe vencido em ${bossWins} | epílogos ${epilogues} (com lembrança: ${withMemories})`);
@@ -188,6 +217,8 @@ const avg = (xs: number[] = []) => (xs.length ? Math.round(xs.reduce((a, b) => a
 console.log('DP médio na noite do último dia de cada tier:', Object.fromEntries(TIERS.map((t) => [`T${t.number} (dia ${t.lastDay})`, avg(dpAtEnd[t.number])])));
 const absent = LATER.flatMap((t) => t.duelists.map((d) => d.key)).filter((k) => !metLater.has(k));
 if (absent.length) { console.log('dos tiers novos, nunca apareceram:', absent.join(', ')); process.exitCode = 1; }
+console.log('laços completos por duelista:', arcDone);
+console.log('cenas de grupo tocadas por tier:', tierScenes, `| mensagens respondidas: ${(answered / N).toFixed(1)} por campanha`);
 console.log(`passeios ${outings} | presentes ${gifts} | pedidos cumpridos ${requestsDone} (espera média ${avg(requestWait)} dia(s), máxima ${requestWait.length ? Math.max(...requestWait) : '-'})`);
 console.log(`eventos, respostas e pedidos alcançados: ${seen.size}`, missing.length ? `| faltam: ${missing.join(', ')}` : '| todos');
 if (missing.length) process.exitCode = 1;

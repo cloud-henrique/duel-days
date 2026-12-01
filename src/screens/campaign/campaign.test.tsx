@@ -15,6 +15,7 @@ import { StatusScreen } from './StatusScreen';
 import { CampaignEnd } from './CampaignEnd';
 import { TIERS } from '../../campaign/data/types';
 import { EncounterScreen } from './EncounterScreen';
+import { MapEntry } from '../../App';
 import { BondsScreen } from './BondsScreen';
 import { Dialogue, Sprite, StageMemory } from './Dialogue';
 import type { CharInfo } from './chars';
@@ -180,7 +181,8 @@ describe('CollectionScreen', () => {
 
 describe('MapScreen', () => {
   const noop = () => {};
-  const props = { onShop: noop, onDecks: noop, onCollection: noop, onBonds: noop, onStatus: noop, onTitle: noop };
+  const props = { onShop: noop, onDecks: noop, onCollection: noop, onBonds: noop, onStatus: noop, onTitle: noop,
+    profile: { name: 'Ana', avatar: 'x', address: 'she' as const }, onChange: noop };
 
   it('só as cabeças, sem nome de lugar; tocar numa cabeça vai direto ao encontro', () => {
     const s = newCampaign(5);
@@ -304,6 +306,88 @@ describe('BondsScreen: caderninho e pedido (change tempo-e-passeios)', () => {
     expect(bakura.getByText('Milk-shake').closest('li')?.textContent).toContain('Tanto faz');
     expect(bakura.queryByText('Parque')).toBeNull();
     expect(within(card('Tristan')).getByText(/manual da moto/)).toBeTruthy();
+  });
+});
+
+describe('rivais com laço (change lacos-dos-rivais)', () => {
+  const profile = { name: 'Ana', avatar: 'x', address: 'she' as const };
+  it('a Mai: 3 corações no encontro, menu completo, e o cartão nos Laços com 3 eventos', () => {
+    const open = openTo(4);
+    const s = { ...newCampaign(5), ...open, day: 23, met: ['mai'], affinity: { mai: 100 } };
+    render(<EncounterScreen s={s} duelist='mai' chars={{}} profile={profile} onChange={vi.fn()} onDuel={vi.fn()}
+      onLeave={vi.fn()} onSpent={vi.fn()} />);
+    expect(screen.getByRole('img', { name: /1 de 3 corações/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Pular/ }));
+    expect(screen.getByRole('button', { name: /Sair com/ })).toBeTruthy();
+    cleanup();
+    render(<BondsScreen s={s} onBack={vi.fn()} onReview={vi.fn()} />);
+    const card = within(screen.getByText('Mai Valentine').closest('section')!);
+    expect(card.getByRole('img', { name: /de 3 corações/ })).toBeTruthy();
+    expect(card.getAllByRole('listitem').filter(li => /^\d\./.test(li.textContent ?? '') || li.textContent?.includes('???'))).toHaveLength(3);
+  });
+});
+
+describe('pedido novo no encontro', () => {
+  it('a cena do pedido toca na saudação e o pedido fica visto (o "!" some)', () => {
+    const open = openTo(2);
+    const s = { ...newCampaign(5), ...open, day: 8, affinity: { tristan: 200 }, bondEventsDone: { tristan: 1 },
+      bondPicks: { tristan: { 1: 0 } }, victories: { ...open.victories, tristan: 2 } };
+    const onChange = vi.fn();
+    render(<EncounterScreen s={s} duelist='tristan' chars={{}} profile={{ name: 'Ana', avatar: 'x', address: 'she' }}
+      onChange={onChange} onDuel={vi.fn()} onLeave={vi.fn()} onSpent={vi.fn()} />);
+    expect(screen.getByText(/manual/)).toBeTruthy();
+    expect((onChange.mock.calls[0][0] as CampaignState).requestsSeen?.tristan).toEqual([2]);
+  });
+});
+
+describe('cenas de grupo e celular (change cenas-e-mensagens)', () => {
+  const noop = () => {};
+  const profile = { name: 'Ana', avatar: 'x', address: 'she' as const };
+  const tier2 = (extra: Partial<CampaignState> = {}) => {
+    const open = openTo(2);
+    return { ...newCampaign(5), ...open, day: 9, met: ['tristan', 'tea', 'joey', 'bakura', 'yugi'], tierScenesSeen: [], ...extra };
+  };
+
+  it('a entrada do mapa toca a cena do Tier 2 uma vez e marca como vista', () => {
+    const onChange = vi.fn(), onScene = vi.fn();
+    const { rerender } = render(<MapEntry s={tier2()} onChange={onChange} onScene={onScene}><p>mapa</p></MapEntry>);
+    expect(onScene).toHaveBeenCalledWith(2, null);
+    const saved = onChange.mock.calls.at(-1)![0] as CampaignState;
+    expect(saved.tierScenesSeen).toEqual([{ tier: 2, closest: null }]);
+    rerender(<MapEntry s={saved} onChange={onChange} onScene={onScene}><p>mapa</p></MapEntry>);
+    expect(screen.getByText('mapa')).toBeTruthy();
+    expect(onScene).toHaveBeenCalledTimes(1);
+  });
+
+  it('o celular: o número no cabeçalho, responder grava e baixa o número', () => {
+    const s = tier2({ tierScenesSeen: [{ tier: 2, closest: null }], affinity: { joey: 150 }, bondEventsDone: { joey: 1 },
+      inbox: { day: 9, ids: ['joey-1', 'tea-1'] } });
+    const onChange = vi.fn();
+    const { rerender } = render(<MapScreen s={s} profile={profile} onChange={onChange} onMeet={vi.fn()} onShop={noop} onDecks={noop}
+      onCollection={noop} onBonds={noop} onStatus={noop} onTitle={noop} />);
+    fireEvent.click(screen.getByRole('button', { name: /Celular: 2 mensagens/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Bora! Hoje eu levo as fichas/ }));
+    const saved = onChange.mock.calls[0][0] as CampaignState;
+    expect(saved.messagesRead).toEqual(['joey-1']);
+    expect(saved.affinity.joey).toBe(160);
+    rerender(<MapScreen s={saved} profile={profile} onChange={onChange} onMeet={vi.fn()} onShop={noop} onDecks={noop}
+      onCollection={noop} onBonds={noop} onStatus={noop} onTitle={noop} />);
+    expect(screen.getByRole('button', { name: /Celular: 1 mensagem$/ })).toBeTruthy();
+    expect(screen.getByText(/Você é demais! Te espero lá/)).toBeTruthy();
+  });
+
+  it('sem mensagens, o celular avisa', () => {
+    render(<MapScreen s={tier2({ tierScenesSeen: [{ tier: 2, closest: null }] })} profile={profile} onChange={noop} onMeet={vi.fn()}
+      onShop={noop} onDecks={noop} onCollection={noop} onBonds={noop} onStatus={noop} onTitle={noop} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Celular$/ }));
+    expect(screen.getByText('Nenhuma mensagem hoje.')).toBeTruthy();
+  });
+
+  it('o Status revê as cenas já vistas', () => {
+    const onTierScene = vi.fn();
+    render(<StatusScreen s={tier2({ tierScenesSeen: [{ tier: 2, closest: 'joey' }] })} onBack={noop} onRestart={noop} onTierScene={onTierScene} />);
+    fireEvent.click(screen.getByRole('button', { name: /Rever: Reino dos Duelistas/ }));
+    expect(onTierScene).toHaveBeenCalledWith(2);
   });
 });
 
@@ -555,6 +639,8 @@ describe('duelo final e campeão (change tier4-finais)', () => {
     render(
       <MapScreen
         s={finalOpen()}
+        profile={{ name: 'Ana', avatar: 'x', address: 'she' }}
+        onChange={noop}
         onMeet={vi.fn()}
         onShop={noop}
         onDecks={noop}

@@ -4411,6 +4411,376 @@
      "expression": "happy",
      "text": "Hm. Talvez eu tenha subestimado você. Mas as Irmãs de Lady Harpia ainda vão te dar trabalho."
     }
+   ],
+   "bondEvents": [
+    {
+     "title": "Sozinha no convés",
+     "before": [
+      {
+       "speaker": "mai",
+       "expression": "neutral",
+       "text": "Ah, {nome}. Veio admirar a vista do convés? Ou veio atrás de companhia?"
+      },
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Aqui todo mundo anda em bando. Eu não. Amigo, num torneio, é só alguém pra te puxar pra baixo."
+      },
+      {
+       "speaker": "player",
+       "expression": "neutral",
+       "text": "Então duela comigo. Sozinha contra mim."
+      },
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Com prazer. Vou te mostrar por que eu não preciso de ninguém."
+      }
+     ],
+     "after": [
+      {
+       "speaker": "mai",
+       "expression": "surprised",
+       "text": "Você venceu... de novo."
+      },
+      {
+       "speaker": "mai",
+       "expression": "neutral",
+       "text": "Os seus amigos nem estavam aqui torcendo. Como você joga tão tranquil{o|a|e}?"
+      },
+      {
+       "speaker": "player",
+       "expression": "happy",
+       "text": "Porque eles estão comigo do mesmo jeito. Mesmo de longe."
+      }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "E, se quiser, eu torço por você também, Mai.",
+        "tone": "good",
+        "then": [
+         {
+          "speaker": "mai",
+          "expression": "surprised",
+          "text": "Por mim? Hm. Ninguém nunca ofereceu isso."
+         }
+        ],
+        "remember": [
+         {
+          "speaker": "mai",
+          "expression": "happy",
+          "text": "Lembra quando você disse que torceria por mim, lá no convés? Eu achei que era conversa. Não era."
+         }
+        ]
+       },
+       {
+        "label": "Cada um joga do seu jeito.",
+        "tone": "neutral",
+        "then": [
+         {
+          "speaker": "mai",
+          "expression": "neutral",
+          "text": "Pelo menos você entende isso. Já é mais do que a maioria."
+         }
+        ]
+       },
+       {
+        "label": "Sozinha você não vai longe, Mai.",
+        "tone": "bad",
+        "then": [
+         {
+          "speaker": "mai",
+          "expression": "angry",
+          "text": "Eu cheguei até aqui sozinha, {nome}. Não preciso de sermão."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "title": "O perfume das cartas",
+     "before": [
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Pronta pra mais uma lição, {nome}? Eu já sei a carta que vou comprar."
+      },
+      {
+       "speaker": "player",
+       "expression": "surprised",
+       "text": "Já sabe? Como assim?"
+      },
+      {
+       "speaker": "mai",
+       "expression": "neutral",
+       "text": "Segredo de duelista. Vamos logo."
+      }
+     ],
+     "after": [
+      {
+       "speaker": "player",
+       "expression": "neutral",
+       "text": "Mai, cada carta do seu deck tem um perfume diferente, não tem? É assim que você sabe."
+      },
+      {
+       "speaker": "mai",
+       "expression": "surprised",
+       "text": "Você... percebeu."
+      },
+      {
+       "speaker": "mai",
+       "expression": "sad",
+       "text": "Vai contar pra todo mundo? Vão dizer que a Mai Valentine é uma trapaceira."
+      }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "Não vou contar. Mas eu sei que você vence sem isso.",
+        "tone": "good",
+        "then": [
+         {
+          "speaker": "mai",
+          "expression": "surprised",
+          "text": "Sem o perfume? Eu nunca tentei."
+         },
+         {
+          "speaker": "mai",
+          "expression": "neutral",
+          "text": "...Talvez esteja na hora."
+         }
+        ],
+        "remember": [
+         {
+          "speaker": "mai",
+          "expression": "happy",
+          "text": "Você guardou o segredo do perfume e ainda disse que eu venceria sem ele. Eu venci, sabia?"
+         }
+        ]
+       },
+       {
+        "label": "O segredo é seu. Eu só queria entender.",
+        "tone": "neutral",
+        "then": [
+         {
+          "speaker": "mai",
+          "expression": "neutral",
+          "text": "Pelo menos você é honest{o|a|e}. Obrigada por não fazer escândalo."
+         }
+        ]
+       },
+       {
+        "label": "É trapaça, Mai. Simples assim.",
+        "tone": "bad",
+        "then": [
+         {
+          "speaker": "mai",
+          "expression": "angry",
+          "text": "Fácil falar, quando ninguém nunca duvidou de você."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "title": "Um deck sem truque",
+     "before": [
+      {
+       "speaker": "mai",
+       "expression": "neutral",
+       "text": "Deck novo, capas novas, nada de perfume. Estou mais nervosa que no meu primeiro torneio."
+      },
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Duela comigo, {nome}. Se eu perder, pelo menos perco de verdade."
+      }
+     ],
+     "after": [
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Foi o duelo mais honesto que eu já joguei. E o mais divertido."
+      },
+      {
+       "speaker": "mai",
+       "expression": "neutral",
+       "text": "Fica com o meu Egotista Elegante. Ele me lembra de quando eu achava que bastava ser bonita e esperta."
+      },
+      {
+       "speaker": "player",
+       "expression": "surprised",
+       "text": "Tem certeza, Mai?"
+      },
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Tenho. Agora eu sei que é bom ter alguém do lado. Mesmo que eu nunca vá admitir isso na frente dos outros."
+      }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "Do seu lado, sempre que você deixar.",
+        "tone": "good",
+        "then": [
+         {
+          "speaker": "mai",
+          "expression": "happy",
+          "text": "Cuidado, {nome}. Desse jeito eu me acostumo."
+         }
+        ]
+       },
+       {
+        "label": "Valeu, Mai. Vou usar bem.",
+        "tone": "neutral",
+        "then": [
+         {
+          "speaker": "mai",
+          "expression": "neutral",
+          "text": "Acho bom. Ele tem estilo, igual à dona."
+         }
+        ]
+       },
+       {
+        "label": "Admite logo que a gente é amigo.",
+        "tone": "bad",
+        "then": [
+         {
+          "speaker": "mai",
+          "expression": "angry",
+          "text": "Não força, {nome}. Eu disse que nunca vou admitir."
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "conversation": {
+    "duels": {
+     "liked": [
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Duelo é a única coisa em que eu confio. As cartas não mentem... quase nunca."
+      }
+     ],
+     "disliked": [
+      {
+       "speaker": "mai",
+       "expression": "angry",
+       "text": "Duelos de novo? Eu passo o dia inteiro duelando. Fala de outra coisa."
+      }
+     ]
+    },
+    "school": {
+     "liked": [
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Escola? Eu larguei cedo. Aprendi mais nos navios-cassino do que em qualquer sala."
+      }
+     ],
+     "disliked": [
+      {
+       "speaker": "mai",
+       "expression": "sad",
+       "text": "Não gosto de falar de escola. Eu nunca tive tempo pra isso."
+      }
+     ]
+    },
+    "hobbies": {
+     "liked": [
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Perfumes, roupas e uma boa viagem de navio. Eu sei aproveitar a vida, querid{o|a|e}."
+      }
+     ],
+     "disliked": [
+      {
+       "speaker": "mai",
+       "expression": "neutral",
+       "text": "Hobby? Os meus são caros demais pra contar."
+      }
+     ]
+    },
+    "rumors": {
+     "liked": [
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Dizem que o Bandit Keith rouba as cartas de quem perde pra ele. Fique longe dele, {nome}."
+      }
+     ]
+    }
+   },
+   "bondGreetings": {
+    "close": [
+     [
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "{nome}. Até que é bom ver um rosto conhecido por aqui."
+      }
+     ],
+     [
+      {
+       "speaker": "mai",
+       "expression": "neutral",
+       "text": "Guardei um lugar no convés. Não se acostume."
+      }
+     ],
+     [
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "Você de novo? Hm. Pode ficar."
+      }
+     ]
+    ],
+    "friendship": [
+     [
+      {
+       "speaker": "mai",
+       "expression": "happy",
+       "text": "{nome}! Joguei sem perfume a semana inteira. E ganhei quase tudo."
+      }
+     ],
+     [
+      {
+       "speaker": "mai",
+       "expression": "neutral",
+       "text": "Se alguém perguntar, eu não estava te esperando."
+      }
+     ]
+    ]
+   },
+   "epilogue": [
+    {
+     "speaker": "mai",
+     "expression": "neutral",
+     "text": "O pôr do sol no convés é a minha parte preferida da viagem."
+    },
+    {
+     "speaker": "mai",
+     "expression": "happy",
+     "text": "Sabe, {nome}, eu cheguei aqui achando que amigo era fraqueza."
+    },
+    {
+     "speaker": "player",
+     "expression": "happy",
+     "text": "E agora?"
+    },
+    {
+     "speaker": "mai",
+     "expression": "happy",
+     "text": "Agora eu acho que é a única coisa que vale a pena levar de volta. Da próxima vez, eu torço por você."
+    }
    ]
   },
   "pegasus": {
@@ -5256,6 +5626,366 @@
      "speaker": "kaiba",
      "expression": "neutral",
      "text": "Mas admito... você é um duelista de verdade, {nome}. Não me faça me arrepender disso."
+    }
+   ],
+   "bondEvents": [
+    {
+     "title": "Segundo lugar",
+     "before": [
+      {
+       "speaker": "kaiba",
+       "expression": "angry",
+       "text": "{nome}. Você me venceu uma vez. Uma."
+      },
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Eu não aceito ficar em segundo lugar. Nem atrás do Yugi, nem atrás de você. Revanche, agora."
+      }
+     ],
+     "after": [
+      {
+       "speaker": "kaiba",
+       "expression": "angry",
+       "text": "Hmph. De novo."
+      },
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "O seu deck nem é grande coisa. Mas você joga como quem não tem medo de perder. Por quê?"
+      },
+      {
+       "speaker": "player",
+       "expression": "neutral",
+       "text": "Porque perder não é o fim. É só o próximo treino."
+      }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "E porque duelar com você me faz melhorar, Kaiba.",
+        "tone": "good",
+        "then": [
+         {
+          "speaker": "kaiba",
+          "expression": "neutral",
+          "text": "Pelo menos você sabe reconhecer um oponente à altura."
+         }
+        ],
+        "remember": [
+         {
+          "speaker": "kaiba",
+          "expression": "neutral",
+          "text": "Você disse que duelar comigo te fazia melhorar. Eu não esqueci. Nem eu parei de melhorar."
+         }
+        ]
+       },
+       {
+        "label": "Um dia você entende.",
+        "tone": "neutral",
+        "then": [
+         {
+          "speaker": "kaiba",
+          "expression": "angry",
+          "text": "Eu não preciso entender. Preciso vencer."
+         }
+        ]
+       },
+       {
+        "label": "Talvez você só precise relaxar, Kaiba.",
+        "tone": "bad",
+        "then": [
+         {
+          "speaker": "kaiba",
+          "expression": "angry",
+          "text": "Relaxar é para quem já desistiu de ser o melhor."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "title": "O irmão mais novo",
+     "before": [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Achamos o Mokuba. A pista do cais levou direto a eles."
+      },
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Ele está bem. Disse que quer te conhecer."
+      },
+      {
+       "speaker": "kaiba",
+       "expression": "angry",
+       "text": "Não vou dizer obrigado. Mas vou te dar um duelo à altura. É o que eu tenho de melhor."
+      }
+     ],
+     "after": [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "O Mokuba assistiu ao duelo inteiro. Ficou torcendo por você, o traidor."
+      },
+      {
+       "speaker": "kaiba",
+       "expression": "happy",
+       "text": "Hmph. Não importa. Ele estava sorrindo de novo."
+      }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "Ele tem o melhor irmão mais velho da cidade.",
+        "tone": "good",
+        "then": [
+         {
+          "speaker": "kaiba",
+          "expression": "surprised",
+          "text": "...Ninguém nunca me disse isso."
+         },
+         {
+          "speaker": "kaiba",
+          "expression": "neutral",
+          "text": "Não espalha."
+         }
+        ],
+        "remember": [
+         {
+          "speaker": "kaiba",
+          "expression": "neutral",
+          "text": "O Mokuba ainda fala daquela noite no cais. Diz que você foi o único que não teve medo."
+         }
+        ]
+       },
+       {
+        "label": "Que bom que ele está bem.",
+        "tone": "neutral",
+        "then": [
+         {
+          "speaker": "kaiba",
+          "expression": "neutral",
+          "text": "Está. E quem fez isso vai se arrepender."
+         }
+        ]
+       },
+       {
+        "label": "Você devia agradecer, Kaiba.",
+        "tone": "bad",
+        "then": [
+         {
+          "speaker": "kaiba",
+          "expression": "angry",
+          "text": "Eu agradeci. Do meu jeito. Não espere mais."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "title": "O parque das crianças",
+     "before": [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Venha ao museu, {nome}. Tenho uma coisa para mostrar."
+      },
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Mas antes, um duelo. Ninguém vê os planos da Kaiba Corp sem me enfrentar."
+      }
+     ],
+     "after": [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Esta é a planta da Kaiba Land. Um parque de duelos, de graça para as crianças do orfanato."
+      },
+      {
+       "speaker": "kaiba",
+       "expression": "sad",
+       "text": "O Mokuba e eu crescemos lá. Ninguém nunca levou a gente a lugar nenhum."
+      },
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Fique com o meu Controlador de Inimigos. Considere um ingresso antecipado."
+      },
+      {
+       "speaker": "player",
+       "expression": "surprised",
+       "text": "Kaiba, isso é um presente?"
+      },
+      {
+       "speaker": "kaiba",
+       "expression": "angry",
+       "text": "É uma carta. Não faça disso um acontecimento."
+      }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "Vai ser o melhor parque do mundo, Kaiba.",
+        "tone": "good",
+        "then": [
+         {
+          "speaker": "kaiba",
+          "expression": "happy",
+          "text": "É claro que vai. Sou eu que estou fazendo."
+         }
+        ]
+       },
+       {
+        "label": "As crianças vão adorar.",
+        "tone": "neutral",
+        "then": [
+         {
+          "speaker": "kaiba",
+          "expression": "neutral",
+          "text": "Esse é o objetivo. O resto é detalhe."
+         }
+        ]
+       },
+       {
+        "label": "Quem diria, o Kaiba tem coração.",
+        "tone": "bad",
+        "then": [
+         {
+          "speaker": "kaiba",
+          "expression": "angry",
+          "text": "Se contar isso a alguém, {nome}, eu nego."
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "conversation": {
+    "duels": {
+     "liked": [
+      {
+       "speaker": "kaiba",
+       "expression": "happy",
+       "text": "Duelos são a única coisa que importa. E eu sou o melhor neles."
+      }
+     ],
+     "disliked": [
+      {
+       "speaker": "kaiba",
+       "expression": "angry",
+       "text": "Não vou discutir estratégia com você. Descubra sozinho."
+      }
+     ]
+    },
+    "school": {
+     "liked": [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Escola? Eu já administro uma empresa. As aulas são uma formalidade."
+      }
+     ],
+     "disliked": [
+      {
+       "speaker": "kaiba",
+       "expression": "angry",
+       "text": "Perda de tempo. Próximo assunto."
+      }
+     ]
+    },
+    "hobbies": {
+     "liked": [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Eu desenho máquinas. Os Discos de Duelo começaram num caderno meu."
+      }
+     ],
+     "disliked": [
+      {
+       "speaker": "kaiba",
+       "expression": "angry",
+       "text": "Hobby é para quem tem tempo sobrando. Eu não tenho."
+      }
+     ]
+    },
+    "rumors": {
+     "liked": [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "Dizem que o Marik controla os Caçadores Raros. Se cruzar com ele, me avise."
+      }
+     ]
+    }
+   },
+   "bondGreetings": {
+    "close": [
+     [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "{nome}. Você de novo. ...Tudo bem, pode ficar."
+      }
+     ],
+     [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "O Mokuba perguntou de você. Ele pergunta demais."
+      }
+     ],
+     [
+      {
+       "speaker": "kaiba",
+       "expression": "happy",
+       "text": "Hmph. Finalmente apareceu um oponente que vale a pena."
+      }
+     ]
+    ],
+    "friendship": [
+     [
+      {
+       "speaker": "kaiba",
+       "expression": "neutral",
+       "text": "A obra da Kaiba Land começou. Você vai ser convidad{o|a|e}. Não se atrase."
+      }
+     ],
+     [
+      {
+       "speaker": "kaiba",
+       "expression": "happy",
+       "text": "Pronto para perder de novo, {nome}?"
+      }
+     ]
+    ]
+   },
+   "epilogue": [
+    {
+     "speaker": "kaiba",
+     "expression": "neutral",
+     "text": "Do alto da Kaiba Corp dá para ver a cidade inteira."
+    },
+    {
+     "speaker": "kaiba",
+     "expression": "neutral",
+     "text": "O Mokuba insistiu que eu te chamasse. Eu só concordei."
+    },
+    {
+     "speaker": "player",
+     "expression": "happy",
+     "text": "Obrigad{o|a|e} pelo convite, Kaiba."
+    },
+    {
+     "speaker": "kaiba",
+     "expression": "happy",
+     "text": "Não se acostume. Mas você é um oponente que vale a pena, {nome}. Para mim, isso é muito."
     }
    ]
   },

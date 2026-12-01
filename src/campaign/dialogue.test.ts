@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DIALOGUE, OUTINGS, type Line } from './data/types';
+import { DIALOGUE, OUTINGS, STORY, type Line } from './data/types';
 import { greetingBand, greetingScene, postDuelScene, preDuelScene } from './encounter';
 import { fillText, type Address } from './text';
 import { newCampaign } from './state';
@@ -16,6 +16,7 @@ function allLines(): Line[] {
   };
   walk(DIALOGUE);
   walk(OUTINGS);
+  walk(STORY.tierScenes);
   return out;
 }
 

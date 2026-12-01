@@ -1,0 +1,829 @@
+{
+ "_comment": "Cenas de grupo ao abrir os tiers e mensagens do celular (change cenas-e-mensagens). Escrito à mão e importado direto pelo types.ts (fora do copy_campaign_data.py). Na cena, a fala do amigo mais próximo entra antes da posição insertAt. Mensagens: early antes da metade dos eventos do laço, late depois.",
+ "tierScenes": {
+  "2": {
+   "bg": "cais",
+   "place": "Cais",
+   "lines": [
+    { "speaker": "yugi", "expression": "sad", "text": "O Pegasus prendeu a alma do vovô numa carta. Eu vou para o Reino dos Duelistas buscar ele." },
+    { "speaker": "joey", "expression": "angry", "text": "E eu vou junto! Não tem discussão. O prêmio paga a cirurgia da Serenity." },
+    { "speaker": "tristan", "expression": "neutral", "text": "Vocês dois não vão sozinhos. Eu dou um jeito de entrar nesse navio." },
+    { "speaker": "tea", "expression": "sad", "text": "Eu fico. Alguém precisa segurar as coisas por aqui. Mas desenhei o símbolo da amizade na mão de cada um." },
+    { "speaker": "bakura", "expression": "neutral", "text": "Eu acompanho vocês até o navio. Tenho um pressentimento estranho sobre essa ilha." },
+    { "speaker": "yugi", "expression": "happy", "text": "{nome}, você também vai duelar na ilha? Com você lá, eu fico mais tranquilo." },
+    { "speaker": "player", "expression": "happy", "text": "Vou. Ninguém fica para trás." },
+    { "speaker": "joey", "expression": "happy", "text": "É isso aí! Rumo ao Reino dos Duelistas!" }
+   ],
+   "closest": {
+    "tristan": [
+     { "speaker": "tristan", "expression": "happy", "text": "Ei, {nome}. Se alguém mexer com você naquela ilha, vai ter que passar por mim primeiro." }
+    ],
+    "tea": [
+     { "speaker": "tea", "expression": "happy", "text": "{nome}, cuida deles por mim, tá? E de você também. Você virou parte do grupo." }
+    ],
+    "joey": [
+     { "speaker": "joey", "expression": "happy", "text": "{nome}! Melhores amigos de duelo, lembra? Na ilha a gente vai junto até o fim!" }
+    ],
+    "bakura": [
+     { "speaker": "bakura", "expression": "neutral", "text": "{nome}... Obrigado por ter ficado do meu lado. Nesta viagem, eu fico do seu." }
+    ],
+    "yugi": [
+     { "speaker": "yugi", "expression": "happy", "text": "{nome}, antes do Enigma eu não tinha amigos. Agora eu tenho você do lado. Isso me dá coragem." }
+    ]
+   },
+   "insertAt": 5
+  },
+  "3": {
+   "bg": "rua-domino",
+   "place": "Rua de Domino",
+   "lines": [
+    { "speaker": "joey", "expression": "surprised", "text": "Olha os telões! A cidade inteira virou uma arena!" },
+    { "speaker": "tristan", "expression": "neutral", "text": "A Batalha da Cidade do Kaiba. E dizem que os Caçadores Raros tomam as cartas de quem perde." },
+    { "speaker": "yugi", "expression": "neutral", "text": "O Marik tem as cartas dos deuses egípcios. Eu preciso vencer, pelo Faraó." },
+    { "speaker": "tea", "expression": "happy", "text": "Então a gente fica junto. Ninguém duela sozinho nesta cidade." },
+    { "speaker": "bakura", "expression": "sad", "text": "Eu vou tentar não atrapalhar. O Anel anda mais pesado esses dias." },
+    { "speaker": "player", "expression": "happy", "text": "Vamos com tudo, pessoal. A cidade é nossa." },
+    { "speaker": "joey", "expression": "happy", "text": "Falou bonito! Bora atrás desses localizadores!" }
+   ],
+   "closest": {
+    "tristan": [
+     { "speaker": "tristan", "expression": "neutral", "text": "{nome}, eu não duelo no torneio, mas vou estar em cada beco onde você passar. Pode contar." }
+    ],
+    "tea": [
+     { "speaker": "tea", "expression": "happy", "text": "Sabe, {nome}? Desde que você chegou, o grupo ficou mais forte. Eu sinto isso." }
+    ],
+    "joey": [
+     { "speaker": "joey", "expression": "neutral", "text": "{nome}, lá do fliperama até aqui... Eu não teria chegado sem você. Só queria dizer isso." }
+    ],
+    "bakura": [
+     { "speaker": "bakura", "expression": "happy", "text": "Com você por perto, {nome}, a voz do Anel fica quieta. Vamos juntos?" }
+    ],
+    "yugi": [
+     { "speaker": "yugi", "expression": "happy", "text": "{nome}, o Faraó disse que você joga com o coração. Eu concordo com ele." }
+    ]
+   },
+   "insertAt": 5
+  },
+  "4": {
+   "bg": "arena-dirigivel",
+   "place": "Arena do dirigível",
+   "lines": [
+    { "speaker": "yugi", "expression": "neutral", "text": "O dirigível do Kaiba. Daqui de cima só saem os finalistas da Batalha da Cidade." },
+    { "speaker": "joey", "expression": "happy", "text": "E a gente chegou! Todo mundo junto, até o fim!" },
+    { "speaker": "tea", "expression": "neutral", "text": "Lá de cima a cidade parece tão pequena... Eu nunca imaginei que a gente ia tão longe." },
+    { "speaker": "tristan", "expression": "angry", "text": "E o Marik está a bordo. Eu fico de olho nele o tempo todo." },
+    { "speaker": "bakura", "expression": "neutral", "text": "O outro eu ficou para trás. Hoje eu sou só eu, e estou aqui com vocês." },
+    { "speaker": "player", "expression": "happy", "text": "Seja qual for o resultado, a gente já venceu chegando aqui juntos." },
+    { "speaker": "yugi", "expression": "happy", "text": "Então vamos terminar isso como começamos. Como amigos." }
+   ],
+   "closest": {
+    "tristan": [
+     { "speaker": "tristan", "expression": "happy", "text": "{nome}, aconteça o que acontecer na arena, você é {um irmão|uma irmã|da família} pra mim." }
+    ],
+    "tea": [
+     { "speaker": "tea", "expression": "happy", "text": "{nome}, obrigada por esses dias. Você me ajudou a não desistir de nada." }
+    ],
+    "joey": [
+     { "speaker": "joey", "expression": "happy", "text": "{nome}, quando a gente descer desse dirigível, vamos comemorar no fliperama. Prometido?" }
+    ],
+    "bakura": [
+     { "speaker": "bakura", "expression": "happy", "text": "{nome}, você nunca desistiu de mim. Nem quando eu mesmo desisti. Obrigado." }
+    ],
+    "yugi": [
+     { "speaker": "yugi", "expression": "happy", "text": "{nome}, o meu pedido no Enigma era ter amigos de verdade. Você é um deles." }
+    ]
+   },
+   "insertAt": 5
+  }
+ },
+ "messages": {
+  "tristan": [
+   {
+    "id": "tristan-1",
+    "stage": "early",
+    "lines": ["Ei! Tô no ferro-velho de novo. Achei um retrovisor quase novo por dois trocados!"],
+    "replies": [
+     {
+      "label": "Que achado! Me mostra depois?",
+      "warm": true,
+      "then": "Mostro! Já tá pendurado no meu quarto."
+     },
+     {
+      "label": "Boa. Só não enche a garagem de tralha.",
+      "warm": false,
+      "then": "Tarde demais, haha."
+     }
+    ]
+   },
+   {
+    "id": "tristan-2",
+    "stage": "early",
+    "lines": ["O Joey disse que me vence de olhos fechados. Treina comigo pra eu calar a boca dele?"],
+    "replies": [
+     {
+      "label": "Treino! E ainda torço por você.",
+      "warm": true,
+      "then": "Fechado! Hoje vou treinar até tarde."
+     },
+     {
+      "label": "Treino, mas sem apostar nada, hein.",
+      "warm": false,
+      "then": "Tá bom, tá bom. Sem aposta."
+     }
+    ]
+   },
+   {
+    "id": "tristan-3",
+    "stage": "early",
+    "lines": ["Fiquei de castigo por chegar tarde. Treino amanhã depois da aula?"],
+    "replies": [
+     {
+      "label": "Combinado. Eu levo umas cartas novas.",
+      "warm": true,
+      "then": "Valeu! Você é {o melhor parceiro|a melhor parceira|a melhor dupla} de treino."
+     },
+     {
+      "label": "Pode ser, se der tempo.",
+      "warm": false,
+      "then": "Beleza, me avisa."
+     }
+    ]
+   },
+   {
+    "id": "tristan-4",
+    "stage": "late",
+    "lines": ["A moto roncou o caminho todo até a escola hoje. Todo mundo olhou! Valeu de novo."],
+    "replies": [
+     {
+      "label": "Ela merece. Você também.",
+      "warm": true,
+      "then": "Para, que eu fico sem graça. Mas valeu."
+     },
+     {
+      "label": "Que bom que ela aguentou.",
+      "warm": false,
+      "then": "Aguentou e vai aguentar mais."
+     }
+    ]
+   },
+   {
+    "id": "tristan-5",
+    "stage": "late",
+    "lines": ["Pensei em montar um deck novo de máquinas. Me ajuda a escolher as cartas?"],
+    "replies": [
+     {
+      "label": "Ajudo! Vamos montar o melhor deck de máquinas da cidade.",
+      "warm": true,
+      "then": "É disso que eu tô falando!"
+     },
+     {
+      "label": "Me manda a lista que eu olho.",
+      "warm": false,
+      "then": "Mando à noite."
+     }
+    ]
+   },
+   {
+    "id": "tristan-6",
+    "stage": "late",
+    "lines": ["Ei, {nome}. Só queria dizer que esse mês foi o melhor do ano. Até amanhã."],
+    "replies": [
+     {
+      "label": "Pra mim também, Tristan.",
+      "warm": true,
+      "then": "Então tá combinado: o próximo vai ser melhor ainda."
+     },
+     {
+      "label": "Que bom! Até amanhã.",
+      "warm": false,
+      "then": "Até!"
+     }
+    ]
+   }
+  ],
+  "tea": [
+   {
+    "id": "tea-1",
+    "stage": "early",
+    "lines": ["Turno das seis da manhã de novo... Me deseja sorte?"],
+    "replies": [
+     {
+      "label": "Boa sorte! E guarda um milk-shake pra mim.",
+      "warm": true,
+      "then": "Guardo! De morango, né?"
+     },
+     {
+      "label": "Sorte! Não dorme no balcão.",
+      "warm": false,
+      "then": "Vou tentar, haha."
+     }
+    ]
+   },
+   {
+    "id": "tea-2",
+    "stage": "early",
+    "lines": ["Ensaiei uma coreografia nova no estoque. Ninguém viu. Só você vai saber."],
+    "replies": [
+     {
+      "label": "Me mostra no intervalo?",
+      "warm": true,
+      "then": "Mostro! Mas sem rir, hein."
+     },
+     {
+      "label": "Seu segredo está seguro.",
+      "warm": false,
+      "then": "Eu sei. É por isso que eu te contei."
+     }
+    ]
+   },
+   {
+    "id": "tea-3",
+    "stage": "early",
+    "lines": ["Juntei mais um pouquinho no pote da passagem hoje."],
+    "replies": [
+     {
+      "label": "Cada moeda é um passo até Nova York!",
+      "warm": true,
+      "then": "É isso! Um passo de cada vez."
+     },
+     {
+      "label": "Boa, Tea.",
+      "warm": false,
+      "then": "Obrigada!"
+     }
+    ]
+   },
+   {
+    "id": "tea-4",
+    "stage": "late",
+    "lines": ["As crianças da escola de dança me deram um desenho. Eu tô quase chorando."],
+    "replies": [
+     {
+      "label": "Você é a professora favorita delas!",
+      "warm": true,
+      "then": "Você acha? Ai, ganhei o dia."
+     },
+     {
+      "label": "Que fofo.",
+      "warm": false,
+      "then": "Muito! Vou pendurar na parede."
+     }
+    ]
+   },
+   {
+    "id": "tea-5",
+    "stage": "late",
+    "lines": ["Chegou uma carta de Nova York. Ainda não abri. Fica comigo no telefone enquanto eu abro?"],
+    "replies": [
+     {
+      "label": "Fico. Pode abrir, eu tô aqui.",
+      "warm": true,
+      "then": "...Era um folheto. Mas eu tava tremendo igual. Obrigada por ficar."
+     },
+     {
+      "label": "Abre logo e me conta!",
+      "warm": false,
+      "then": "Era só um folheto, haha. Mas valeu."
+     }
+    ]
+   },
+   {
+    "id": "tea-6",
+    "stage": "late",
+    "lines": ["Obrigada por esse mês, {nome}. Sério. Você mudou muita coisa pra mim."],
+    "replies": [
+     {
+      "label": "Você mudou muita coisa pra mim também, Tea.",
+      "warm": true,
+      "then": "Então a gente fica quite. E a amizade fica pra sempre."
+     },
+     {
+      "label": "Que bom que ajudei!",
+      "warm": false,
+      "then": "Ajudou demais."
+     }
+    ]
+   }
+  ],
+  "joey": [
+   {
+    "id": "joey-1",
+    "stage": "early",
+    "lines": ["BATI O RECORDE! Tá, não bati. Mas cheguei perto. Fliperama depois da aula?"],
+    "replies": [
+     {
+      "label": "Bora! Hoje eu levo as fichas.",
+      "warm": true,
+      "then": "Você é demais! Te espero lá."
+     },
+     {
+      "label": "Se der, eu passo lá.",
+      "warm": false,
+      "then": "Vou guardar um lugar!"
+     }
+    ]
+   },
+   {
+    "id": "joey-2",
+    "stage": "early",
+    "lines": ["O professor me pegou dormindo de novo. Me empresta o caderno de história?"],
+    "replies": [
+     {
+      "label": "Empresto. E te ajudo a estudar.",
+      "warm": true,
+      "then": "Sério? Valeu, {nome}. Te devo uma."
+     },
+     {
+      "label": "Empresto, mas devolve!",
+      "warm": false,
+      "then": "Devolvo! Palavra de Wheeler."
+     }
+    ]
+   },
+   {
+    "id": "joey-3",
+    "stage": "early",
+    "lines": ["Hoje o dia tá meio pesado. Mas tudo bem. Duela comigo amanhã?"],
+    "replies": [
+     {
+      "label": "Duelo. E se quiser conversar, eu tô aqui.",
+      "warm": true,
+      "then": "Valeu. Só saber disso já ajuda."
+     },
+     {
+      "label": "Duelo, sim. Amanhã cedo.",
+      "warm": false,
+      "then": "Fechado."
+     }
+    ]
+   },
+   {
+    "id": "joey-4",
+    "stage": "late",
+    "lines": ["A Serenity me ligou hoje. Ela quer saber quem é {o amigo|a amiga|a pessoa} de quem eu tanto falo."],
+    "replies": [
+     {
+      "label": "Manda um oi pra ela por mim!",
+      "warm": true,
+      "then": "Mandei! Ela disse que quer te conhecer logo."
+     },
+     {
+      "label": "Diz que eu mandei um oi.",
+      "warm": false,
+      "then": "Pode deixar!"
+     }
+    ]
+   },
+   {
+    "id": "joey-5",
+    "stage": "late",
+    "lines": ["Em casa tá mais tranquilo. Meu pai fez café hoje de manhã. Fazia tempo que isso não acontecia."],
+    "replies": [
+     {
+      "label": "Fico muito feliz por você, Joey.",
+      "warm": true,
+      "then": "Eu também. Valeu por ter me empurrado a pedir ajuda."
+     },
+     {
+      "label": "Que notícia boa!",
+      "warm": false,
+      "then": "É! Um dia de cada vez."
+     }
+    ]
+   },
+   {
+    "id": "joey-6",
+    "stage": "late",
+    "lines": ["Melhores amigos de duelo, hoje e sempre. Só pra lembrar."],
+    "replies": [
+     {
+      "label": "Hoje e sempre, Joey!",
+      "warm": true,
+      "then": "É isso aí!"
+     },
+     {
+      "label": "Não esqueço, pode deixar.",
+      "warm": false,
+      "then": "Acho bom, haha."
+     }
+    ]
+   }
+  ],
+  "bakura": [
+   {
+    "id": "bakura-1",
+    "stage": "early",
+    "lines": ["Terminei uma miniatura de dragão esta noite. Os olhos ficaram vermelhos. Gostaria de ver?"],
+    "replies": [
+     {
+      "label": "Quero! Leva amanhã?",
+      "warm": true,
+      "then": "Levo, sim. Vou embrulhar com cuidado."
+     },
+     {
+      "label": "Manda uma foto.",
+      "warm": false,
+      "then": "Vou tentar. A câmera não ajuda muito."
+     }
+    ]
+   },
+   {
+    "id": "bakura-2",
+    "stage": "early",
+    "lines": ["Desculpe a hora. Não consegui dormir. Você estava acordad{o|a|e}?"],
+    "replies": [
+     {
+      "label": "Estava. Quer conversar um pouco?",
+      "warm": true,
+      "then": "Obrigado. Só de responder, você já ajudou."
+     },
+     {
+      "label": "Tô quase dormindo, mas oi!",
+      "warm": false,
+      "then": "Durma bem, {nome}. Até amanhã."
+     }
+    ]
+   },
+   {
+    "id": "bakura-3",
+    "stage": "early",
+    "lines": ["Inventei um enigma para o RPG: o que tem teclas, mas não abre portas?"],
+    "replies": [
+     {
+      "label": "Um piano! Acertei?",
+      "warm": true,
+      "then": "Acertou! Você é {o primeiro|a primeira|a primeira pessoa} a acertar."
+     },
+     {
+      "label": "Não faço ideia!",
+      "warm": false,
+      "then": "Um piano. Eu conto na próxima sessão."
+     }
+    ]
+   },
+   {
+    "id": "bakura-4",
+    "stage": "late",
+    "lines": ["A turma toda veio para a mesa de RPG hoje. Eu nunca tive tantos amigos ao mesmo tempo."],
+    "replies": [
+     {
+      "label": "Você merece cada um deles.",
+      "warm": true,
+      "then": "Obrigado, {nome}. Foi você que começou tudo isso."
+     },
+     {
+      "label": "Que legal, Bakura!",
+      "warm": false,
+      "then": "Foi mesmo."
+     }
+    ]
+   },
+   {
+    "id": "bakura-5",
+    "stage": "late",
+    "lines": ["A voz do Anel ficou quieta a semana toda. Acho que é por causa de vocês."],
+    "replies": [
+     {
+      "label": "A gente não vai te deixar sozinho.",
+      "warm": true,
+      "then": "Eu sei. E isso muda tudo."
+     },
+     {
+      "label": "Que bom, Bakura.",
+      "warm": false,
+      "then": "É. Muito bom."
+     }
+    ]
+   },
+   {
+    "id": "bakura-6",
+    "stage": "late",
+    "lines": ["Pintei a capa do nosso livro de aventuras. Tem o seu nome nela."],
+    "replies": [
+     {
+      "label": "Que honra! Mal posso esperar pra ver.",
+      "warm": true,
+      "then": "Vou levar amanhã, então."
+     },
+     {
+      "label": "Sério? Que legal!",
+      "warm": false,
+      "then": "Sério!"
+     }
+    ]
+   }
+  ],
+  "yugi": [
+   {
+    "id": "yugi-1",
+    "stage": "early",
+    "lines": ["Chegou uma caixa de cartas nova na loja! O vovô deixou eu abrir primeiro. Quer vir ver?"],
+    "replies": [
+     {
+      "label": "Quero! Já tô indo.",
+      "warm": true,
+      "then": "Eba! Vou esperar para abrir junto."
+     },
+     {
+      "label": "Mais tarde eu passo aí.",
+      "warm": false,
+      "then": "Combinado!"
+     }
+    ]
+   },
+   {
+    "id": "yugi-2",
+    "stage": "early",
+    "lines": ["Montei um quebra-cabeça de mil peças hoje. Em três horas! O vovô não acreditou."],
+    "replies": [
+     {
+      "label": "Você é incrível, Yugi!",
+      "warm": true,
+      "then": "Que nada! Mas fiquei feliz."
+     },
+     {
+      "label": "Três horas? Rápido!",
+      "warm": false,
+      "then": "Treino de oito anos, haha."
+     }
+    ]
+   },
+   {
+    "id": "yugi-3",
+    "stage": "early",
+    "lines": ["O vovô perguntou se você gosta de torta de maçã. Acho que ele quer te convidar para jantar."],
+    "replies": [
+     {
+      "label": "Adoro! Diz que eu aceito.",
+      "warm": true,
+      "then": "Ele vai ficar todo feliz!"
+     },
+     {
+      "label": "Gosto, sim. Agradece a ele.",
+      "warm": false,
+      "then": "Pode deixar!"
+     }
+    ]
+   },
+   {
+    "id": "yugi-4",
+    "stage": "late",
+    "lines": ["A loja está cheia desde o torneio. O vovô cantou enquanto fechava o caixa."],
+    "replies": [
+     {
+      "label": "Vocês merecem, Yugi.",
+      "warm": true,
+      "then": "A gente merece. Você também ajudou muito."
+     },
+     {
+      "label": "Que bom que deu certo!",
+      "warm": false,
+      "then": "Deu muito certo!"
+     }
+    ]
+   },
+   {
+    "id": "yugi-5",
+    "stage": "late",
+    "lines": ["Às vezes eu sinto o Faraó sorrindo quando você aparece. É estranho dizer isso?"],
+    "replies": [
+     {
+      "label": "Não é. Eu gosto dos dois.",
+      "warm": true,
+      "then": "Ele disse que gosta de você também. Do jeito dele."
+     },
+     {
+      "label": "Um pouquinho estranho, haha.",
+      "warm": false,
+      "then": "Haha, eu sei!"
+     }
+    ]
+   },
+   {
+    "id": "yugi-6",
+    "stage": "late",
+    "lines": ["Obrigado por esses dias, {nome}. Acho que o meu pedido foi atendido de novo."],
+    "replies": [
+     {
+      "label": "O meu também, Yugi.",
+      "warm": true,
+      "then": "Então é um pedido bem atendido!"
+     },
+     {
+      "label": "Que bom!",
+      "warm": false,
+      "then": "Muito bom!"
+     }
+    ]
+   }
+  ],
+  "mai": [
+   {
+    "id": "mai-1",
+    "stage": "early",
+    "lines": ["Não se acostume, mas o seu duelo de ontem foi bom."],
+    "replies": [
+     {
+      "label": "Vindo de você, é um elogio enorme.",
+      "warm": true,
+      "then": "É mesmo. Guarde bem."
+     },
+     {
+      "label": "Obrigad{o|a|e}, Mai.",
+      "warm": false,
+      "then": "Hm."
+     }
+    ]
+   },
+   {
+    "id": "mai-2",
+    "stage": "early",
+    "lines": ["O café deste navio é terrível. Me recomenda algum lugar decente na cidade?"],
+    "replies": [
+     {
+      "label": "O Burger World! O milk-shake de lá é ótimo.",
+      "warm": true,
+      "then": "Vou testar. Se for ruim, a culpa é sua."
+     },
+     {
+      "label": "Tenta a rua de Domino.",
+      "warm": false,
+      "then": "Hm, pode ser."
+     }
+    ]
+   },
+   {
+    "id": "mai-3",
+    "stage": "early",
+    "lines": ["Alguém mexeu no meu deck ontem. Ninguém mais toca nas minhas Harpias."],
+    "replies": [
+     {
+      "label": "Quer ajuda pra descobrir quem foi?",
+      "warm": true,
+      "then": "...Talvez. Não conta pra ninguém que eu pedi."
+     },
+     {
+      "label": "Que chato! Cuida bem delas.",
+      "warm": false,
+      "then": "Sempre."
+     }
+    ]
+   },
+   {
+    "id": "mai-4",
+    "stage": "late",
+    "lines": ["Joguei sem perfume de novo. Venci três seguidas. Só achei que você devia saber."],
+    "replies": [
+     {
+      "label": "Eu sabia que você conseguia, Mai!",
+      "warm": true,
+      "then": "Eu também. Mas é bom ouvir."
+     },
+     {
+      "label": "Parabéns!",
+      "warm": false,
+      "then": "Obrigada."
+     }
+    ]
+   },
+   {
+    "id": "mai-5",
+    "stage": "late",
+    "lines": ["O Joey me chamou pra torcer por ele no próximo torneio. Eu disse que vou pensar."],
+    "replies": [
+     {
+      "label": "Vai! Torcer por um amigo é bom.",
+      "warm": true,
+      "then": "Talvez eu vá. Só talvez."
+     },
+     {
+      "label": "Pensa com carinho.",
+      "warm": false,
+      "then": "Hm. Vou pensar."
+     }
+    ]
+   },
+   {
+    "id": "mai-6",
+    "stage": "late",
+    "lines": ["Se um dia você passar pelo cais, eu pago o café. Só desta vez."],
+    "replies": [
+     {
+      "label": "Combinado. E eu levo as cartas.",
+      "warm": true,
+      "then": "Então está marcado. Um duelo e um café."
+     },
+     {
+      "label": "Pode deixar, eu passo.",
+      "warm": false,
+      "then": "Vou ver se é verdade."
+     }
+    ]
+   }
+  ],
+  "kaiba": [
+   {
+    "id": "kaiba-1",
+    "stage": "early",
+    "lines": ["O seu Disco de Duelo é de um lote com defeito. Leve à Kaiba Corp para trocar."],
+    "replies": [
+     {
+      "label": "Obrigad{o|a|e}, Kaiba. Gentileza sua.",
+      "warm": true,
+      "then": "Não é gentileza. É controle de qualidade."
+     },
+     {
+      "label": "Valeu pelo aviso.",
+      "warm": false,
+      "then": "Hmph."
+     }
+    ]
+   },
+   {
+    "id": "kaiba-2",
+    "stage": "early",
+    "lines": ["O Mokuba quer saber qual é a sua carta favorita. Não pergunte por quê."],
+    "replies": [
+     {
+      "label": "Diz que é segredo, mas que eu conto pessoalmente.",
+      "warm": true,
+      "then": "Ele vai insistir. Prepare-se."
+     },
+     {
+      "label": "Manda ele adivinhar.",
+      "warm": false,
+      "then": "Ele vai errar. Sempre erra."
+     }
+    ]
+   },
+   {
+    "id": "kaiba-3",
+    "stage": "early",
+    "lines": ["Você vai estar no torneio desta semana? Quero um oponente à altura."],
+    "replies": [
+     {
+      "label": "Vou. E vou te dar trabalho.",
+      "warm": true,
+      "then": "É o que eu espero."
+     },
+     {
+      "label": "Talvez. Ainda não sei.",
+      "warm": false,
+      "then": "Decida logo."
+     }
+    ]
+   },
+   {
+    "id": "kaiba-4",
+    "stage": "late",
+    "lines": ["O Mokuba montou um deck sozinho. Ele quer duelar com você. Pegue leve. Ou não."],
+    "replies": [
+     {
+      "label": "Vou duelar com tudo. Ele merece.",
+      "warm": true,
+      "then": "Bom. Ele odeia quando pegam leve."
+     },
+     {
+      "label": "Pode deixar, eu pego leve.",
+      "warm": false,
+      "then": "Ele vai perceber. Ele sempre percebe."
+     }
+    ]
+   },
+   {
+    "id": "kaiba-5",
+    "stage": "late",
+    "lines": ["A primeira montanha-russa da Kaiba Land saiu do papel. Você anda logo depois do Mokuba."],
+    "replies": [
+     {
+      "label": "Que honra! Mal posso esperar.",
+      "warm": true,
+      "then": "Hmph. Não se atrase."
+     },
+     {
+      "label": "Legal! Tô dentro.",
+      "warm": false,
+      "then": "Ótimo."
+     }
+    ]
+   },
+   {
+    "id": "kaiba-6",
+    "stage": "late",
+    "lines": ["Não costumo dizer isso. Foi um bom mês de duelos, {nome}."],
+    "replies": [
+     {
+      "label": "Foi o melhor, Kaiba. Obrigad{o|a|e}.",
+      "warm": true,
+      "then": "Não se acostume."
+     },
+     {
+      "label": "Concordo!",
+      "warm": false,
+      "then": "Claro que concorda."
+     }
+    ]
+   }
+  ]
+ }
+}

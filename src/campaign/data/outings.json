@@ -652,6 +652,197 @@
      ]
     }
    ]
+  },
+  "mai": {
+   "places": {
+    "loves": [
+     "cais",
+     "palco"
+    ],
+    "dislikes": [
+     "escola"
+    ]
+   },
+   "gifts": {
+    "loves": [
+     "ingresso-cinema",
+     "fita-musica"
+    ],
+    "dislikes": [
+     "quebra-cabeca"
+    ]
+   },
+   "outings": {
+    "parque": [
+     { "speaker": "mai", "expression": "neutral", "text": "Parque? Muito sol, muita criança. Mas a sombra daquela árvore até que serve." }
+    ],
+    "museu": [
+     { "speaker": "mai", "expression": "neutral", "text": "Museu. Joias antigas, ouro egípcio... Bom gosto essa gente tinha." }
+    ],
+    "cais": [
+     { "speaker": "mai", "expression": "happy", "text": "O cais! O cheiro do mar me lembra os navios onde eu aprendi a duelar." },
+     { "speaker": "mai", "expression": "happy", "text": "Aqui eu me sinto em casa, {nome}." }
+    ],
+    "palco": [
+     { "speaker": "mai", "expression": "happy", "text": "Um show! Finalmente um lugar com um pouco de glamour nesta cidade." },
+     { "speaker": "mai", "expression": "happy", "text": "Vem, vamos pra frente do palco." }
+    ],
+    "loja-de-jogos": [
+     { "speaker": "mai", "expression": "neutral", "text": "A lojinha do vovô do Yugi. Pequena, mas tem charme." }
+    ],
+    "escola": [
+     { "speaker": "mai", "expression": "sad", "text": "Escola? Sério, {nome}? Eu fujo desse cheiro de giz desde os doze anos." }
+    ],
+    "praca-museu": [
+     { "speaker": "mai", "expression": "neutral", "text": "A praça do museu tem umas lojas de perfume ótimas. Não que eu precise de mais." }
+    ],
+    "rua-domino": [
+     { "speaker": "mai", "expression": "happy", "text": "A rua de Domino tem vitrines decentes. Vamos olhar, mas sem pressa." }
+    ]
+   },
+   "giftLines": {
+    "milkshake": [
+     { "speaker": "mai", "expression": "neutral", "text": "Milk-shake? Hm. Engorda, mas eu aceito. Só desta vez." }
+    ],
+    "revista-motos": [
+     { "speaker": "mai", "expression": "neutral", "text": "Revista de motos? Bonitas, as motos. Os pilotos, nem tanto." }
+    ],
+    "fita-musica": [
+     { "speaker": "mai", "expression": "happy", "text": "Uma fita! Música boa pra ouvir no convés. Você tem bom gosto, {nome}." }
+    ],
+    "bolo": [
+     { "speaker": "mai", "expression": "neutral", "text": "Bolo... Vou dividir com alguém. Não comigo, claro." }
+    ],
+    "livro-misterio": [
+     { "speaker": "mai", "expression": "neutral", "text": "Mistério? Eu gosto de descobrir o culpado antes do fim." }
+    ],
+    "ingresso-cinema": [
+     { "speaker": "mai", "expression": "surprised", "text": "Ingresso de cinema? Faz anos que ninguém me convida pra nada." },
+     { "speaker": "mai", "expression": "happy", "text": "Tá bom. Mas eu escolho o filme." }
+    ],
+    "quebra-cabeca": [
+     { "speaker": "mai", "expression": "angry", "text": "Quebra-cabeça? Isso é coisa do Yugi. Eu tenho mais o que fazer." }
+    ],
+    "kit-tintas": [
+     { "speaker": "mai", "expression": "neutral", "text": "Tintas? Posso pintar as unhas da cor das Harpias. Brincadeira. Ou não." }
+    ]
+   },
+   "requests": [
+    {
+     "event": 3,
+     "title": "Capas novas",
+     "hint": "Dar capas de cartas novas, sem perfume, em \"Dar presente\".",
+     "kind": "item",
+     "item": {
+      "key": "capas",
+      "name": "Capas de cartas novas",
+      "price": 150
+     },
+     "ask": [
+      { "speaker": "mai", "expression": "neutral", "text": "{nome}, eu pensei no que você disse. Vou tirar o perfume do deck." },
+      { "speaker": "mai", "expression": "sad", "text": "Só que as minhas capas estão encharcadas dele. Preciso de capas novas, sem cheiro nenhum." }
+     ],
+     "done": [
+      { "speaker": "mai", "expression": "surprised", "text": "Capas novas, sem perfume. Você comprou pra mim?" },
+      { "speaker": "mai", "expression": "happy", "text": "Então agora não tem volta. Mai Valentine vai jogar limpo." }
+     ]
+    }
+   ]
+  },
+  "kaiba": {
+   "places": {
+    "loves": [
+     "museu",
+     "cais"
+    ],
+    "dislikes": [
+     "loja-de-jogos"
+    ]
+   },
+   "gifts": {
+    "loves": [
+     "livro-misterio",
+     "quebra-cabeca"
+    ],
+    "dislikes": [
+     "milkshake"
+    ]
+   },
+   "outings": {
+    "parque": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "Um parque comum. A Kaiba Land vai ser cem vezes maior." }
+    ],
+    "museu": [
+     { "speaker": "kaiba", "expression": "happy", "text": "O museu. As tábuas egípcias daqui guardam a origem dos duelos." },
+     { "speaker": "kaiba", "expression": "neutral", "text": "Pouca gente entende isso. Você parece entender." }
+    ],
+    "cais": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "O cais é silencioso. Bom para pensar em estratégia." },
+     { "speaker": "kaiba", "expression": "happy", "text": "E daqui dá para ver a Kaiba Corp acesa." }
+    ],
+    "palco": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "Barulho e luzes. Prefiro um telão com um duelo de verdade." }
+    ],
+    "loja-de-jogos": [
+     { "speaker": "kaiba", "expression": "angry", "text": "A loja do avô do Yugi? Jogos de criança e poeira." },
+     { "speaker": "kaiba", "expression": "neutral", "text": "Cinco minutos, {nome}. Nem um a mais." }
+    ],
+    "escola": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "A escola. Eu venho só para as provas. Tiro dez em todas." }
+    ],
+    "praca-museu": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "A praça do museu. Foi aqui que eu anunciei a Batalha da Cidade." }
+    ],
+    "rua-domino": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "A rua de Domino. Metade dessas lojas vende produto da Kaiba Corp." }
+    ]
+   },
+   "giftLines": {
+    "milkshake": [
+     { "speaker": "kaiba", "expression": "angry", "text": "Milk-shake? Açúcar é para crianças. ...Vou dar para o Mokuba." }
+    ],
+    "revista-motos": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "Motos. A engenharia é razoável. Poderia ser melhor." }
+    ],
+    "fita-musica": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "Música? Vou ouvir no escritório. Talvez." }
+    ],
+    "bolo": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "Bolo. O Mokuba vai gostar disso mais do que eu." }
+    ],
+    "livro-misterio": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "Um livro de mistério. Eu costumo descobrir o culpado na página dez." },
+     { "speaker": "kaiba", "expression": "happy", "text": "Vamos ver se este me desafia." }
+    ],
+    "ingresso-cinema": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "Cinema. Talvez eu leve o Mokuba. Talvez." }
+    ],
+    "quebra-cabeca": [
+     { "speaker": "kaiba", "expression": "surprised", "text": "Um quebra-cabeça de mil peças?" },
+     { "speaker": "kaiba", "expression": "happy", "text": "Vou montar mais rápido do que o Yugi montou o dele. Pode cronometrar." }
+    ],
+    "kit-tintas": [
+     { "speaker": "kaiba", "expression": "neutral", "text": "Tintas. Posso usar nas maquetes da Kaiba Land." }
+    ]
+   },
+   "requests": [
+    {
+     "event": 2,
+     "title": "O paradeiro do Mokuba",
+     "hint": "Procurar pistas do Mokuba no Cais, à noite, com o Kaiba.",
+     "kind": "outing",
+     "place": "cais",
+     "periods": [2],
+     "ask": [
+      { "speaker": "kaiba", "expression": "angry", "text": "Uns Caçadores Raros levaram o Mokuba. O meu irmão." },
+      { "speaker": "kaiba", "expression": "neutral", "text": "A Kaiba Corp rastreou um sinal perto do cais. Hoje à noite eu vou lá. Você vem, {nome}. Preciso de alguém sem medo." }
+     ],
+     "done": [
+      { "speaker": "player", "expression": "surprised", "text": "Kaiba, olha ali, perto dos contêineres! O boné do Mokuba!" },
+      { "speaker": "kaiba", "expression": "neutral", "text": "...É dele. Eles passaram por aqui. Agora eu sei para onde ir." }
+     ]
+    }
+   ]
   }
  }
 }

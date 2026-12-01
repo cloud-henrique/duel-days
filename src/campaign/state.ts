@@ -60,6 +60,11 @@ export interface CampaignState {
   lastGiftDay?: Record<string, number>;
   requestsSeen?: Record<string, number[]>;
   requestsDone?: Record<string, number[]>;
+  /** Cenas de grupo já tocadas (change cenas-e-mensagens): o tier e o amigo mais próximo da variante que tocou. */
+  tierScenesSeen?: { tier: number; closest: string | null }[];
+  /** As mensagens do celular do dia (ids) e as já respondidas (não voltam). */
+  inbox?: { day: number; ids: string[] };
+  messagesRead?: string[];
   lastBondEventLossDay: Record<string, number>;
   /** Duelistas já encontrados (para a tela de Laços). */
   met: string[];
@@ -88,7 +93,7 @@ export function newCampaign(seed: number): CampaignState {
     activeDeck: STARTER_DECK_ID,
     victories: {}, defeatedBosses: [], bossDefeatedOn: {}, unopenedPacks: [...CAMPAIGN.startingPacks], packsOpened: 0,
     wins: 0, losses: 0, totalDPEarned: 0, concluded: false,
-    affinity: {}, bondEventsDone: {}, bondRoutes: {}, bondVersion: 2, bondPicks: {}, bondPicksFrom: {}, lastConversationDay: {}, lastBondEventLossDay: {}, met: [],
+    affinity: {}, bondEventsDone: {}, bondRoutes: {}, bondVersion: 2, tierScenesSeen: [], bondPicks: {}, bondPicksFrom: {}, lastConversationDay: {}, lastBondEventLossDay: {}, met: [],
     pendingDuel: null,
   };
 }

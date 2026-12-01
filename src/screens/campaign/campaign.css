@@ -10,7 +10,10 @@
 .camphead .iconbtn { padding: 8px; flex-shrink: 0; }
 .camphead-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .camphead-row { display: flex; align-items: center; gap: 8px; }
-.camphead-row b { font-size: 20px; }
+.camphead-row b { font-size: 20px; white-space: nowrap; }
+/* No retrato, o selo da nuvem fica só com o ícone (o estado continua no aria-label e na cor): o celular (change
+   cenas-e-mensagens) divide o cabeçalho com ele. Na tela larga, o texto volta. */
+.camphead-row .syncbadge span { display: none; }
 .camphead-dp { margin-left: auto; font-size: 15px; }
 .periodchip { font: 700 12px var(--font-game); padding: 2px 8px; border-radius: 3px; background: #ffd56a; color: #3a2500; }
 .periodchip.p-afternoon { background: #ff9a52; color: #3a1400; }
@@ -233,6 +236,7 @@
    largura máxima e os botões do menu (evento, Conversar, Duelar, Voltar) lado a lado, com a mesma altura. Textos e
    grades de escolha ocupam a linha toda. */
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) {
+  .camphead-row .syncbadge span { display: inline; }
   .scene-bottom { max-width: 880px; margin-inline: auto; }
   .scene-menu { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
   .scene-menu > .hud-btn { flex: 1 1 0; min-width: 160px; justify-content: center; text-align: center; }
@@ -259,3 +263,27 @@
   .app.status, .app.campend { padding-inline: max(12px, calc((100% - 640px) / 2)); }
   .bondlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; align-items: start; width: min(100%, 1100px); margin-inline: auto; }
 }
+
+/* Celular (change cenas-e-mensagens): o botão no cabeçalho do mapa, com a bolinha das mensagens do dia sem resposta, e
+   o celular aberto (mensagens em balões, respostas, "+N"). */
+.camphead .phonebtn { position: relative; }
+.phonebtn .badge { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+  display: grid; place-items: center; font: 700 11px var(--font-game); background: var(--foe); color: var(--ink); }
+.phonesheet { display: flex; flex-direction: column; gap: 10px; max-height: 80vh; overflow-y: auto; }
+.phoneempty { margin: 6px 0; color: var(--dim); text-align: center; }
+.phonemsg { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; --cut: 10px; --edge: var(--line-dim);
+  --fill: color-mix(in srgb, var(--panel) 80%, transparent); }
+.phonehead { display: flex; align-items: center; gap: 8px; }
+.phonehead img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); }
+.phonehead b { color: var(--txt); font-size: 14px; }
+.bubble { margin: 0; max-width: 88%; padding: 7px 11px; border-radius: 14px; font-size: 15px; line-height: 1.3; color: var(--txt); }
+.bubble.them { align-self: flex-start; background: var(--btn-a); border-bottom-left-radius: 4px; }
+.bubble.me { align-self: flex-end; background: var(--btn-hi-b); border-bottom-right-radius: 4px; }
+.phonereplies { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.phonereplies .hud-btn { padding: 8px 12px; font-size: 14px; text-align: left; justify-content: flex-start; }
+.phonedelta { position: absolute; top: 10px; right: 12px; font-weight: 700; }
+.phonedelta.up { color: var(--me); }
+.phonedelta.down { color: var(--foe); }
+/* Status: rever as cenas da turma. */
+.tierscenes { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; margin: 10px 0; }
+.tierscenes h5 { margin: 0; font-size: 13px; color: var(--cyan-text); text-transform: uppercase; letter-spacing: .04em; }

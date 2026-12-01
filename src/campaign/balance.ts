@@ -52,6 +52,9 @@ export const BALANCE = {
   giftLoved: 30,
   giftNeutral: 10,
   giftDisliked: -10,
+  /** Resposta a uma mensagem do celular (change cenas-e-mensagens): calorosa ou leve. Não gasta período. */
+  messageWarm: 10,
+  messageLight: 5,
 
   startingLifePoints: FORMAT.lp,
 } as const;

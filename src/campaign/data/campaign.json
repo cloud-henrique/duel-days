@@ -1810,7 +1810,13 @@
       "id": 12206212,
       "comment": "Harpie Lady Sisters"
      },
-     "bond": false,
+     "bond": true,
+     "bondGift": {
+      "id": 90219263,
+      "comment": "Elegant Egotist"
+     },
+     "bondEvents": 3,
+     "bondGiftEvent": 3,
      "deck": {
       "name": "Mai Valentine (Battle City) Deck",
       "main": [
@@ -2634,7 +2640,13 @@
       "id": 89631139,
       "comment": "Blue-Eyes White Dragon"
      },
-     "bond": false,
+     "bond": true,
+     "bondGift": {
+      "id": 98045062,
+      "comment": "Enemy Controller"
+     },
+     "bondEvents": 3,
+     "bondGiftEvent": 3,
      "deck": {
       "name": "Seto Kaiba (Battle city) Deck",
       "main": [

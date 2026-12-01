@@ -19,7 +19,7 @@ export interface OutroReward {
   bonuses: { label: string; dp: number }[];
   totalDP: number;
   cards: { id: number; isNew: boolean; label?: string }[];
-  bond: { before: number; after: number; perHeart: number; note?: string } | null;
+  bond: { before: number; after: number; perHeart: number; count?: number; note?: string } | null;
   notes: string[];
 }
 /**
@@ -109,7 +109,7 @@ function OutroDetails({ r, cards }: { r: OutroReward; cards: Cards }) {
         </div>
       )}
       {r.bond && r.bond.after !== r.bond.before && (
-        <p className="bondline"><span>Laço <b className="num">{r.bond.after - r.bond.before > 0 ? '+' : ''}{r.bond.after - r.bond.before}</b></span><BondHearts value={r.bond.after / r.bond.perHeart} size={16} /></p>
+        <p className="bondline"><span>Laço <b className="num">{r.bond.after - r.bond.before > 0 ? '+' : ''}{r.bond.after - r.bond.before}</b></span><BondHearts value={r.bond.after / r.bond.perHeart} count={r.bond.count} size={16} /></p>
       )}
       {r.bond?.note && <p className="bondline"><GameIcon name="heart" size={16} /> {r.bond.note}</p>}
       {r.notes.map((n) => <p key={n} className="bondline"><GameIcon name="gift" size={16} /> {n}</p>)}

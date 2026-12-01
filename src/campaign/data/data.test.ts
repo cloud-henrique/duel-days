@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import type { CardRecord } from '../../engine/session';
 import { validateDeck } from '../../game/decks';
 import { expand } from '../decks';
-import { CAMPAIGN, DIALOGUE, DUELISTS, OUTINGS, PACKS, TIERS } from './types';
+import { CAMPAIGN, DIALOGUE, DUELISTS, OUTINGS, PACKS, STORY, TIERS } from './types';
+import { fillText, type Address } from '../text';
 
 const CARDS = 'public/data/cards.json';
 
@@ -29,10 +30,15 @@ describe('dados da campanha', () => {
     }
   });
 
-  it('laços só de amizade (change lacos-so-amizade): 6 eventos de uma versão, todos com resposta, alguma lembrança', () => {
-    for (const d of TIERS[0].duelists) {
+  it('laços só de amizade: os eventos do tamanho do duelista (6 nos amigos, 3 na Mai e no Kaiba), todos com resposta', () => {
+    const withBond = DUELISTS.filter(d => d.bond);
+    expect(withBond.map(d => d.key)).toEqual(['tristan', 'tea', 'joey', 'bakura', 'yugi', 'mai', 'kaiba']);
+    for (const d of withBond) {
       const dl = DIALOGUE.duelists[d.key];
       const evs = dl.bondEvents!;
+      expect(evs, d.key).toHaveLength(d.bondEvents ?? 6);
+      expect(d.bondGift, d.key).toBeTruthy();
+      expect(dl.conversation && Object.keys(dl.conversation).sort(), d.key).toEqual(['duels', 'hobbies', 'rumors', 'school']);
       let remembers = 0;
       evs.forEach((ev, i) => {
         const at = `${d.key} evento ${i + 1}`;
@@ -62,8 +68,11 @@ describe('dados da campanha', () => {
     const places = OUTINGS.places.map(p => p.key), gifts = OUTINGS.gifts.map(g => g.key);
     expect(places).toHaveLength(8);
     expect(gifts).toHaveLength(8);
-    expect(Object.keys(OUTINGS.friends).sort()).toEqual(TIERS[0].duelists.map(d => d.key).sort());
+    // Todo duelista com laço (change lacos-dos-rivais: a Mai e o Kaiba também).
+    expect(Object.keys(OUTINGS.friends).sort()).toEqual(DUELISTS.filter(d => d.bond).map(d => d.key).sort());
     for (const [key, f] of Object.entries(OUTINGS.friends)) {
+      const duelist = DUELISTS.find(d => d.key === key)!;
+      const events = duelist.bondEvents ?? 6, friend = events === 6;
       for (const [kind, all] of [['places', places], ['gifts', gifts]] as const) {
         expect(f[kind].loves, `${key} ${kind}`).toHaveLength(2);
         expect(f[kind].dislikes, `${key} ${kind}`).toHaveLength(1);
@@ -72,14 +81,14 @@ describe('dados da campanha', () => {
       expect(Object.keys(f.outings).sort(), key).toEqual([...places].sort());
       expect(Object.keys(f.giftLines).sort(), key).toEqual([...gifts].sort());
       for (const sc of [...Object.values(f.outings), ...Object.values(f.giftLines)]) expect(sc.length, key).toBeGreaterThan(0);
-      // Um lugar adorado aberto em cada período: o passeio bom existe a qualquer hora.
-      for (const period of [0, 1, 2]) {
+      // Um lugar adorado aberto em cada período nos amigos: o passeio bom existe a qualquer hora (a Mai não tem de manhã).
+      if (friend) for (const period of [0, 1, 2]) {
         expect(f.places.loves.some(k => OUTINGS.places.find(p => p.key === k)!.periods.includes(period)), `${key} período ${period}`).toBe(true);
       }
-      expect(f.requests, key).toHaveLength(2);
+      expect(f.requests, key).toHaveLength(friend ? 2 : 1);
       for (const r of f.requests) {
         expect(r.event, `${key} ${r.title}`).toBeGreaterThanOrEqual(2);
-        expect(r.event, `${key} ${r.title}`).toBeLessThanOrEqual(4);
+        expect(r.event, `${key} ${r.title}`).toBeLessThanOrEqual(friend ? 4 : events);
         expect(r.ask.length && r.done.length && r.hint.length, `${key} ${r.title}`).toBeTruthy();
         if (r.kind === 'outing') {
           const place = OUTINGS.places.find(p => p.key === r.place);
@@ -90,7 +99,7 @@ describe('dados da campanha', () => {
           expect(r.item.price, `${key} ${r.title}`).toBeGreaterThan(0);
         }
       }
-      expect(new Set(f.requests.map(r => r.event)).size, key).toBe(2);
+      expect(new Set(f.requests.map(r => r.event)).size, key).toBe(f.requests.length);
     }
   });
 
@@ -98,18 +107,56 @@ describe('dados da campanha', () => {
     expect(OUTINGS.places.filter(p => !existsSync(`public/campaign/bg-${p.bg}.jpg`)).map(p => p.key)).toEqual([]);
   });
 
+  it('cenas de grupo e mensagens (change cenas-e-mensagens): o story.json completo', () => {
+    const friends = ['tristan', 'tea', 'joey', 'bakura', 'yugi'];
+    expect(Object.keys(STORY.tierScenes).sort()).toEqual(['2', '3', '4']);
+    for (const [tier, sc] of Object.entries(STORY.tierScenes)) {
+      expect(sc.bg && sc.place && sc.lines.length, tier).toBeTruthy();
+      expect(Object.keys(sc.closest).sort(), tier).toEqual([...friends].sort());
+      for (const v of Object.values(sc.closest)) expect(v.length, tier).toBe(1);
+      expect(sc.insertAt, tier).toBeLessThanOrEqual(sc.lines.length);
+    }
+    const withBond = DUELISTS.filter(d => d.bond).map(d => d.key);
+    expect(Object.keys(STORY.messages).sort()).toEqual([...withBond].sort());
+    const ids = new Set<string>();
+    const texts: string[] = [];
+    for (const [key, list] of Object.entries(STORY.messages)) {
+      expect(list.filter(m => m.stage === 'early'), key).toHaveLength(3);
+      expect(list.filter(m => m.stage === 'late'), key).toHaveLength(3);
+      for (const m of list) {
+        expect(ids.has(m.id), m.id).toBe(false);
+        ids.add(m.id);
+        expect(m.replies.map(r => r.warm), m.id).toEqual([true, false]);
+        texts.push(...m.lines, ...m.replies.flatMap(r => [r.label, r.then]));
+      }
+    }
+    for (const a of ['he', 'she', 'neutral'] as Address[]) for (const t of texts) {
+      const out = fillText(t, 'Ana', a);
+      expect(out, t).not.toMatch(/[{}]/);
+      expect(out.length, t).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it.skipIf(!existsSync('public/campaign'))('toda cena de grupo tem o fundo copiado', () => {
+    expect(Object.values(STORY.tierScenes).filter(sc => !existsSync(`public/campaign/bg-${sc.bg}.jpg`)).map(sc => sc.bg)).toEqual([]);
+  });
+
+  it('nenhum romance nas cenas e mensagens (change cenas-e-mensagens)', () => {
+    expect(JSON.stringify(STORY)).not.toMatch(/romance|namor|beij|encontro a dois/i);
+  });
+
   it('nenhum romance nos passeios (change tempo-e-passeios)', () => {
     expect(JSON.stringify(OUTINGS)).not.toMatch(/romance|encontro a dois|namor|beij/i);
   });
 
-  it('Tier 2: 5 comuns e o Pegasus de chefe, sem laço, com falas e cena', () => {
+  it('Tier 2: 5 comuns e o Pegasus de chefe, sem laço (fora a Mai), com falas e cena', () => {
     const t2 = TIERS[1];
     expect(t2).toMatchObject({ number: 2, name: 'Reino dos Duelistas', firstDay: 8, lastDay: 14 });
     expect(t2.duelists.filter(d => !d.isBoss).map(d => d.key)).toEqual(['weevil', 'rex', 'mako', 'keith', 'mai']);
     expect(t2.duelists.find(d => d.isBoss)?.key).toBe('pegasus');
     for (const d of t2.duelists) {
-      expect(d.bond, d.key).toBe(false);
-      expect(d.bondGift, d.key).toBeUndefined();
+      expect(d.bond, d.key).toBe(d.key === 'mai');
+      if (d.key !== 'mai') expect(d.bondGift, d.key).toBeUndefined();
       expect(d.scene.bg && d.scene.place, d.key).toBeTruthy();
       expect(DIALOGUE.duelists[d.key]?.greeting.length, d.key).toBeGreaterThan(0);
     }

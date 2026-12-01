@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { activeRequest, championScene, openBondEvent, pendingPick, requestUnseen } from './bond';
 import { debugPreset } from './debug';
+import { inbox, pendingTierScene } from './story';
 import { present } from './map';
 import { newCampaign } from './state';
 import { currentTier } from './tiers';
@@ -51,6 +52,19 @@ describe('debugPreset', () => {
     expect(activeRequest(s, 'tea')?.event).toBe(4);
     expect(requestUnseen(s, 'tea')).toBe(false);
     expect(s.dp).toBe(2000);
+  });
+
+  it('rivais (change lacos-dos-rivais): a Mai com o 1º evento aberto e o pedido do Kaiba novo', () => {
+    const s = debugPreset('rivais', newCampaign(7))!;
+    expect(present(s).map(d => d.key)).toEqual(expect.arrayContaining(['mai', 'kaiba']));
+    expect(openBondEvent(s, 'mai')).toBe(1);
+    expect(requestUnseen(s, 'kaiba')).toBe(true);
+  });
+
+  it('mensagens (change cenas-e-mensagens): a cena do Tier 2 pendente e as mensagens do Joey e da Téa', () => {
+    const s = debugPreset('mensagens', newCampaign(7))!;
+    expect(pendingTierScene(s)).toBe(2);
+    expect(inbox(s).map(m => m.sender)).toEqual(['joey', 'tea']);
   });
 
   it('preset desconhecido não muda nada', () => {

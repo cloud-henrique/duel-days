@@ -186,6 +186,186 @@
     { "speaker": "player", "expression": "happy", "text": "Foi um duelo incrível, Kaiba. Você não facilitou nada." },
     { "speaker": "kaiba", "expression": "angry", "text": "Não preciso dos seus elogios. Essa derrota é só um tropeço." },
     { "speaker": "kaiba", "expression": "neutral", "text": "Mas admito... você é um duelista de verdade, {nome}. Não me faça me arrepender disso." }
+   ],
+   "bondEvents": [
+    {
+     "title": "Segundo lugar",
+     "before": [
+      { "speaker": "kaiba", "expression": "angry", "text": "{nome}. Você me venceu uma vez. Uma." },
+      { "speaker": "kaiba", "expression": "neutral", "text": "Eu não aceito ficar em segundo lugar. Nem atrás do Yugi, nem atrás de você. Revanche, agora." }
+     ],
+     "after": [
+      { "speaker": "kaiba", "expression": "angry", "text": "Hmph. De novo." },
+      { "speaker": "kaiba", "expression": "neutral", "text": "O seu deck nem é grande coisa. Mas você joga como quem não tem medo de perder. Por quê?" },
+      { "speaker": "player", "expression": "neutral", "text": "Porque perder não é o fim. É só o próximo treino." }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "E porque duelar com você me faz melhorar, Kaiba.",
+        "tone": "good",
+        "then": [
+         { "speaker": "kaiba", "expression": "neutral", "text": "Pelo menos você sabe reconhecer um oponente à altura." }
+        ],
+        "remember": [
+         { "speaker": "kaiba", "expression": "neutral", "text": "Você disse que duelar comigo te fazia melhorar. Eu não esqueci. Nem eu parei de melhorar." }
+        ]
+       },
+       {
+        "label": "Um dia você entende.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "kaiba", "expression": "angry", "text": "Eu não preciso entender. Preciso vencer." }
+        ]
+       },
+       {
+        "label": "Talvez você só precise relaxar, Kaiba.",
+        "tone": "bad",
+        "then": [
+         { "speaker": "kaiba", "expression": "angry", "text": "Relaxar é para quem já desistiu de ser o melhor." }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "title": "O irmão mais novo",
+     "before": [
+      { "speaker": "kaiba", "expression": "neutral", "text": "Achamos o Mokuba. A pista do cais levou direto a eles." },
+      { "speaker": "kaiba", "expression": "neutral", "text": "Ele está bem. Disse que quer te conhecer." },
+      { "speaker": "kaiba", "expression": "angry", "text": "Não vou dizer obrigado. Mas vou te dar um duelo à altura. É o que eu tenho de melhor." }
+     ],
+     "after": [
+      { "speaker": "kaiba", "expression": "neutral", "text": "O Mokuba assistiu ao duelo inteiro. Ficou torcendo por você, o traidor." },
+      { "speaker": "kaiba", "expression": "happy", "text": "Hmph. Não importa. Ele estava sorrindo de novo." }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "Ele tem o melhor irmão mais velho da cidade.",
+        "tone": "good",
+        "then": [
+         { "speaker": "kaiba", "expression": "surprised", "text": "...Ninguém nunca me disse isso." },
+         { "speaker": "kaiba", "expression": "neutral", "text": "Não espalha." }
+        ],
+        "remember": [
+         { "speaker": "kaiba", "expression": "neutral", "text": "O Mokuba ainda fala daquela noite no cais. Diz que você foi o único que não teve medo." }
+        ]
+       },
+       {
+        "label": "Que bom que ele está bem.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "kaiba", "expression": "neutral", "text": "Está. E quem fez isso vai se arrepender." }
+        ]
+       },
+       {
+        "label": "Você devia agradecer, Kaiba.",
+        "tone": "bad",
+        "then": [
+         { "speaker": "kaiba", "expression": "angry", "text": "Eu agradeci. Do meu jeito. Não espere mais." }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "title": "O parque das crianças",
+     "before": [
+      { "speaker": "kaiba", "expression": "neutral", "text": "Venha ao museu, {nome}. Tenho uma coisa para mostrar." },
+      { "speaker": "kaiba", "expression": "neutral", "text": "Mas antes, um duelo. Ninguém vê os planos da Kaiba Corp sem me enfrentar." }
+     ],
+     "after": [
+      { "speaker": "kaiba", "expression": "neutral", "text": "Esta é a planta da Kaiba Land. Um parque de duelos, de graça para as crianças do orfanato." },
+      { "speaker": "kaiba", "expression": "sad", "text": "O Mokuba e eu crescemos lá. Ninguém nunca levou a gente a lugar nenhum." },
+      { "speaker": "kaiba", "expression": "neutral", "text": "Fique com o meu Controlador de Inimigos. Considere um ingresso antecipado." },
+      { "speaker": "player", "expression": "surprised", "text": "Kaiba, isso é um presente?" },
+      { "speaker": "kaiba", "expression": "angry", "text": "É uma carta. Não faça disso um acontecimento." }
+     ],
+     "pick": {
+      "options": [
+       {
+        "label": "Vai ser o melhor parque do mundo, Kaiba.",
+        "tone": "good",
+        "then": [
+         { "speaker": "kaiba", "expression": "happy", "text": "É claro que vai. Sou eu que estou fazendo." }
+        ]
+       },
+       {
+        "label": "As crianças vão adorar.",
+        "tone": "neutral",
+        "then": [
+         { "speaker": "kaiba", "expression": "neutral", "text": "Esse é o objetivo. O resto é detalhe." }
+        ]
+       },
+       {
+        "label": "Quem diria, o Kaiba tem coração.",
+        "tone": "bad",
+        "then": [
+         { "speaker": "kaiba", "expression": "angry", "text": "Se contar isso a alguém, {nome}, eu nego." }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "conversation": {
+    "duels": {
+     "liked": [
+      { "speaker": "kaiba", "expression": "happy", "text": "Duelos são a única coisa que importa. E eu sou o melhor neles." }
+     ],
+     "disliked": [
+      { "speaker": "kaiba", "expression": "angry", "text": "Não vou discutir estratégia com você. Descubra sozinho." }
+     ]
+    },
+    "school": {
+     "liked": [
+      { "speaker": "kaiba", "expression": "neutral", "text": "Escola? Eu já administro uma empresa. As aulas são uma formalidade." }
+     ],
+     "disliked": [
+      { "speaker": "kaiba", "expression": "angry", "text": "Perda de tempo. Próximo assunto." }
+     ]
+    },
+    "hobbies": {
+     "liked": [
+      { "speaker": "kaiba", "expression": "neutral", "text": "Eu desenho máquinas. Os Discos de Duelo começaram num caderno meu." }
+     ],
+     "disliked": [
+      { "speaker": "kaiba", "expression": "angry", "text": "Hobby é para quem tem tempo sobrando. Eu não tenho." }
+     ]
+    },
+    "rumors": {
+     "liked": [
+      { "speaker": "kaiba", "expression": "neutral", "text": "Dizem que o Marik controla os Caçadores Raros. Se cruzar com ele, me avise." }
+     ]
+    }
+   },
+   "bondGreetings": {
+    "close": [
+     [
+      { "speaker": "kaiba", "expression": "neutral", "text": "{nome}. Você de novo. ...Tudo bem, pode ficar." }
+     ],
+     [
+      { "speaker": "kaiba", "expression": "neutral", "text": "O Mokuba perguntou de você. Ele pergunta demais." }
+     ],
+     [
+      { "speaker": "kaiba", "expression": "happy", "text": "Hmph. Finalmente apareceu um oponente que vale a pena." }
+     ]
+    ],
+    "friendship": [
+     [
+      { "speaker": "kaiba", "expression": "neutral", "text": "A obra da Kaiba Land começou. Você vai ser convidad{o|a|e}. Não se atrase." }
+     ],
+     [
+      { "speaker": "kaiba", "expression": "happy", "text": "Pronto para perder de novo, {nome}?" }
+     ]
+    ]
+   },
+   "epilogue": [
+    { "speaker": "kaiba", "expression": "neutral", "text": "Do alto da Kaiba Corp dá para ver a cidade inteira." },
+    { "speaker": "kaiba", "expression": "neutral", "text": "O Mokuba insistiu que eu te chamasse. Eu só concordei." },
+    { "speaker": "player", "expression": "happy", "text": "Obrigad{o|a|e} pelo convite, Kaiba." },
+    { "speaker": "kaiba", "expression": "happy", "text": "Não se acostume. Mas você é um oponente que vale a pena, {nome}. Para mim, isso é muito." }
    ]
   }
  }

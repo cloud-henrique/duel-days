@@ -7,6 +7,7 @@ import campaignJson from './campaign.json';
 import dialogueJson from './dialogue.json';
 import packsJson from './packs.json';
 import outingsJson from './outings.json';
+import storyJson from './story.json';
 
 export type Expression = 'neutral' | 'happy' | 'sad' | 'angry' | 'surprised' | 'blushing';
 
@@ -32,6 +33,9 @@ export interface DuelistData {
   scene: SceneRef;
   signatureCard: CardRef;
   bondGift?: CardRef;
+  /** Quantos eventos tem o laço e em qual sai a carta (change lacos-dos-rivais; padrão do `BALANCE`: 6 e 4). */
+  bondEvents?: number;
+  bondGiftEvent?: number;
   deck: { name: string; main: DeckEntry[]; extra: DeckEntry[] };
 }
 
@@ -161,3 +165,13 @@ export interface FriendOutings {
 }
 export interface OutingsData { places: Place[]; gifts: Gift[]; friends: Record<string, FriendOutings> }
 export const OUTINGS = outingsJson as unknown as OutingsData;
+
+// --- Cenas de grupo e mensagens (change cenas-e-mensagens; `story.json`, escrito à mão e importado direto) ---
+
+/** A cena dos amigos ao abrir um tier: o fundo, as falas e a fala do amigo mais próximo (entra antes de `insertAt`). */
+export interface TierScene { bg: string; place: string; lines: Scene; closest: Record<string, Scene>; insertAt: number }
+export interface MessageReply { label: string; warm: boolean; then: string }
+/** Mensagem do celular: `early` antes da metade dos eventos do laço, `late` depois. */
+export interface StoryMessage { id: string; stage: 'early' | 'late'; lines: string[]; replies: MessageReply[] }
+export interface StoryData { tierScenes: Record<string, TierScene>; messages: Record<string, StoryMessage[]> }
+export const STORY = storyJson as unknown as StoryData;

@@ -1,6 +1,6 @@
 /** O resultado de um duelo da campanha: DP com bônus, cartas, laço, chefe e o período (`Campaign+Duels` do nativo). */
 import { BALANCE, LIMITED, MAX_COPIES } from './balance';
-import { addAffinity, championScene, eventTitle, hasStory, openBondEvent } from './bond';
+import { addAffinity, championScene, eventCount, eventTitle, giftEvent, hasStory, openBondEvent } from './bond';
 import { advancePeriod } from './calendar';
 import { duelistByKey, type DuelistData, type Scene } from './data/types';
 import { duelistDeck } from './decks';
@@ -19,6 +19,8 @@ export const BONUS_NAMES: Record<BonusKind, string> = { healthyFinish: 'Vida sob
 export interface EarnedCard { id: number; isNew: boolean; kind: 'drop' | 'signature' | 'bondGift' }
 export interface BondProgress {
   before: number; after: number;
+  /** Quantos corações o laço tem (6 nos amigos, 3 nos rivais: change lacos-dos-rivais). */
+  count: number;
   openedEvent: number | null; completedEvent: number | null; pendingEvent: number | null;
   openedTitle: string | null; completedTitle: string | null; pendingTitle: string | null;
 }
@@ -142,7 +144,7 @@ export function applyDuel(s0: CampaignState, key: string, kind: DuelKind, o: Due
       if (won) {
         completed = openBefore;
         s.bondEventsDone[key] = openBefore;
-        if (openBefore === BALANCE.bondGiftEvent && d.bondGift) cards.push(earn(s, d.bondGift.id, 'bondGift'));
+        if (openBefore === giftEvent(key) && d.bondGift) cards.push(earn(s, d.bondGift.id, 'bondGift'));
       } else {
         s.lastBondEventLossDay[key] = s.day;
       }
@@ -155,7 +157,7 @@ export function applyDuel(s0: CampaignState, key: string, kind: DuelKind, o: Due
     const pending = completed === null ? openBefore : null;
     const title = (n: number | null) => (n === null ? null : eventTitle(key, n));
     bond = {
-      before: affBefore, after: s.affinity[key] ?? 0,
+      before: affBefore, after: s.affinity[key] ?? 0, count: eventCount(key),
       openedEvent: opened, completedEvent: completed, pendingEvent: pending,
       openedTitle: title(opened), completedTitle: title(completed), pendingTitle: title(pending),
     };
