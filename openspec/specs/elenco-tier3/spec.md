@@ -55,12 +55,19 @@ As falas SHALL respeitar o nome e o tratamento do jogador (`{nome}` e `{m|f|n}`)
 - **THEN** o retrato mostra a expressão neutra dele, sem erro e sem retrato vazio
 
 ### Requirement: Encontro sem laço no Tier 3
-Os duelistas do Tier 3 MUST NOT ter corações, conversa, eventos de laço, rota nem epílogo; o menu do encontro SHALL
-oferecer só Duelar e Voltar ao mapa.
+
+Fora o Kaiba, que tem laço (capacidade `lacos`), os duelistas do Tier 3 MUST NOT ter corações, conversa, eventos de
+laço nem epílogo; o menu do encontro deles SHALL oferecer só Duelar e Voltar ao mapa.
 
 #### Scenario: Encontro com o Arkana
+
 - **WHEN** o jogador encontra o Arkana pela primeira vez
 - **THEN** a cena é o Palco, sem corações, e o menu tem Duelar e Voltar ao mapa
+
+#### Scenario: Encontro com o Kaiba
+
+- **WHEN** o jogador encontra o Kaiba
+- **THEN** a cena mostra 3 corações e o menu tem Conversar, Sair com…, Dar presente, Duelar e Voltar ao mapa
 
 ### Requirement: Entrada e derrota do Kaiba
 Enquanto o Kaiba não for vencido, o duelo com ele SHALL começar com uma fala de entrada de chefe, e a primeira vitória do

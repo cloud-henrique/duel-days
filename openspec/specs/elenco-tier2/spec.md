@@ -30,14 +30,22 @@ depois que o jogador vencer os cinco comuns do Tier 2 ao menos uma vez.
 - **THEN** a partir do período seguinte a cabeça do Pegasus aparece no mapa, com coroa
 
 ### Requirement: Falas curtas
-Cada duelista do Tier 2 SHALL ter falas próprias em português: saudação no primeiro encontro, saudação nos encontros
-seguintes, fala antes do duelo e falas depois do duelo (vitória e derrota do jogador). As falas SHALL respeitar o nome e o
-tratamento do jogador (`{nome}` e `{m|f|n}`). Os duelistas do Tier 2 MUST NOT ter corações, conversa, eventos de laço,
-rota nem epílogo nesta versão; o menu do encontro SHALL oferecer só Duelar e Voltar ao mapa.
+
+Cada duelista do Tier 2 SHALL ter falas próprias em português: saudação no primeiro encontro e nos seguintes, fala
+antes do duelo e falas depois (vitória e derrota do jogador), com o nome e o tratamento do jogador. Fora a Mai, que tem
+laço (capacidade `lacos`), os duelistas do Tier 2 MUST NOT ter corações, conversa, eventos de laço nem epílogo; o menu
+deles SHALL oferecer só Duelar e Voltar ao mapa.
 
 #### Scenario: Encontro com o Rex
+
 - **WHEN** o jogador encontra o Rex Raptor pela primeira vez
 - **THEN** aparece a saudação de primeiro encontro dele, sem corações, e o menu tem Duelar e Voltar ao mapa
+
+#### Scenario: Encontro com a Mai
+
+- **WHEN** o jogador encontra a Mai pela primeira vez
+- **THEN** aparece a saudação de primeiro encontro dela, com 3 corações, e o menu tem Conversar, Sair com…, Dar presente,
+  Duelar e Voltar ao mapa
 
 ### Requirement: Entrada e derrota do chefe
 Enquanto o Pegasus não for vencido, o duelo com ele SHALL começar com uma fala de entrada de chefe, e a primeira vitória

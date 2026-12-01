@@ -71,14 +71,21 @@ para Manhã, Tarde e Noite.
 - **THEN** abre a tela de Status, e Fechar volta ao mapa sem sair dele
 
 ### Requirement: Cabeçalho e barra do mapa
-O cabeçalho do mapa SHALL mostrar o dia, o período, o DP, a barra dos dias e o progresso do tier atual ("X/N vencidos",
-com N o número de duelistas comuns do tier, e a situação do chefe dele). A barra de baixo SHALL dar acesso a Deck,
-Coleção, Laços e Loja. O botão de menu do cabeçalho SHALL abrir as Opções, com Status da campanha, Voltar ao título e
-Fechar.
+
+O cabeçalho do mapa SHALL mostrar o dia, o período, o DP, a barra dos dias, o progresso do tier atual ("X/N vencidos",
+com N o número de duelistas comuns do tier, e a situação do chefe dele) e o botão do celular com o número de mensagens
+do dia sem resposta (capacidade `mensagens`). A barra de baixo SHALL dar acesso a Deck, Coleção, Laços e Loja. O botão
+de menu do cabeçalho SHALL abrir as Opções, com Status da campanha, Voltar ao título e Fechar.
 
 #### Scenario: Opções pelo menu
+
 - **WHEN** o jogador toca no botão de menu do cabeçalho do mapa
 - **THEN** abrem as Opções, com Status da campanha, Voltar ao título e Fechar
+
+#### Scenario: Celular no cabeçalho
+
+- **WHEN** chegaram 2 mensagens hoje e o jogador respondeu uma
+- **THEN** o botão do celular no cabeçalho mostra 1
 
 ### Requirement: Quem aparece em cada período
 
@@ -164,8 +171,8 @@ e o Tier 2 abre no período seguinte (ver `progressao-por-tiers`).
 ### Requirement: Encontro
 
 O encontro SHALL mostrar a cena do duelista: o fundo do lugar (no tom do período; sem o arquivo, um degradê), o nome
-do lugar no topo, o duelista de corpo inteiro e a saudação, com Pular. Quem tem laço (Tier 1) SHALL mostrar os corações.
-Depois da saudação, o menu SHALL ter:
+do lugar no topo, o duelista de corpo inteiro e a saudação, com Pular. Quem tem laço SHALL mostrar os corações. Depois
+da saudação, o menu SHALL ter:
 
 - o evento de laço aberto, como botão principal, quando houver;
 - Conversar, Sair com… e Dar presente (só com laço; capacidades `passeios` e `presentes`);
@@ -182,6 +189,11 @@ Depois da saudação, o menu SHALL ter:
 
 - **WHEN** o jogador encontra o Pegasus
 - **THEN** o fundo é o do castelo do Pegasus, o topo mostra o nome do lugar e o menu tem só Duelar e Voltar
+
+#### Scenario: Rival com laço
+
+- **WHEN** o jogador encontra a Mai
+- **THEN** a cena mostra 3 corações e o menu tem Conversar, Sair com…, Dar presente, Duelar e Voltar
 
 #### Scenario: Pular falas
 
@@ -328,10 +340,10 @@ A tela de Status SHALL mostrar o dia, os dias restantes, as vitórias, as derrot
 
 ### Requirement: Epílogo
 
-Quando a campanha terminar, SHALL tocar o epílogo do duelista com mais eventos de laço vencidos (no empate, o de mais
-afinidade; depois, a ordem do conteúdo), na versão única, de amizade. Antes da última fala, o epílogo SHALL incluir as
-lembranças das escolhas feitas nos eventos com esse duelista, na ordem dos eventos. Sem nenhum evento vencido, não há
-epílogo.
+Quando a campanha terminar, SHALL tocar o epílogo do duelista com laço com mais eventos vencidos (amigo ou rival; no
+empate, o de mais afinidade; depois, a ordem do conteúdo, com os amigos primeiro), na versão única, de amizade. Antes da
+última fala, o epílogo SHALL incluir as lembranças das escolhas feitas nos eventos com esse duelista, na ordem dos
+eventos. Sem nenhum evento vencido, não há epílogo.
 
 #### Scenario: Epílogo com a Tea
 
@@ -347,6 +359,16 @@ epílogo.
 
 - **WHEN** a campanha termina no epílogo do Joey e, no 5º evento dele, o jogador escolheu uma opção com lembrança
 - **THEN** a fala dessa lembrança toca no epílogo, antes da última fala do Joey
+
+#### Scenario: Epílogo de um rival
+
+- **WHEN** a campanha termina com os 3 eventos da Mai vencidos e 2 eventos com o Joey
+- **THEN** toca o epílogo da Mai
+
+#### Scenario: Empate entre amigo e rival
+
+- **WHEN** a campanha termina com 3 eventos vencidos com o Kaiba e 3 com o Yugi, os dois com 300 de afinidade
+- **THEN** toca o epílogo do Yugi
 
 ### Requirement: Tela de fim
 Depois do epílogo, SHALL aparecer a tela "Fim da campanha" com vitórias, derrotas, DP ganho, cartas diferentes e chefes

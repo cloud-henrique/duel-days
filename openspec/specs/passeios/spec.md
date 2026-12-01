@@ -1,7 +1,7 @@
 # passeios Specification
 
 ## Purpose
-Define o passeio com um amigo do Tier 1: o "Sair com…" no encontro, os lugares e os períodos em que abrem, a cena do
+Define o passeio com um duelista com laço (os amigos do Tier 1, a Mai e o Kaiba): o "Sair com…" no encontro, os lugares e os períodos em que abrem, a cena do
 passeio, os gostos de lugar de cada amigo e o quanto o passeio muda a afinidade.
 
 ## Requirements

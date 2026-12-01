@@ -1,7 +1,7 @@
 # presentes Specification
 
 ## Purpose
-Define o presente que o jogador compra com DP e entrega a um amigo do Tier 1 no encontro: o catálogo e os preços, o
+Define o presente que o jogador compra com DP e entrega a um duelista com laço (os amigos do Tier 1, a Mai e o Kaiba) no encontro: o catálogo e os preços, o
 limite de um por amigo por dia, os gostos de presente de cada amigo e o quanto o presente muda a afinidade.
 
 ## Requirements
